@@ -2030,13 +2030,21 @@ body.ar .badge,body.ar .cta{letter-spacing:0;}
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ── Hero backdrop: a night-city still under the network + particle canvases.
-   It drifts slowly toward the spire so the hero feels alive without a video. ── */
+   The still and (on desktop) a muted loop of the same scene share one wrapper,
+   .h-bg-in, which drifts slowly toward the spire — so the two always move together
+   and the loop can fade in over the still without anything shifting. ── */
 .h-bg{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none;background:var(--bg);}
-.h-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;transform:scale(1.04);transform-origin:70% 62%;transition:opacity 1.4s ease;}
-.h-bg.is-ready img{opacity:.95;animation:hBgDrift 48s ease-in-out infinite alternate;}
+.h-bg-in{position:absolute;inset:0;opacity:0;transform:scale(1.04);transform-origin:70% 62%;transition:opacity 1.4s ease;}
+.h-bg picture{position:absolute;inset:0;display:block;}
+.h-bg img,.h-vid{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%;}
+/* The loop is the same picture with only lights and traffic moving, baked at the
+   still's exact shape, so identical fitting keeps it registered at any window size. */
+.h-vid{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;}
+.h-bg.has-video .h-vid{opacity:1;}
+.h-bg.is-ready .h-bg-in{opacity:.95;animation:hBgDrift 48s ease-in-out infinite alternate;}
 @keyframes hBgDrift{from{transform:scale(1.04) translate3d(0,0,0);}to{transform:scale(1.12) translate3d(-1%,-.6%,0);}}
 /* Off-screen hero: stop compositing the drift */
-#p0:not(.active) .h-bg.is-ready img{animation-play-state:paused;}
+#p0:not(.active) .h-bg.is-ready .h-bg-in{animation-play-state:paused;}
 /* Scrim tuned for the backdrop: keep the nav, the card corner and the ticker
    legible, and leave the skyline band clear. */
 body:not([data-theme='daylight']) #p0 .h-ov{
@@ -2045,10 +2053,11 @@ body:not([data-theme='daylight']) #p0 .h-ov{
     linear-gradient(to right,rgba(var(--ov),.5) 0%,rgba(var(--ov),0) 38%);
 }
 /* The backdrop is a night scene: retint it for Solar, drop it for Daylight */
-body[data-theme='solar'] .h-bg img{filter:hue-rotate(-38deg) saturate(.8);}
+body[data-theme='solar'] .h-bg-in{filter:hue-rotate(-38deg) saturate(.8);}
 body[data-theme='daylight'] .h-bg{display:none;}
 @media (prefers-reduced-motion: reduce){
-  .h-bg.is-ready img{animation:none;transform:scale(1.04);}
+  .h-bg.is-ready .h-bg-in{animation:none;transform:scale(1.04);}
+  .h-vid{display:none;}
 }
 
 /* ── A CTA marked [hidden] must stay hidden (display:inline-flex was overriding
@@ -2066,7 +2075,9 @@ body[data-theme='daylight'] .h-bg{display:none;}
   #nav .nav-logo{margin-inline-end:auto;}
 
   /* Hero: portrait art, badges in two columns, and room for the floating buttons */
-  .h-bg img{object-position:50% 50%;transform-origin:74% 60%;}
+  .h-bg img{object-position:50% 50%;}
+  .h-bg-in{transform-origin:74% 60%;}
+  .h-vid{display:none;}   /* phones keep the still: the loop is landscape art */
   #p0{padding-bottom:calc(5.4rem + env(safe-area-inset-bottom))!important;}
   .h-badges{grid-template-columns:1fr 1fr!important;}
   .h-badges .badge:last-child{grid-column:1 / -1;}

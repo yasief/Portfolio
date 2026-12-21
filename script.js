@@ -1640,6 +1640,51 @@ window.toast=toast;
   window.addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
 })();
 
+/* ═══ HERO VIDEO LOOP (desktop only) ═══
+   A muted 7-second loop of the hero backdrop: same framing as the still, only the
+   city lights and traffic move. It is fetched after the page has loaded, and never
+   on phones, with reduced motion, on data-saver / 2G, or in the Daylight theme
+   (which hides the backdrop). It pauses whenever the hero is off-screen or the tab
+   is hidden. If it cannot load or play, the still simply stays. */
+(function(){
+  const hero=document.getElementById('p0');
+  const bg=hero&&hero.querySelector('.h-bg');
+  const vid=bg&&bg.querySelector('.h-vid');
+  if(!vid||!vid.canPlayType||!vid.canPlayType('video/mp4; codecs="avc1.640028"')) return;
+  const stacked=window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)');
+  const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const conn=navigator.connection||{};
+  let ready=false, inView=true, started=false, failed=false;
+
+  const allowed=()=>!failed&&!stacked.matches&&!calm.matches&&!conn.saveData&&
+    !/(^|-)2g$/.test(conn.effectiveType||'')&&document.body.dataset.theme!=='daylight';
+
+  function sync(){
+    if(!ready) return;
+    const ok=allowed();
+    if(!ok) bg.classList.remove('has-video');
+    if(ok&&inView&&!document.hidden){
+      if(!started){ started=true; vid.src=vid.dataset.src; }
+      const p=vid.play();
+      if(p&&p.catch) p.catch(()=>{});            // autoplay refused: the still stays
+    }else if(started){ vid.pause(); }
+  }
+
+  vid.addEventListener('playing',()=>{ if(allowed()) bg.classList.add('has-video'); });
+  vid.addEventListener('error',()=>{ failed=true; bg.classList.remove('has-video'); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{ inView=es[es.length-1].intersectionRatio>0.15; sync(); },
+      {threshold:[0,0.15,0.5]}).observe(hero);
+  }
+  document.addEventListener('visibilitychange',sync);
+  [stacked,calm].forEach(m=>{ if(m.addEventListener) m.addEventListener('change',sync); else m.addListener(sync); });
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
+
+  // Start only once the page itself is up, so the video never competes with first paint.
+  const boot=()=>setTimeout(()=>{ ready=true; sync(); },700);
+  if(document.readyState==='complete') boot(); else window.addEventListener('load',boot,{once:true});
+})();
+
 /* ═══ FIRST-VISIT NAVIGATION HINT ═══ */
 (function(){
   try{ if(localStorage.getItem('yasiefCoachSeen')==='1') return; }catch(e){}

@@ -247,11 +247,18 @@
 <div id="track" role="main">
 
 <div class="panel" id="p0" tabindex="-1">
-  <!-- Hero backdrop: night-city still — landscape art on desktop, portrait art on phones -->
-  <picture class="h-bg" aria-hidden="true">
-    <source media="(max-width:768px),(orientation:portrait)" srcset="hero-city-portrait.webp" width="1170" height="2069">
-    <img src="hero-city.webp" alt="" width="2560" height="1448" decoding="async" fetchpriority="high" onload="this.parentNode.classList.add('is-ready')">
-  </picture>
+  <!-- Hero backdrop: night-city still — landscape art on desktop, portrait art on phones.
+       On desktop a muted loop of the same scene (only the city lights and traffic move)
+       fades in over the still once the page is up — see "HERO VIDEO LOOP" in script.js. -->
+  <div class="h-bg" aria-hidden="true">
+    <div class="h-bg-in">
+      <picture>
+        <source media="(max-width:768px),(orientation:portrait)" srcset="hero-city-portrait.webp" width="1170" height="2069">
+        <img src="hero-city.webp" alt="" width="2560" height="1448" decoding="async" fetchpriority="high" onload="this.closest('.h-bg').classList.add('is-ready')">
+      </picture>
+      <video class="h-vid" data-src="hero-city.mp4" width="1920" height="1086" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+    </div>
+  </div>
   <canvas id="heroNetCanvas" aria-hidden="true"></canvas>
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
 

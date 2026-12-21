@@ -3,7 +3,7 @@
  *   - HTML navigations   -> network-first (cached copy only as an offline fallback)
  *   - other GET requests -> stale-while-revalidate (fast, self-updating)
  * Bump CACHE_VERSION on any breaking change to purge every old cache.       */
-const CACHE_VERSION = 'v2-2026-12-21';
+const CACHE_VERSION = 'v3-2026-12-21';
 const CACHE = 'yasief-' + CACHE_VERSION;
 
 // Only this site's own files and a short list of static CDNs are cached. Everything
@@ -87,6 +87,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return; // skip chrome-extension:, etc.
   if (url.origin !== self.location.origin && !STATIC_HOSTS.includes(url.hostname)) return; // live data: network only
+  // Media is fetched in byte ranges (206 responses), which the Cache API cannot store and
+  // Safari will not accept back as a full file — leave video and audio to the browser.
+  if (req.headers.has('range') || req.destination === 'video' || req.destination === 'audio') return;
 
   if (isHtmlNavigation(req)) {
     event.respondWith(networkFirst(req));

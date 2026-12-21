@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yasief.github.io/sitemap.xml
+Sitemap: https://yasief.github.io/Portfolio/sitemap.xml

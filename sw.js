@@ -3,8 +3,14 @@
  *   - HTML navigations   -> network-first (cached copy only as an offline fallback)
  *   - other GET requests -> stale-while-revalidate (fast, self-updating)
  * Bump CACHE_VERSION on any breaking change to purge every old cache.       */
-const CACHE_VERSION = 'v1-2026-07-17';
+const CACHE_VERSION = 'v2-2026-12-21';
 const CACHE = 'yasief-' + CACHE_VERSION;
+
+// Only this site's own files and a short list of static CDNs are cached. Everything
+// else (Firestore, the GitHub API, analytics, video embeds) goes straight to the
+// network: live data must never be served stale, and caching it would grow the
+// cache without limit.
+const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdn.jsdelivr.net', 'www.gstatic.com'];
 
 // App shell — enough to paint an offline-usable page.
 const CORE = [
@@ -80,6 +86,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;                    // never touch POST/PUT (EmailJS, Firebase)
   const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return; // skip chrome-extension:, etc.
+  if (url.origin !== self.location.origin && !STATIC_HOSTS.includes(url.hostname)) return; // live data: network only
 
   if (isHtmlNavigation(req)) {
     event.respondWith(networkFirst(req));

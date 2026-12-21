@@ -25,7 +25,7 @@ if (canvasEl && heroWebGLAvailable()) {
   // Wrap the whole setup so any failure degrades to a clean fallback instead of an
   // empty hero. See the matching gpuCompute.init() check and the catch block below.
   try {
-    const isMobile = window.innerWidth <= 768 || window.matchMedia('(orientation:portrait)').matches;
+    const isMobile = window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
 
     // Advanced Simplex 3D & Curl Noise Shader
     const snoiseGLSL = `
@@ -381,6 +381,9 @@ if (canvasEl && heroWebGLAvailable()) {
             _tSwiping = false;
         }, { passive: true });
 
+        // Width-based size of the name, kept so lockHeroCanvasZone can cap it by height.
+        let heroTextFit = null;
+
         // Position text in the gap between hero card and badges. No clipping.
         function lockHeroCanvasZone() {
             if (!isMobile) { canvasEl.style.clipPath = ''; return; }
@@ -403,6 +406,24 @@ if (canvasEl && heroWebGLAvailable()) {
             const gapBot = badRect.top   - p0Rect.top;
             const gapMid = (gapTop + gapBot) / 2;
 
+            // --- 0. Never let the name outgrow the gap. On a phone held sideways the gap
+            // is wide but shallow, so the width-based size would be clipped top and bottom:
+            // shrink to fit the gap's height instead (no effect when it already fits).
+            let fitOffsetY = 0;
+            if (heroTextFit) {
+                const fovFit  = camera.fov * (Math.PI / 180);
+                const gapWorld = Math.max(0, gapBot - gapTop) / panelH * (2 * Math.tan(fovFit / 2) * camera.position.z);
+                const fitted = Math.min(heroTextFit.scale, (gapWorld * 0.8) / heroTextFit.height);
+                if (fitted > 0 && Math.abs(fitted - particleMesh.scale.x) > 1e-4) {
+                    particleMesh.scale.set(fitted, fitted, fitted);
+                    particleMesh.position.x = -heroTextFit.midX * fitted;
+                    material.uniforms.uScale.value = fitted;
+                }
+                // When the fit is this tight, centre on the lettering itself rather than
+                // on the mesh origin, so neither line touches the card or the badges.
+                if (fitted > 0 && fitted < heroTextFit.scale) fitOffsetY = -heroTextFit.midY * fitted;
+            }
+
             // --- 1. Clip canvas to gap zone (canvas-local coords) ---
             const clipT = Math.max(0, Math.round(gapTop));
             const clipB = Math.max(0, Math.round(panelH - gapBot));
@@ -413,7 +434,7 @@ if (canvasEl && heroWebGLAvailable()) {
             const fov      = camera.fov * (Math.PI / 180);
             const frustumH = 2 * Math.tan(fov / 2) * camera.position.z;
             const ndcY     = 1 - (2 * gapMid / panelH);
-            particleMesh.position.y = ndcY * (frustumH / 2);
+            particleMesh.position.y = ndcY * (frustumH / 2) + fitOffsetY;
         }
 
         function onWindowResize() {
@@ -451,6 +472,7 @@ if (canvasEl && heroWebGLAvailable()) {
             particleMesh.position.x = -((minX + maxX) / 2) * scale;
             if (!isMobile) particleMesh.position.y = 1.0;
             material.uniforms.uScale.value = scale;
+            heroTextFit = { scale, height: maxY - minY, midX: (minX + maxX) / 2, midY: (minY + maxY) / 2 };
 
             lockHeroCanvasZone();
         }

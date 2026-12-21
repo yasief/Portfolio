@@ -11,7 +11,7 @@ export function initThreeJSAnimation() {
 
     const IMAGE_SRC = 'Main_Tech.png';
 
-    const isMobileView = window.innerWidth <= 768 || window.matchMedia('(orientation:portrait)').matches;
+    const isMobileView = window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
 
     const CONFIG = {
         sampling:   { step: 1, threshold: 45 },

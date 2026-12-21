@@ -447,3 +447,17 @@
     max-height: 72vh;
   }
 }
+
+/* Phones held sideways: there is no room above the button, so the chat opens as a
+   full-height sheet beside it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #chat-panel {
+    position: fixed;
+    top: calc(.6rem + env(safe-area-inset-top));
+    bottom: calc(.6rem + env(safe-area-inset-bottom));
+    right: calc(6.4rem + env(safe-area-inset-right));
+    width: min(380px, calc(100vw - 7.6rem));
+    max-height: none;
+    transform-origin: center right;
+  }
+}

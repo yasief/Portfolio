@@ -771,7 +771,9 @@ function setupMobileView() {
 }
 
 function handleViewChange() {
-    const shouldBeDesktop = window.innerWidth > 768 && !window.matchMedia('(orientation:portrait)').matches;
+    // Stacked (mobile) layout: narrow screens, portrait screens, and phones held sideways
+    // (too short for the full-height horizontal panels). Keep in step with the CSS queries.
+    const shouldBeDesktop = !window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
     if (shouldBeDesktop === isDesktop) return;
     isDesktop = shouldBeDesktop;
     if (isDesktop) {
@@ -988,7 +990,7 @@ function triggerAbout(){
   // On mobile, the terminal has a fixed min-height in CSS so no compensation is needed.
   // On desktop, .a-left is justify-content: center, so the terminal growing pushes content
   // upward visually — counteract that by adding matching top padding as the terminal grows.
-  const isMobileLayout = window.innerWidth <= 768 || window.matchMedia('(orientation:portrait)').matches;
+  const isMobileLayout = window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
   if (termBody && aLeft && !isMobileLayout) {
     let lastHeight = termBody.closest('.terminal').offsetHeight;
     termObserver = new MutationObserver(() => {
@@ -1432,7 +1434,7 @@ window.toast=toast;
   function saveVCard(){
     const v=['BEGIN:VCARD','VERSION:3.0','N:Yasief;Mohamed;;;','FN:Mohamed Yasief',
       'TITLE:IT Administrator & ERP Specialist','TEL;TYPE=CELL:+971503593856',
-      'EMAIL:mohamedyasief@gmail.com','URL:https://yasief.github.io/',
+      'EMAIL:mohamedyasief@gmail.com','URL:https://yasief.github.io/Portfolio/',
       'URL:https://linkedin.com/in/yasief','ADR;TYPE=WORK:;;Dubai;;;;UAE','END:VCARD'].join('\r\n');
     const blob=new Blob([v],{type:'text/vcard'});
     const url=URL.createObjectURL(blob);
@@ -1613,6 +1615,29 @@ window.toast=toast;
     fab.addEventListener('click',()=>{ if(typeof window.openCmdPalette==='function') window.openCmdPalette(); });
     document.body.appendChild(fab);
   }
+})();
+
+/* ═══ MOBILE: tuck the floating buttons away while reading ═══
+   On the long mobile scroll the search + chat launchers sit on top of body text.
+   Hide them while scrolling down; bring them back on any upward scroll, on the
+   hero, and at the very end of the page. Styled by body.fab-tuck in style.css. */
+(function(){
+  const mq=window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)');
+  let lastY=window.scrollY, ticking=false;
+  function update(){
+    ticking=false;
+    const y=window.scrollY;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const busy=document.body.classList.contains('modal-open')||document.body.classList.contains('cmd-open')||
+      !!document.querySelector('#chatbot-widget.open,.tour-pop');
+    let tuck=document.body.classList.contains('fab-tuck');
+    if(!mq.matches||busy||y<120||y>max-80) tuck=false;
+    else if(y>lastY+6) tuck=true;
+    else if(y<lastY-6) tuck=false;
+    document.body.classList.toggle('fab-tuck',tuck);
+    lastY=y;
+  }
+  window.addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
 })();
 
 /* ═══ FIRST-VISIT NAVIGATION HINT ═══ */

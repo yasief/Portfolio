@@ -293,8 +293,8 @@ const INTENTS = [
     keywords: ['who is', 'about him', 'about mohamed', 'overview', 'summary', 'background', 'profile', 'biography'],
     match: q => /\b(who (is|are)|about (him|mohamed)|overview|summary|introduce|profile|background|tell me about|biography|career summary|quick bio)\b/.test(q),
     respond: () => pick([
-      `Mohamed Yasief is an IT Administrator with **5+ years** of hands-on experience. He's currently **IT Administrator at LaundryBox Dubai** (since May 2025), where he manages smart locker infrastructure, IoT systems, a custom WhatsApp chatbot, digital marketing, and operations tech. Previously, he was IT Administrator at a multi-brand F&B group in India (2021-2025), where he deployed ERP systems, built CRM solutions, and led digital campaigns. His unique blend: deep technical expertise (ERP, cloud, security) + business acumen (marketing, strategy, operations).`,
-      `Mohamed is a Dubai-based IT Administrator with proven expertise in **ERP systems, cloud infrastructure, cybersecurity, and digital marketing**. Currently IT Administrator at LaundryBox Dubai, he oversees a 24/7 IoT operation across Dubai. He's deployed 3+ ERP systems, trained 50+ staff, achieved 99.7% uptime, and grew online engagement by 35% through strategic digital initiatives. Available for IT administration, ERP, and digital-transformation roles.`,
+      `Mohamed Yasief is an IT Administrator, System Administrator and Software Engineer. He's currently **IT Administrator at Laundrybox LLC in Dubai** (since May 2025) — the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry) — where he built and launched both customer apps (iOS and Android) and runs the systems, integrations and marketing tech behind them. Previously, he was IT Administrator at a multi-brand F&B group in India (2021-2025), where he deployed ERP systems, built CRM solutions, and led digital campaigns. His unique blend: technical range (infrastructure, security, app development) + business acumen (marketing, strategy, operations).`,
+      `Mohamed is a Dubai-based IT Administrator, System Administrator and Software Engineer with experience across **system administration, IT infrastructure, network security, mobile app development, and digital marketing**. As the sole IT administrator at Laundrybox LLC, he built and launched two production customer apps (iOS and Android) single-handedly. He's deployed 3+ ERP systems, trained 50+ staff, achieved 99.7% uptime, and grew online engagement by 35% through strategic digital initiatives. Available for IT administration, systems, and software roles.`,
     ]),
     suggestions: ['Current job', 'Previous job', 'Key achievements', 'Is he available to hire?'],
   },
@@ -305,8 +305,8 @@ const INTENTS = [
     keywords: ['current job', 'current role', 'laundrybox', 'head of it', 'present role', 'what does he do'],
     match: q => /\b(current (job|role|position)|laundrybox|laundry box|head of it|present role|what does he do|what do you do|2025 role|latest role)\b/.test(q),
     respond: () => pick([
-      `**IT Administrator at LaundryBox Dubai** — since May 2025. LaundryBox operates 24/7 smart laundry lockers across Dubai's residential buildings. Mohamed's scope: IoT infrastructure (locker firmware, cloud sync), the **24/7 WhatsApp chatbot** he built for bookings/support, mobile app backend, enterprise systems (QuickBill ERP, hardware tracking), digital marketing, SEO, CCTV, telephony systems, and the **Heat Seal Garment Label System**. He's the sole IT lead — everything digital and operational tech goes through him. It's a hybrid role: 70% tech infrastructure, 30% business ops.`,
-      `He's the **IT Administrator at LaundryBox Dubai** — a fast-growing smart laundry locker company. His full responsibilities: manage the entire IoT network (100+ lockers across Dubai), built and maintain the WhatsApp chatbot (100+ daily interactions), oversee QuickBill ERP and operational systems, implement security protocols (zero breaches to date), drive digital strategy and SEO, and ensure 99%+ uptime of all systems. One-person IT department running a 24/7 operation. It's demanding but incredibly rewarding.`,
+      `**IT Administrator at Laundrybox LLC, Dubai** — since May 2025. He's the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry). Mohamed's scope: he **built and launched the Laundrybox customer app** (iOS and Android) from scratch — live since August 2026 — then the **Diva Laundry app** from the same codebase (live since October 2026), with Stripe payments and tracking. Around the apps: AppsFlyer and Microsoft Clarity analytics, Google Workspace administration, Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots, CCTV and a Yeastar PBX tied into Zoho CRM, hosting and both WordPress sites, ad accounts, automated reporting, and AI-generated promo videos. Everything digital goes through him.`,
+      `He's the **IT Administrator at Laundrybox LLC** in Dubai — the sole IT administrator for two laundry brands, Laundrybox and Diva Laundry. His responsibilities: build, test and release the two customer apps (iOS and Android), administer Google Workspace and user accounts, manage the Azure middleware between CleanCloud POS, the apps and the WhatsApp ordering bots, maintain CCTV and the Yeastar PBX, run hosting and the WordPress sites, set up ad accounts and automated reporting, and coordinate vendors and agencies. A one-person IT department.`,
     ]),
     suggestions: ['Technical skills', 'WhatsApp chatbot', 'IoT systems', 'Contact Mohamed'],
   },
@@ -326,7 +326,7 @@ const INTENTS = [
   {
     keywords: ['whatsapp chatbot', 'chatbot', 'bot', 'doubletick', 'whatsapp bot'],
     match: q => /\b(chatbot|whatsapp (bot|chatbot|chat)|bot|doubletick|messaging bot|ai bot|24.?7 bot)\b/.test(q),
-    respond: () => `One of Mohamed's standout projects is the **24/7 WhatsApp chatbot** he built at LaundryBox — completely from scratch, no template. He started by analysing real user behaviour patterns, then designed the conversation flows around how customers actually use the service. It handles bookings and support around the clock, significantly cut response times, and is built on DoubleTick with Meta Flow automation. It's not just a FAQ bot — it's a proper customer experience tool built on data.`,
+    respond: () => `One of Mohamed's standout projects is the **24/7 WhatsApp chatbot** he built at Laundrybox — completely from scratch, no template. He started by analysing real user behaviour patterns, then designed the conversation flows around how customers actually use the service. It handles bookings and support around the clock, significantly cut response times, and is built on DoubleTick with Meta Flow automation. It's not just a FAQ bot — it's a proper customer experience tool built on data.`,
     suggestions: ['Heat Seal label system', 'All projects', 'Current job', 'Key achievements'],
   },
 
@@ -334,7 +334,7 @@ const INTENTS = [
   {
     keywords: ['heat seal', 'heat seal label system', 'garment tracking', 'label system', 'garment label'],
     match: q => /\b(heat seal|garment track|label system|garment label|heat seal label)\b/.test(q),
-    respond: () => `The Heat Seal Label System is something Mohamed implemented at LaundryBox to solve a real operational problem — garments getting mixed up or lost in the process. Every item that comes in now gets a heat seal label, and it's tracked through every stage: wash, dry, fold, delivery. It transformed accuracy and completely changed how departments communicate about orders. It was a cross-functional rollout involving operations, customer service, and IT — the kind of project that looks simple but requires careful coordination to actually work.`,
+    respond: () => `The Heat Seal Label System is something Mohamed implemented at Laundrybox to solve a real operational problem — garments getting mixed up or lost in the process. Every item that comes in now gets a heat seal label, and it's tracked through every stage: wash, dry, fold, delivery. It transformed accuracy and completely changed how departments communicate about orders. It was a cross-functional rollout involving operations, customer service, and IT — the kind of project that looks simple but requires careful coordination to actually work.`,
     suggestions: ['WhatsApp chatbot', 'All projects', 'Current job', 'Contact Mohamed'],
   },
 
@@ -342,7 +342,7 @@ const INTENTS = [
   {
     keywords: ['erp', 'odoo', 'zoho', 'quickbill', 'tally', 'cleancloud', 'erp expertise', 'erp systems'],
     match: q => /\b(erp|odoo|zoho|quickbill|tally|enterprise resource|cleancloud|erp expertise|erp systems|erp experience|erp rollout|erp implementation)\b/.test(q),
-    respond: () => `ERP is genuinely Mohamed's deepest technical area. He's been doing **Odoo** for 4+ years at expert level — custom modules, data migration, go-live support, the full cycle. He also knows **Zoho Suite**, **QuickBill** (currently at LaundryBox), **Tally**, and **Cleancloud**. He's led end-to-end ERP rollouts across multi-brand businesses, training 50+ staff and handling everything from requirements through post-go-live. It's a real differentiator — a lot of IT people know ERP in theory, fewer have actually shipped one.`,
+    respond: () => `ERP is genuinely Mohamed's deepest technical area. He's been doing **Odoo** for 4+ years at expert level — custom modules, data migration, go-live support, the full cycle. He also knows **Zoho Suite**, **QuickBill** (currently at Laundrybox), **Tally**, and **Cleancloud**. He's led end-to-end ERP rollouts across multi-brand businesses, training 50+ staff and handling everything from requirements through post-go-live. It's a real differentiator — a lot of IT people know ERP in theory, fewer have actually shipped one.`,
     suggestions: ['CRM experience', 'Previous job', 'Technical skills', 'All projects'],
   },
 
@@ -350,7 +350,7 @@ const INTENTS = [
   {
     keywords: ['crm', 'reelo', 'freshdesk', 'zoho crm', 'customer relationship', 'crm experience'],
     match: q => /\b(crm|customer rel|reelo|freshdesk|zoho crm|crm experience|crm platform|lead conversion)\b/.test(q),
-    respond: () => `He's worked with several CRM platforms — **Zoho CRM**, **Reelo** (which drove a 20% conversion lift at MFoods), **DoubleTick** for WhatsApp CRM at LaundryBox, and **Freshdesk** for support ticketing. The Reelo CRM implementation at MFoods is a good example of his approach: he didn't just deploy it, he structured the lead tracking process and tied it to measurable outcomes. The 20% conversion improvement came from that whole redesign, not just the tool.`,
+    respond: () => `He's worked with several CRM platforms — **Zoho CRM**, **Reelo** (which drove a 20% conversion lift at MFoods), **DoubleTick** for WhatsApp CRM at Laundrybox, and **Freshdesk** for support ticketing. The Reelo CRM implementation at MFoods is a good example of his approach: he didn't just deploy it, he structured the lead tracking process and tied it to measurable outcomes. The 20% conversion improvement came from that whole redesign, not just the tool.`,
     suggestions: ['ERP expertise', 'WhatsApp chatbot', 'Digital marketing', 'Key achievements'],
   },
 
@@ -358,7 +358,7 @@ const INTENTS = [
   {
     keywords: ['security', 'cybersecurity', 'firewall', 'vpn', 'endpoint', 'cyber'],
     match: q => /\b(security|cybersecurity|cyber|firewall|vpn|encrypt|endpoint|threat|breach|protect|data safe|zero breach|incident response)\b/.test(q),
-    respond: () => `Security is something he takes seriously at every role. He's done firewall configuration, endpoint protection, VPN setup, data encryption, and IoT security for the locker network at LaundryBox. He's run staff security awareness training and built incident response procedures. The most telling stat: **zero critical security incidents** across his entire career. That's not luck — that's consistent, layered security practice.`,
+    respond: () => `Security is something he takes seriously at every role. He's done firewall configuration, endpoint protection, VPN setup, data encryption, and IoT security for the locker network at Laundrybox. He's run staff security awareness training and built incident response procedures. The most telling stat: **zero critical security incidents** across his entire career. That's not luck — that's consistent, layered security practice.`,
     suggestions: ['Cloud & DevOps', 'IoT systems', 'Key achievements', 'Current job'],
   },
 
@@ -390,7 +390,7 @@ const INTENTS = [
   {
     keywords: ['digital marketing', 'marketing', 'seo', 'google ads', 'analytics', 'campaign'],
     match: q => /\b(marketing|seo|campaign|social media|google ads|analytics|digital marketing|engagement|clarity|appsflyer)\b/.test(q),
-    respond: () => `This is where Mohamed stands out from most IT people — he genuinely runs digital marketing. **SEO** (including AI SEO), **Google Analytics**, **Google Ads**, social campaigns. At MFoods he co-led campaigns that grew online engagement by 35%. At LaundryBox he drives digital strategy alongside the marketing team. He uses **MS Clarity** for heatmaps, **Firebase** and **AppsFlyer** for app analytics. It's data-driven marketing, not just social posting.`,
+    respond: () => `This is where Mohamed stands out from most IT people — he genuinely runs digital marketing. **SEO** (including AI SEO), **Google Analytics**, **Google Ads**, social campaigns. At MFoods he co-led campaigns that grew online engagement by 35%. At Laundrybox he drives digital strategy alongside the marketing team. He uses **MS Clarity** for heatmaps, **Firebase** and **AppsFlyer** for app analytics. It's data-driven marketing, not just social posting.`,
     suggestions: ['CRM experience', 'Key achievements', 'Design & creative', 'Contact Mohamed'],
   },
 
@@ -406,7 +406,7 @@ const INTENTS = [
   {
     keywords: ['iot', 'iot systems', 'smart locker', 'cctv', 'yeastar', 'tracksolid', 'locker'],
     match: q => /\b(iot|iot systems|locker|smart locker|hardware|tracksolid|pabx|yeastar|cctv|smart system|firmware|iot infrastructure|iot network)\b/.test(q),
-    respond: () => `**IoT & Smart Systems** is a growing part of his expertise at LaundryBox. He manages:\n\n• **100+ Smart Lockers** — firmware updates, cloud sync, 24/7 uptime\n• **Locker Management Software** — custom backend, user app integration\n• **Hardware Tracking** — Tracksolid platform for device monitoring\n• **CCTV Infrastructure** — security cameras, remote monitoring\n• **IP Telephony** — Yeastar PABX system for customer support\n• **IoT Security** — encryption, access control, threat detection\n\nThis is cutting-edge work — most IT people don't have hands-on IoT experience. He's doing industrial-grade operational technology, not just office IT.`,
+    respond: () => `**IoT & Smart Systems** is a growing part of his expertise at Laundrybox. He manages:\n\n• **100+ Smart Lockers** — firmware updates, cloud sync, 24/7 uptime\n• **Locker Management Software** — custom backend, user app integration\n• **Hardware Tracking** — Tracksolid platform for device monitoring\n• **CCTV Infrastructure** — security cameras, remote monitoring\n• **IP Telephony** — Yeastar PABX system for customer support\n• **IoT Security** — encryption, access control, threat detection\n\nThis is cutting-edge work — most IT people don't have hands-on IoT experience. He's doing industrial-grade operational technology, not just office IT.`,
     suggestions: ['Current job', 'Cybersecurity', 'Technical skills', 'Contact Mohamed'],
   },
 
@@ -439,7 +439,7 @@ const INTENTS = [
   {
     keywords: ['resume', 'cv', 'download resume', 'pdf', 'download cv'],
     match: q => /\b(resume|cv|download|pdf|full profile|send resume|your resume|download resume|download cv)\b/.test(q),
-    respond: () => `His **full resume** is available for download — covers all positions, skills, achievements, and certifications. The resume includes:\n\n✓ Work history (2021-present)\n✓ Technical stack (ERP, Cloud, Security, Marketing Tech)\n✓ Key projects and measurable results\n✓ Education & certifications\n✓ Contact information\n\nYou can download it directly from the portfolio page using the Download Resume button, or email him at **mohamedyasief@gmail.com** to request it.`,
+    respond: () => `His **full resume** is available for download — covers all positions, skills, achievements, and certifications. The resume includes:\n\n✓ Work history (2021-present)\n✓ Technical stack (IT administration, infrastructure and security, cloud, software development, ERP/CRM, marketing analytics)\n✓ Key projects and measurable results\n✓ Education & certifications\n✓ Contact information\n\nYou can download it directly from the portfolio page using the Download Resume button, or email him at **mohamedyasief@gmail.com** to request it.`,
     suggestions: ['Contact Mohamed', 'Current job', 'Key achievements', 'Is he available to hire?'],
   },
 
@@ -456,7 +456,7 @@ const INTENTS = [
     intentType: 'achievements',
     keywords: ['key achievements', 'achievements', 'accomplishments', 'results', 'impact'],
     match: q => /\b(key achievements|achievements|accomplish|result|outcome|impact|success|milestone|what did he|deliver|numbers)\b/.test(q),
-    respond: () => `The numbers that stand out from his career:\n\n• Built a **24/7 WhatsApp chatbot** from scratch at LaundryBox\n• Implemented the **Heat Seal garment tracking system**\n• **+20%** CRM lead conversion at MFoods\n• **+35%** online engagement through digital campaigns\n• **+15%** operational efficiency gain\n• **99%+** system uptime across all managed infrastructure\n• **Zero** critical security incidents, ever\n\nAll documented real-world outcomes.`,
+    respond: () => `The numbers that stand out from his career:\n\n• Built a **24/7 WhatsApp chatbot** from scratch at Laundrybox\n• Implemented the **Heat Seal garment tracking system**\n• **+20%** CRM lead conversion at MFoods\n• **+35%** online engagement through digital campaigns\n• **+15%** operational efficiency gain\n• **99%+** system uptime across all managed infrastructure\n• **Zero** critical security incidents, ever\n\nAll documented real-world outcomes.`,
     suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Contact Mohamed', 'Previous job'],
   },
 
@@ -464,7 +464,7 @@ const INTENTS = [
   {
     keywords: ['all projects', 'projects', 'portfolio', 'what has he built', 'key projects'],
     match: q => /\b(all projects|projects|portfolio|built|created|implement|launch|deploy|key projects|what has he (done|built)|worked on)\b/.test(q),
-    respond: () => `His key projects:\n\n**01 · 24/7 WhatsApp Chatbot** — built from scratch at LaundryBox for bookings and support\n**02 · Heat Seal Label System** — garment tracking that transformed LaundryBox operations\n**03 · End-to-End ERP Rollout** — Odoo across 3 brands, 50+ staff trained\n**04 · Enterprise Infrastructure Upgrade** — network re-architecture, cloud integration, 15% efficiency gain\n**05 · Cybersecurity Program** — layered security framework, zero breaches\n**06 · CRM & Marketing Overhaul** — +20% conversions, +35% engagement`,
+    respond: () => `His key projects:\n\n**01 · 24/7 WhatsApp Chatbot** — built from scratch at Laundrybox for bookings and support\n**02 · Heat Seal Label System** — garment tracking that transformed Laundrybox operations\n**03 · End-to-End ERP Rollout** — Odoo across 3 brands, 50+ staff trained\n**04 · Enterprise Infrastructure Upgrade** — network re-architecture, cloud integration, 15% efficiency gain\n**05 · Cybersecurity Program** — layered security framework, zero breaches\n**06 · CRM & Marketing Overhaul** — +20% conversions, +35% engagement`,
     suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Heat Seal label system', 'Key achievements'],
   },
 
@@ -488,7 +488,7 @@ const INTENTS = [
   {
     keywords: ['where is he based?', 'dubai', 'uae', 'location', 'relocate'],
     match: q => /\b(where.*based|where.*located|dubai|uae|united arab emirates|based in|located in|relocate|kerala|bangalore|current location|where is he)\b/.test(q),
-    respond: () => `He's based in **Dubai, UAE**. Relocated there in May 2025 for the LaundryBox role. Before that he was in Kerala and Bangalore, India for about 4 years. He's available for roles in Dubai and open to discussing other arrangements.`,
+    respond: () => `He's based in **Dubai, UAE**. Relocated there in May 2025 for the Laundrybox role. Before that he was in Kerala and Bangalore, India for about 4 years. He's available for roles in Dubai and open to discussing other arrangements.`,
     suggestions: ['Current job', 'Previous job', 'Contact Mohamed', 'Is he available to hire?'],
   },
 

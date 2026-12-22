@@ -846,8 +846,8 @@ initThemeToggle();
 const tLines=[
   {t:'cmd',txt:'whoami'},{t:'out',txt:'<span>Mohamed Yasief</span> — IT Administrator'},
   {t:'cmd',txt:'cat location.txt'},{t:'out',txt:'Dubai, United Arab Emirates 🇦🇪'},
-  {t:'cmd',txt:'cat current_role.txt'},{t:'out',txt:'IT Administrator @ <span>LaundryBox Dubai</span>'},
-  {t:'cmd',txt:'ls skills/'},{t:'out',txt:'ERP  Networks  Security  Cloud  DevOps  Marketing'},
+  {t:'cmd',txt:'cat current_role.txt'},{t:'out',txt:'IT Administrator @ <span>Laundrybox LLC</span>'},
+  {t:'cmd',txt:'ls skills/'},{t:'out',txt:'SysAdmin  Networks  Security  Cloud  iOS  Android  Marketing'},
   {t:'cmd',txt:'./status.sh'},{t:'out',txt:'✓ Available for new opportunities'},
 ];
 let tIdx=0,chIdx=0,typing=false;
@@ -911,9 +911,9 @@ function runHireSequence(){
 }
 const TERM_CMDS={
   help:()=>'commands: <span>help whoami skills experience projects resume contact theme clear hire</span>',
-  whoami:()=>'Mohamed Yasief — IT Administrator &middot; ERP Specialist &middot; Dubai',
-  skills:()=>'ERP &middot; Networks &middot; Security &middot; Cloud/DevOps &middot; Python &middot; Digital Marketing',
-  experience:()=>'LaundryBox Dubai (2025–now) &middot; Muffin House / MFoods, India (2021–2025)',
+  whoami:()=>'Mohamed Yasief — IT Administrator &middot; System Administrator &middot; Software Engineer &middot; Dubai',
+  skills:()=>'Systems &middot; Networks &middot; Security &middot; Cloud &middot; iOS/Android &middot; Python &middot; ERP/CRM &middot; Digital Marketing',
+  experience:()=>'Laundrybox LLC, Dubai (2025–now) &middot; Muffin House / Yumm Bites / MFoods, India (2021–2025)',
   projects:()=>{ setTimeout(()=>goTo(6,true),350); return 'opening Key Projects…'; },
   resume:()=>{ const a=document.createElement('a');a.href='Mohamed_Yasief_IT_Administrator_Resume.pdf';a.download='';a.click(); return 'downloading resume.pdf…'; },
   contact:()=>'mohamedyasief@gmail.com &middot; wa.me/971503593856 &middot; linkedin.com/in/yasief',
@@ -1373,14 +1373,14 @@ window.toast=toast;
     {g:'Navigate',ic:ic('i-target'),label:'Hero',desc:'Introduction & overview',tag:'01',fn:()=>goTo(0)},
     {g:'Navigate',ic:ic('i-spark'), label:'Reflex Game',desc:'Interactive mini-game + 3D',tag:'02',fn:()=>goTo(1)},
     {g:'Navigate',ic:ic('i-users'), label:'About Me',desc:'Background & philosophy',tag:'03',fn:()=>goTo(2)},
-    {g:'Navigate',ic:ic('i-list'),  label:'Experience',desc:'LaundryBox · Muffin House',tag:'04',fn:()=>goTo(3)},
+    {g:'Navigate',ic:ic('i-list'),  label:'Experience',desc:'Laundrybox · Muffin House',tag:'04',fn:()=>goTo(3)},
     {g:'Navigate',ic:ic('i-server'),label:'IT Dashboard',desc:'Live metrics & system status',tag:'05',fn:()=>goTo(4)},
     {g:'Navigate',ic:ic('i-tool'),  label:'Technical Skills',desc:'Skill bars & proficiency',tag:'06',fn:()=>goTo(5)},
     {g:'Navigate',ic:ic('i-rocket'),label:'Key Projects',desc:'4 impact projects',tag:'07',fn:()=>goTo(6)},
     {g:'Navigate',ic:ic('i-chart'), label:'Achievements',desc:'Measurable outcomes',tag:'08',fn:()=>goTo(7)},
     {g:'Navigate',ic:ic('i-mail'),  label:'Contact',desc:'Get in touch',tag:'09',fn:()=>goTo(8)},
     {g:'Navigate',ic:ic('i-users'), label:'My Story',desc:'Education, journey & how I work',tag:'',fn:()=>{close();if(window.openModal)window.openModal('story-modal');}},
-    {g:'Navigate',ic:ic('i-network'),label:'System Architecture',desc:'Real LaundryBox stack diagram',tag:'',fn:()=>{close();if(window.openModal)window.openModal('arch-modal');}},
+    {g:'Navigate',ic:ic('i-network'),label:'System Architecture',desc:'Real Laundrybox stack diagram',tag:'',fn:()=>{close();if(window.openModal)window.openModal('arch-modal');}},
     {g:'Navigate',ic:ic('i-search'), label:'FAQ',desc:'Straight answers to common questions',tag:'',fn:()=>{close();if(window.openModal)window.openModal('faq-modal');}},
     {g:'Navigate',ic:ic('i-spark'),  label:'Watch my intro',desc:'45-second video introduction',tag:'',fn:()=>{close();if(window.openModal)window.openModal('video-modal');}},
     {g:'Actions', ic:ic('i-mail'),  label:'Copy Email',desc:'mohamedyasief@gmail.com',tag:'',fn:()=>copy('mohamedyasief@gmail.com','Email copied!')},
@@ -1433,7 +1433,7 @@ window.toast=toast;
   // Save Mohamed as a phone contact (client-side vCard, no backend).
   function saveVCard(){
     const v=['BEGIN:VCARD','VERSION:3.0','N:Yasief;Mohamed;;;','FN:Mohamed Yasief',
-      'TITLE:IT Administrator & ERP Specialist','TEL;TYPE=CELL:+971503593856',
+      'TITLE:IT Administrator | System Administrator | Software Engineer','TEL;TYPE=CELL:+971503593856',
       'EMAIL:mohamedyasief@gmail.com','URL:https://yasief.github.io/Portfolio/',
       'URL:https://linkedin.com/in/yasief','ADR;TYPE=WORK:;;Dubai;;;;UAE','END:VCARD'].join('\r\n');
     const blob=new Blob([v],{type:'text/vcard'});
@@ -1445,7 +1445,7 @@ window.toast=toast;
   // Native share sheet on mobile; copy-link fallback on desktop.
   async function shareProfile(){
     const url=location.href.split('#')[0];
-    try{ if(navigator.share){ await navigator.share({title:'Mohamed Yasief — IT Administrator · Dubai',text:'IT Administrator & ERP Specialist · Dubai',url}); return; } }catch(e){ return; }
+    try{ if(navigator.share){ await navigator.share({title:'Mohamed Yasief — IT Administrator · Dubai',text:'IT Administrator · System Administrator · Software Engineer · Dubai',url}); return; } }catch(e){ return; }
     try{ await navigator.clipboard.writeText(url); toast('Link copied!'); }catch(e){ toast('Copy failed'); }
     close();
   }
@@ -1705,7 +1705,7 @@ window.toast=toast;
   const STEPS=[
     {sel:'#cmd-hint',   title:'Command palette',      body:'Press <span class="tk">⌘K</span> / <span class="tk">Ctrl&nbsp;K</span> — or click here — to jump to any section or run actions like copying my email or downloading the résumé.', place:'bottom'},
     {sel:'#dots',       title:'Section navigation',   body:'These dots move between the nine sections. Arrow keys and digits <span class="tk">1</span>–<span class="tk">9</span> work too.', place:'left'},
-    {sel:'.h-ctas',     title:'Reach me in one click',body:'Email, WhatsApp, LinkedIn, or grab the one-page résumé — all right here.', place:'top'},
+    {sel:'.h-ctas',     title:'Reach me in one click',body:'Email, WhatsApp, LinkedIn, or grab the résumé — all right here.', place:'top'},
     {sel:'#theme-toggle',title:'Make it yours',       body:'Switch between Night, Day and Solar themes anytime.', place:'bottom'},
     {sel:'#chat-toggle-btn',title:'Ask my AI assistant',body:'Got a question about my experience or stack? Ask the assistant — it answers in seconds.', place:'left'}
   ];

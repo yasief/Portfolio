@@ -28,16 +28,19 @@ const AR = {
   // ── Hero ──
   '// IT Administrator · Dubai, UAE': '// مسؤول تقنية المعلومات · دبي، الإمارات',
   'Administrator': 'مسؤول تقنية المعلومات',
-  'ERP Specialist': 'أخصائي أنظمة تخطيط الموارد',
+  'System Administrator': 'مسؤول أنظمة',
+  'Software Engineer': 'مهندس برمجيات',
   'Digital Marketing': 'التسويق الرقمي',
   'Get in Touch': 'تواصل معي',
   'Resume': 'السيرة الذاتية',
-  'ERP Systems': 'أنظمة تخطيط الموارد',
-  'IT Security': 'أمن المعلومات',
-  'Endpoint · Firewall · DR': 'حماية الأجهزة · جدار حماية · التعافي',
-  'Cloud & DevOps': 'الحوسبة السحابية',
-  'CRM · Campaigns': 'إدارة العملاء · الحملات',
-  'Web Management': 'إدارة المواقع',
+  'IT Administration': 'إدارة تقنية المعلومات',
+  'Systems · Networks · Support': 'الأنظمة · الشبكات · الدعم',
+  'Infrastructure & Security': 'البنية التحتية والأمن',
+  'Firewalls · Backup · DR': 'جدران الحماية · النسخ الاحتياطي · التعافي',
+  'Cloud & Hosting': 'السحابة والاستضافة',
+  'Mobile & Web Dev': 'تطوير التطبيقات والويب',
+  'Marketing & Analytics': 'التسويق والتحليلات',
+  'Ads · AppsFlyer · SEO': 'الإعلانات · AppsFlyer · SEO',
 
   // ── Ticker / stats ──
   'UPTIME': 'زمن التشغيل',
@@ -70,8 +73,8 @@ const AR = {
   'Results-driven,': 'مدفوع بالنتائج،',
   'always': 'ودائم',
   'evolving': 'التطوّر',
-  'IT Administrator with deep expertise in ERP systems, IT infrastructure, and digital marketing. I bridge the gap between technology and business — optimising processes, securing systems, and empowering teams.':
-    'مسؤول تقنية معلومات يمتلك خبرة عميقة في أنظمة تخطيط الموارد والبنية التحتية التقنية والتسويق الرقمي. أَصِل بين التقنية والأعمال — بتحسين العمليات وتأمين الأنظمة وتمكين الفرق.',
+  'IT Administrator spanning system administration, infrastructure, network security and support — plus hands-on iOS and Android development, middleware integration and digital marketing. Sole IT admin for a multi-brand business in Dubai, where I built and launched two production customer apps.':
+    'مسؤول تقنية معلومات يغطي إدارة الأنظمة والبنية التحتية وأمن الشبكات والدعم الفني — إضافةً إلى تطوير عملي لتطبيقات iOS وAndroid وتكامل الأنظمة الوسيطة والتسويق الرقمي. المسؤول الوحيد عن تقنية المعلومات في شركة متعددة العلامات التجارية بدبي، حيث بنيتُ وأطلقتُ تطبيقين للعملاء.',
   'Years Experience': 'سنوات الخبرة',
   'Brands Managed': 'العلامات التجارية المُدارة',
   'CRM Lead Conversion': 'تحويل العملاء المحتملين',
@@ -90,34 +93,30 @@ const AR = {
   'Dubai, UAE': 'دبي، الإمارات',
   'May 2025 – Present': 'مايو ٢٠٢٥ – حتى الآن',
   'Feb 2021 – Mar 2025': 'فبراير ٢٠٢١ – مارس ٢٠٢٥',
-  'Smart Tech · IoT · Laundry Services': 'تقنيات ذكية · إنترنت الأشياء · خدمات الغسيل',
   'Live Role': 'الدور الحالي',
+  'Laundry & Dry-Cleaning · Multi-Brand': 'الغسيل والتنظيف الجاف · علامات متعددة',
+  'Sole IT administrator for a multi-brand laundry and dry-cleaning business in Dubai — Laundrybox and Diva Laundry. I built and launched both customer apps single-handedly, and run the systems, integrations and marketing tech behind them.':
+    'المسؤول الوحيد عن تقنية المعلومات في شركة غسيل وتنظيف جاف متعددة العلامات في دبي — Laundrybox وDiva Laundry. بنيتُ وأطلقتُ تطبيقَي العملاء بمفردي، وأدير الأنظمة والتكاملات وتقنيات التسويق التي تقف خلفهما.',
+  'Mobile App Development': 'تطوير تطبيقات الهاتف',
+  'Built and launched the Laundrybox app (iOS and Android) from scratch, then the Diva Laundry app from the same codebase — both live since 2026':
+    'بنيتُ وأطلقتُ تطبيق Laundrybox (iOS وAndroid) من الصفر، ثم تطبيق Diva Laundry من الشيفرة نفسها — وكلاهما متاح منذ ٢٠٢٦',
+  'App Analytics & Release': 'تحليلات التطبيقات والإصدار',
+  'AppsFlyer attribution, Microsoft Clarity funnels, BrowserStack testing, and app-install campaigns with deep links':
+    'إسناد AppsFlyer ومسارات Microsoft Clarity واختبارات BrowserStack وحملات تثبيت التطبيق بروابط عميقة',
+  'Middleware & Integrations': 'الأنظمة الوسيطة والتكاملات',
+  'Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots built in DoubleTick':
+    'نظام وسيط على Azure يربط CleanCloud POS بالتطبيقات وبروبوتات الطلب عبر واتساب المبنية على DoubleTick',
+  'Systems & Infrastructure': 'الأنظمة والبنية التحتية',
+  'Google Workspace and user security, Hikvision PoE CCTV, and a Yeastar PBX integrated with Zoho CRM':
+    'Google Workspace وأمن المستخدمين، وكاميرات المراقبة Hikvision PoE، ومقسم Yeastar المتكامل مع Zoho CRM',
+  'Hosting, Web & Marketing Ops': 'الاستضافة والويب وعمليات التسويق',
+  "Hostinger migration, both brands' WordPress sites, PPC landing pages, and Meta, Google and TikTok ad accounts":
+    'ترحيل الاستضافة إلى Hostinger، وموقعا WordPress للعلامتين، وصفحات هبوط الإعلانات، وحسابات إعلانات Meta وGoogle وTikTok',
+  'Reporting & AI Video': 'التقارير والفيديو بالذكاء الاصطناعي',
+  'Automated reporting from AppsFlyer to Google Sheets, Porter Metrics and Looker Studio; AI-generated promo videos':
+    'تقارير مؤتمتة من AppsFlyer إلى Google Sheets وPorter Metrics وLooker Studio، وفيديوهات ترويجية مولّدة بالذكاء الاصطناعي',
   'Kerala & Bangalore, India': 'كيرالا وبنغالور، الهند',
   'Food & Beverage · Multi-Location': 'الأغذية والمشروبات · مواقع متعددة',
-  "LaundryBox is Dubai's pioneering smart laundry platform — combining custom high-tech lockers, a proprietary IoT system, and a 24/7 facility enabling residents to do laundry anytime without leaving their building. I keep this connected ecosystem running flawlessly around the clock.":
-    'LaundryBox هي المنصة الرائدة للغسيل الذكي في دبي — تجمع بين خزائن عالية التقنية ونظام إنترنت أشياء خاص ومنشأة تعمل على مدار الساعة تتيح للسكان غسل ملابسهم في أي وقت دون مغادرة المبنى. أُبقي هذه المنظومة المترابطة تعمل بسلاسة على مدار الساعة.',
-  'Infrastructure Management': 'إدارة البنية التحتية',
-  'Managing all IT infrastructure for smart locker network deployed across Dubai residential buildings':
-    'إدارة كامل البنية التحتية التقنية لشبكة الخزائن الذكية المنتشرة في المباني السكنية بدبي',
-  'IoT Security': 'أمن إنترنت الأشياء',
-  'Implementing security protocols across connected locker hardware and cloud-backend systems':
-    'تطبيق بروتوكولات الأمان على أجهزة الخزائن المتصلة وأنظمة الخوادم السحابية',
-  '24/7 System Uptime': 'تشغيل النظام على مدار الساعة',
-  'Ensuring zero-downtime operation of the proprietary locker management software platform':
-    'ضمان تشغيل منصة إدارة الخزائن دون أي انقطاع',
-  'App & Backend Support': 'دعم التطبيق والأنظمة الخلفية',
-  'Supporting mobile app integrations, payment systems, and customer-facing digital touchpoints':
-    'دعم تكاملات تطبيق الهاتف وأنظمة الدفع ونقاط التواصل الرقمية مع العملاء',
-  'Hardware Maintenance': 'صيانة الأجهزة',
-  'Coordinating locker hardware diagnostics, firmware updates, and preventive maintenance':
-    'تنسيق فحص أجهزة الخزائن وتحديث البرامج الثابتة والصيانة الوقائية',
-  'Tech-Led Process Improvement': 'تحسين العمليات تقنيًا',
-  'Partnering with ops and engineering on data-driven improvements to service delivery efficiency':
-    'التعاون مع فرق التشغيل والهندسة على تحسينات قائمة على البيانات لرفع كفاءة تقديم الخدمة',
-  'IoT Systems': 'أنظمة إنترنت الأشياء',
-  'Network Admin': 'إدارة الشبكات',
-  'Cybersecurity': 'الأمن السيبراني',
-  'Mobile App Support': 'دعم تطبيقات الهاتف',
   'Managed end-to-end IT operations across three brands and multiple locations — from server infrastructure and network reliability to ERP deployment, digital marketing campaigns, and vendor management. A high-impact role demanding both technical depth and strategic leadership.':
     'أدرتُ عمليات تقنية المعلومات بالكامل عبر ثلاث علامات تجارية ومواقع متعددة — من بنية الخوادم وموثوقية الشبكات إلى تطبيق أنظمة تخطيط الموارد وحملات التسويق الرقمي وإدارة المورّدين. دور عالي الأثر يتطلب عمقًا تقنيًا وقيادة استراتيجية.',
   'Multi-Site Infrastructure': 'بنية تحتية متعددة المواقع',
@@ -162,19 +161,23 @@ const AR = {
   'Technical': 'المهارات',
   'Skills': 'التقنية',
   'Core Technologies': 'التقنيات الأساسية',
-  'Networking & Security': 'الشبكات والأمن',
+  'System Administration': 'إدارة الأنظمة',
+  'User Accounts': 'حسابات المستخدمين',
+  'L1/L2 Support': 'الدعم بالمستويين ١ و٢',
+  'Troubleshooting': 'تشخيص الأعطال',
+  'Data Migration': 'ترحيل البيانات',
+  'Servers & LAN': 'الخوادم والشبكات المحلية',
+  'Antivirus': 'مكافحة الفيروسات',
+  'Backup & DR': 'النسخ الاحتياطي والتعافي',
+  'Software Development': 'تطوير البرمجيات',
+  'ERP, POS & CRM': 'تخطيط الموارد ونقاط البيع وإدارة العملاء',
+  'Digital Marketing & Analytics': 'التسويق الرقمي والتحليلات',
+  'AI & Creative Tools': 'أدوات الذكاء الاصطناعي والإبداع',
+  'Prompt Engineering': 'هندسة الأوامر',
+  'AI Video': 'فيديو بالذكاء الاصطناعي',
+  'Productivity': 'الإنتاجية',
   'Firewalls': 'جدران الحماية',
-  'Endpoint Security': 'أمن الأجهزة الطرفية',
-  'Database Management (SQL)': 'إدارة قواعد البيانات (SQL)',
-  'Backup/Recovery': 'النسخ الاحتياطي والاستعادة',
-  'Optimization': 'تحسين الأداء',
-  'Python Development': 'تطوير Python',
-  'Automation Scripts': 'برامج الأتمتة',
-  'Data Processing': 'معالجة البيانات',
   'Software & Platforms': 'البرمجيات والمنصات',
-  'CRM Platforms': 'منصات إدارة العملاء',
-  'Lead Management': 'إدارة العملاء المحتملين',
-  'Operating Systems': 'أنظمة التشغيل',
   'Professional Skills': 'المهارات المهنية',
   'Problem Solving': 'حل المشكلات',
   'Team Leadership': 'قيادة الفرق',
@@ -201,13 +204,13 @@ const AR = {
   '24/7 coverage · faster replies': 'تغطية على مدار الساعة · ردود أسرع',
   'Automation': 'الأتمتة',
   '24/7 WhatsApp Chatbot': 'روبوت محادثة واتساب على مدار الساعة',
-  'Built from scratch at LaundryBox — no template. Designed the conversation flows around real customer behaviour so it handles bookings and support around the clock (100+ daily interactions), significantly cutting response times. Built on DoubleTick with Meta Flow automation.':
-    'بُني من الصفر في LaundryBox دون أي قالب جاهز. صمّمتُ مسارات المحادثة بناءً على سلوك العملاء الفعلي ليتولى الحجوزات والدعم على مدار الساعة (أكثر من ١٠٠ تفاعل يوميًا)، مما قلّص زمن الاستجابة بشكل كبير. مبني على DoubleTick مع أتمتة Meta Flow.',
+  'Built from scratch at Laundrybox — no template. Designed the conversation flows around real customer behaviour so it handles bookings and support around the clock (100+ daily interactions), significantly cutting response times. Built on DoubleTick with Meta Flow automation.':
+    'بُني من الصفر في Laundrybox دون أي قالب جاهز. صمّمتُ مسارات المحادثة بناءً على سلوك العملاء الفعلي ليتولى الحجوزات والدعم على مدار الساعة (أكثر من ١٠٠ تفاعل يوميًا)، مما قلّص زمن الاستجابة بشكل كبير. مبني على DoubleTick مع أتمتة Meta Flow.',
   'Order accuracy transformed': 'نقلة في دقة الطلبات',
   'IoT & Ops': 'إنترنت الأشياء والتشغيل',
   'Heat Seal Garment Tracking': 'تتبّع الملابس بملصقات حرارية',
-  'Solved a real operational problem at LaundryBox — garments getting mixed up or lost. Every item now gets a heat-seal label tracked through every stage: wash, dry, fold, delivery. A cross-functional rollout across operations, customer service, and IT that transformed accuracy.':
-    'حلَّ مشكلة تشغيلية حقيقية في LaundryBox — اختلاط الملابس أو ضياعها. أصبحت كل قطعة تحمل ملصقًا حراريًا يُتتبع عبر كل مرحلة: الغسل والتجفيف والطي والتسليم. تطبيق شامل شمل التشغيل وخدمة العملاء وتقنية المعلومات، وأحدث نقلة في الدقة.',
+  'Solved a real operational problem at Laundrybox — garments getting mixed up or lost. Every item now gets a heat-seal label tracked through every stage: wash, dry, fold, delivery. A cross-functional rollout across operations, customer service, and IT that transformed accuracy.':
+    'حلَّ مشكلة تشغيلية حقيقية في Laundrybox — اختلاط الملابس أو ضياعها. أصبحت كل قطعة تحمل ملصقًا حراريًا يُتتبع عبر كل مرحلة: الغسل والتجفيف والطي والتسليم. تطبيق شامل شمل التشغيل وخدمة العملاء وتقنية المعلومات، وأحدث نقلة في الدقة.',
   'Process Design': 'تصميم العمليات',
   'Tracking': 'التتبّع',
   '15% efficiency gain': 'زيادة كفاءة ١٥٪',

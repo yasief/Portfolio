@@ -1,7 +1,7 @@
 {
-  "name": "Mohamed Yasief — IT Administrator & ERP Specialist",
+  "name": "Mohamed Yasief — IT Administrator & Software Engineer",
   "short_name": "M. Yasief",
-  "description": "IT Administrator & ERP Specialist · Dubai · Odoo · Zoho · AWS · IoT · 99.7% uptime delivered.",
+  "description": "IT Administrator · System Administrator · Software Engineer · Dubai.",
   "start_url": "./?src=pwa",
   "scope": "./",
   "display": "standalone",
@@ -20,6 +20,6 @@
   "shortcuts": [
     { "name": "Contact", "short_name": "Contact", "url": "./?go=contact", "description": "Email, phone & LinkedIn" },
     { "name": "Projects", "short_name": "Projects", "url": "./?go=projects", "description": "Case studies & results" },
-    { "name": "Résumé (PDF)", "short_name": "Résumé", "url": "Mohamed_Yasief_IT_Administrator_Resume.pdf", "description": "Download the one-page résumé" }
+    { "name": "Résumé (PDF)", "short_name": "Résumé", "url": "Mohamed_Yasief_IT_Administrator_Resume.pdf", "description": "Download the résumé" }
   ]
 }

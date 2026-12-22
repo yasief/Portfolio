@@ -904,7 +904,7 @@ function termPrint(txt,kind){
 }
 function runHireSequence(){
   try{ localStorage.setItem('yasiefHireFound','1'); }catch(e){}
-  const steps=['$ ./hire_mohamed.sh','&#9656; verifying credentials … ok','&#9656; checking availability … OPEN','&#9656; matching role … strong fit','✓ decision: HIRE — let’s talk 👇'];
+  const steps=['$ ./hire_yasief.sh','&#9656; verifying credentials … ok','&#9656; checking availability … OPEN','&#9656; matching role … strong fit','✓ decision: HIRE — let’s talk 👇'];
   let i=0;
   (function step(){ if(i>=steps.length){ termPrint('<a href="mailto:mohamedyasief@gmail.com">mohamedyasief@gmail.com</a> &middot; <a href="https://wa.me/971503593856" target="_blank" rel="noopener">WhatsApp</a>','out'); return; } termPrint(steps[i++],'out'); setTimeout(step,420); })();
   return null;
@@ -978,7 +978,7 @@ function triggerAbout(){
     let n=0;const el=document.getElementById(id);if(!el)return;
     const iv=setInterval(()=>{n=Math.min(n+end/40,end);el.innerHTML=Math.round(n)+(suf?`<span style="font-size:1.5rem">${suf}</span>`:'');if(n>=end)clearInterval(iv);},40);
   }
-  cu('cnt1',5,'+');cu('cnt2',3,'');cu('cnt3',20,'%');cu('cnt4',35,'%');
+  cu('cnt1',7,'+');cu('cnt2',3,'');cu('cnt3',20,'%');cu('cnt4',35,'%');
   document.querySelectorAll('.sf').forEach(b=>{b.style.width=(b.dataset.w||50)+'%';});
   
   // Reset terminal animation state
@@ -1386,9 +1386,9 @@ window.toast=toast;
     {g:'Actions', ic:ic('i-mail'),  label:'Copy Email',desc:'mohamedyasief@gmail.com',tag:'',fn:()=>copy('mohamedyasief@gmail.com','Email copied!')},
     {g:'Actions', ic:ic('i-phone'), label:'Copy Phone',desc:'+971 50 359 3856',tag:'',fn:()=>copy('+971503593856','Phone copied!')},
     {g:'Actions', ic:ic('i-linkedin'),label:'LinkedIn',desc:'linkedin.com/in/yasief',tag:'',fn:()=>window.open('https://linkedin.com/in/yasief','_blank','noopener')},
-    {g:'Actions', ic:ic('i-phone'), label:'WhatsApp Mohamed',desc:'Chat on WhatsApp',tag:'',fn:()=>window.open('https://wa.me/971503593856?text=Hi%20Mohamed%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20role%2Fproject.','_blank','noopener')},
+    {g:'Actions', ic:ic('i-phone'), label:'WhatsApp Yasief',desc:'Chat on WhatsApp',tag:'',fn:()=>window.open('https://wa.me/971503593856?text=Hi%20Yasief%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20role%2Fproject.','_blank','noopener')},
     {g:'Actions', ic:ic('i-download'),label:'Download Resume',desc:'PDF · Mohamed Yasief',tag:'',fn:()=>{const a=document.createElement('a');a.href='Mohamed_Yasief_IT_Administrator_Resume.pdf';a.download='';a.click();}},
-    {g:'Actions', ic:ic('i-users'),  label:'Save contact (.vcf)',desc:'Add Mohamed to your contacts',tag:'',fn:()=>saveVCard()},
+    {g:'Actions', ic:ic('i-users'),  label:'Save contact (.vcf)',desc:'Add Yasief to your contacts',tag:'',fn:()=>saveVCard()},
     {g:'Actions', ic:ic('i-arrow'),  label:'Share this profile',desc:'Send or copy the link',tag:'',fn:()=>shareProfile()},
     {g:'Actions', ic:ic('i-moon'),   label:'Switch theme',desc:'Night · Day · Solar',tag:'',fn:()=>{const t=document.getElementById('theme-toggle');if(t)t.click();}},
     {g:'Actions', ic:ic('i-spark'),  label:'Take a quick tour',desc:'30-second guided walkthrough',tag:'',fn:()=>{close();if(typeof window.startTour==='function')setTimeout(window.startTour,180);}},
@@ -1430,9 +1430,9 @@ window.toast=toast;
     const ms=Math.max(1,Math.round(((performance&&performance.now)?performance.now():Date.now())-t0));
     toast('● Site responded in '+ms+' ms');
   }
-  // Save Mohamed as a phone contact (client-side vCard, no backend).
+  // Save Yasief as a phone contact (client-side vCard, no backend).
   function saveVCard(){
-    const v=['BEGIN:VCARD','VERSION:3.0','N:Yasief;Mohamed;;;','FN:Mohamed Yasief',
+    const v=['BEGIN:VCARD','VERSION:3.0','N:;Mohamed Yasief;;;','FN:Mohamed Yasief','NICKNAME:Yasief',
       'TITLE:IT Administrator | System Administrator | Software Engineer','TEL;TYPE=CELL:+971503593856',
       'EMAIL:mohamedyasief@gmail.com','URL:https://yasief.github.io/Portfolio/',
       'URL:https://linkedin.com/in/yasief','ADR;TYPE=WORK:;;Dubai;;;;UAE','END:VCARD'].join('\r\n');
@@ -1600,27 +1600,22 @@ window.toast=toast;
   paint(); setInterval(paint,60000);
 })();
 
-/* ═══ COMMAND PALETTE: Mac key label + mobile launcher ═══ */
+/* ═══ COMMAND PALETTE: Mac key label + phone search button ═══ */
 (function(){
   const isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||'')||/Mac OS X/.test(navigator.userAgent||'');
   if(isMac){
     document.querySelectorAll('#cmd-hint .ck').forEach(el=>{ if(el.textContent.trim()==='Ctrl') el.textContent='⌘'; });
     document.querySelectorAll('#cmd-footer .ck').forEach(el=>{ if(el.textContent.trim()==='Ctrl K') el.textContent='⌘ K'; });
   }
-  // Touch/coarse-pointer devices can't press Ctrl+K — give them a launcher button.
-  if(window.matchMedia('(hover: none), (pointer: coarse)').matches){
-    const fab=document.createElement('button');
-    fab.id='cmd-fab'; fab.type='button'; fab.setAttribute('aria-label','Open command menu');
-    fab.innerHTML='<svg width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>';
-    fab.addEventListener('click',()=>{ if(typeof window.openCmdPalette==='function') window.openCmdPalette(); });
-    document.body.appendChild(fab);
-  }
+  // Phones have no Ctrl+K: the search button in the top bar opens the same palette.
+  const ns=document.getElementById('nav-search');
+  if(ns) ns.addEventListener('click',()=>{ if(typeof window.openCmdPalette==='function') window.openCmdPalette(); });
 })();
 
-/* ═══ MOBILE: tuck the floating buttons away while reading ═══
-   On the long mobile scroll the search + chat launchers sit on top of body text.
-   Hide them while scrolling down; bring them back on any upward scroll, on the
-   hero, and at the very end of the page. Styled by body.fab-tuck in style.css. */
+/* ═══ PHONE: the chat launcher steps aside while reading ═══
+   On the long phone scroll the chat launcher sits on top of body text. Hide it while
+   scrolling down; bring it back on any upward scroll, on the hero, and at the very end
+   of the page. Styled by body.fab-tuck in style.css. */
 (function(){
   const mq=window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)');
   let lastY=window.scrollY, ticking=false;
@@ -1640,44 +1635,120 @@ window.toast=toast;
   window.addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
 })();
 
-/* ═══ HERO VIDEO LOOP (desktop only) ═══
-   A muted 7-second loop of the hero backdrop: same framing as the still, only the
-   city lights and traffic move. It is fetched after the page has loaded, and never
-   on phones, with reduced motion, on data-saver / 2G, or in the Daylight theme
-   (which hides the backdrop). It pauses whenever the hero is off-screen or the tab
-   is hidden. If it cannot load or play, the still simply stays. */
+/* ═══ PHONE SECTION BAR ═══
+   The bar at the bottom of the phone layout (#mnav). Each button goes to a section by
+   clicking that section's dot, so it follows whatever navigation is active; the lit
+   button follows the dots too, including sections without a button of their own. */
+(function(){
+  const bar=document.getElementById('mnav'), dotsEl=document.getElementById('dots');
+  if(!bar||!dotsEl) return;
+  const tabs=[...bar.querySelectorAll('[data-go]')];
+  // panel index -> button that stands for it (Dashboard sits under Work, Achievements under Projects)
+  const OWNER={2:2, 3:3, 4:3, 5:5, 6:6, 7:6, 8:8};
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('[data-go]'); if(!b) return;
+    const d=dotsEl.querySelector('.dot[data-i="'+b.dataset.go+'"]'); if(d) d.click();
+  });
+  function mark(){
+    const a=dotsEl.querySelector('.dot.active');
+    const own=OWNER[a?+a.dataset.i:0];
+    tabs.forEach(t=>{
+      const on=+t.dataset.go===own;
+      t.classList.toggle('on',on);
+      if(on) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current');
+    });
+  }
+  new MutationObserver(mark).observe(dotsEl,{subtree:true,attributes:true,attributeFilter:['class']});
+  mark();
+})();
+
+/* ═══ HERO VIDEO ═══
+   A muted aerial drone clip behind the hero. There are six files: the night flight and the
+   same flight in daylight (Day theme), each as a 4K cut for large high-resolution screens,
+   a 1080p cut for everything else in landscape, and a portrait cut for phones. The camera
+   glides out from the skyline, eases to a hover and glides back in along the same path, so
+   the last frame runs straight into the first and the plain `loop` attribute repeats it
+   with no cut. Each clip opens on its still's exact framing, is fetched only after the page
+   has loaded, and is skipped with reduced motion or on data-saver / 2G. Playback pauses
+   whenever the hero is off-screen or the tab is hidden. A 4K clip that is slow to start,
+   stalls or drops frames hands over to the 1080p cut for the rest of the visit. If a clip
+   cannot load or play, the still simply stays. */
 (function(){
   const hero=document.getElementById('p0');
   const bg=hero&&hero.querySelector('.h-bg');
   const vid=bg&&bg.querySelector('.h-vid');
   if(!vid||!vid.canPlayType||!vid.canPlayType('video/mp4; codecs="avc1.640028"')) return;
-  const stacked=window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)');
+  const tall=window.matchMedia('(max-width:768px),(orientation:portrait)');   // same test as the <picture>
   const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
   const conn=navigator.connection||{};
-  let ready=false, inView=true, started=false, failed=false;
+  let src='', ready=false, inView=true, failed=false;
+  let big=false, lite=false, stalls=0, watch=0;   // 4K clip loaded / given up on 4K / its stalls / its watchdog timer
+  let began=0, stalledAt=0;                       // when the current clip first played / when it last stalled
 
-  const allowed=()=>!failed&&!stacked.matches&&!calm.matches&&!conn.saveData&&
-    !/(^|-)2g$/.test(conn.effectiveType||'')&&document.body.dataset.theme!=='daylight';
+  const allowed=()=>!failed&&!calm.matches&&!conn.saveData&&!/(^|-)2g$/.test(conn.effectiveType||'');
+  const day=()=>document.body.dataset.theme==='daylight';
+  // 4K only where it shows: a wide window on a screen with more than 1440p-class pixels and
+  // a browser that decodes H.264 level 5.1. The speed a browser reports for the connection is
+  // a rough guess, so it is not used here; lighten() below reacts to how the clip really plays.
+  const uhd=()=>!lite&&window.innerWidth>=1280
+    &&Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=2500
+    &&!!vid.canPlayType('video/mp4; codecs="avc1.640033"')
+    &&!/3g$/.test(conn.effectiveType||'');
+  const wanted=()=>{
+    const d=vid.dataset, k=day()?'day':'src';
+    return tall.matches?d[k+'Tall']:(uhd()&&d[k+'Uhd'])||d[k];
+  };
 
   function sync(){
     if(!ready) return;
     const ok=allowed();
     if(!ok) bg.classList.remove('has-video');
+    if(ok&&src!==wanted()){                       // first run, the screen turned or the theme changed: load the cut that fits
+      bg.classList.remove('has-video');
+      src=wanted(); big=src===vid.dataset.srcUhd||src===vid.dataset.dayUhd;
+      stalls=0; began=0; stalledAt=0; clearTimeout(watch); watch=0;
+      vid.src=src;
+    }
     if(ok&&inView&&!document.hidden){
-      if(!started){ started=true; vid.src=vid.dataset.src; }
       const p=vid.play();
-      if(p&&p.catch) p.catch(()=>{});            // autoplay refused: the still stays
-    }else if(started){ vid.pause(); }
+      if(p&&p.catch) p.catch(()=>{});             // autoplay refused: the still stays
+      if(big&&!watch) watch=setTimeout(lighten,12000);   // a 4K clip gets 12 s to start
+    }else if(src){ vid.pause(); clearTimeout(watch); watch=0; }
   }
+  // The 4K clip is not keeping up on this connection or machine: use the 1080p cut from here on.
+  function lighten(){ if(big&&!lite){ lite=true; sync(); } }
 
-  vid.addEventListener('playing',()=>{ if(allowed()) bg.classList.add('has-video'); });
-  vid.addEventListener('error',()=>{ failed=true; bg.classList.remove('has-video'); });
+  vid.addEventListener('playing',()=>{
+    if(allowed()) bg.classList.add('has-video');
+    if(!big) return;
+    if(!began) began=performance.now();
+    clearTimeout(watch);
+    // Playing, but is it smooth? Once the page has settled, watch the frame counters for six
+    // seconds: more than one frame in seven dropped is not.
+    watch=setTimeout(()=>{
+      const q=vid.getVideoPlaybackQuality&&vid.getVideoPlaybackQuality();
+      if(!q) return;
+      const f0=q.totalVideoFrames, d0=q.droppedVideoFrames;
+      watch=setTimeout(()=>{
+        const r=vid.getVideoPlaybackQuality(), f=r.totalVideoFrames-f0;
+        if(f>90&&(r.droppedVideoFrames-d0)/f>0.15) lighten();
+      },6000);
+    },2500);
+  });
+  vid.addEventListener('waiting',()=>{            // ran dry mid-play; start-up hiccups and the loop's own seek do not count
+    const now=performance.now();
+    if(!big||vid.seeking||!began||now-began<3000||now-stalledAt<1500) return;
+    stalledAt=now;
+    if(++stalls>=2) lighten();
+  });
+  vid.addEventListener('error',()=>{ if(vid.getAttribute('src')){ failed=true; bg.classList.remove('has-video'); } });
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>{ inView=es[es.length-1].intersectionRatio>0.15; sync(); },
       {threshold:[0,0.15,0.5]}).observe(hero);
   }
   document.addEventListener('visibilitychange',sync);
-  [stacked,calm].forEach(m=>{ if(m.addEventListener) m.addEventListener('change',sync); else m.addListener(sync); });
+  [tall,calm].forEach(m=>{ if(m.addEventListener) m.addEventListener('change',sync); else m.addListener(sync); });
+  // Switching to or from the Day theme swaps the night clip for the daylight one.
   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
 
   // Start only once the page itself is up, so the video never competes with first paint.
@@ -1691,7 +1762,7 @@ window.toast=toast;
   const touch=window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const c=document.createElement('div'); c.id='coach';
   c.innerHTML='<div class="coach-inner"><strong>Tip</strong><span>'+
-    (touch?'Swipe or tap the dots to move between sections.':'Scroll, use ←/→ arrows, or press <span class="ck">Ctrl</span><span class="ck">K</span> to jump anywhere.')+
+    (touch?'Use the bar at the bottom to jump between sections.':'Scroll, use ←/→ arrows, or press <span class="ck">Ctrl</span><span class="ck">K</span> to jump anywhere.')+
     '</span><button type="button" id="coachTour">Take the tour</button><button type="button" id="coachClose">Got it</button></div>';
   document.body.appendChild(c);
   function dismiss(){ c.classList.add('gone'); setTimeout(()=>c.remove(),400); try{localStorage.setItem('yasiefCoachSeen','1');}catch(e){} }
@@ -1704,6 +1775,7 @@ window.toast=toast;
 (function(){
   const STEPS=[
     {sel:'#cmd-hint',   title:'Command palette',      body:'Press <span class="tk">⌘K</span> / <span class="tk">Ctrl&nbsp;K</span> — or click here — to jump to any section or run actions like copying my email or downloading the résumé.', place:'bottom'},
+    {sel:'#mnav',       title:'Section bar',          body:'Jump straight to any part of the page from here — it stays put while you scroll.', place:'top'},
     {sel:'#dots',       title:'Section navigation',   body:'These dots move between the nine sections. Arrow keys and digits <span class="tk">1</span>–<span class="tk">9</span> work too.', place:'left'},
     {sel:'.h-ctas',     title:'Reach me in one click',body:'Email, WhatsApp, LinkedIn, or grab the résumé — all right here.', place:'top'},
     {sel:'#theme-toggle',title:'Make it yours',       body:'Switch between Night, Day and Solar themes anytime.', place:'bottom'},
@@ -1871,7 +1943,7 @@ window.toast=toast;
   function ctaHref(){
     const {pick}=platform();
     const mods=[...state.modules].map(x=>MODNAME[x]).join(', ')||'core modules';
-    const msg='Hi Mohamed — I scoped an ERP setup on your site:\n• Industry: '+INDLBL[state.industry]+'\n• Team: '+SIZELBL[state.size]+'\n• Modules: '+mods+'\n• Suggested platform: '+pick+'\nCan we discuss?';
+    const msg='Hi Yasief — I scoped an ERP setup on your site:\n• Industry: '+INDLBL[state.industry]+'\n• Team: '+SIZELBL[state.size]+'\n• Modules: '+mods+'\n• Suggested platform: '+pick+'\nCan we discuss?';
     return 'https://wa.me/971503593856?text='+encodeURIComponent(msg);
   }
 
@@ -2130,7 +2202,7 @@ function onModalToggle(id,onOpen,onClose){
 
 /* ═══ Intro video (idea #50) ═══
    ── HOW TO PUBLISH YOUR VIDEO ────────────────────────────────────────────
-   Local file : drop intro.mp4 in the repo root. Nothing else to change.
+   Local file : drop intro.mp4 into assets/video/. Nothing else to change.
    YouTube    : set VIDEO_YOUTUBE_ID below to the video id and leave
                 VIDEO_SRC as ''. (Uses youtube-nocookie, no tracking.)
    Captions   : add intro.vtt to the repo, then set VIDEO_CAPTIONS below.
@@ -2144,7 +2216,7 @@ function onModalToggle(id,onOpen,onClose){
   // dead "coming soon". Everything else is already wired.
   const VIDEO_READY = false;
 
-  const VIDEO_SRC = 'intro.mp4';
+  const VIDEO_SRC = 'assets/video/intro.mp4';
   const VIDEO_YOUTUBE_ID = '';
   const VIDEO_CAPTIONS = '';
 

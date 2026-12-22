@@ -257,24 +257,6 @@
   font-weight: 600;
 }
 
-.chat-msg.bot .chat-msg-bubble .cb-chip {
-  display: inline-block;
-  background: rgba(var(--c1-rgb), 0.09);
-  border: 1px solid rgba(var(--c1-rgb), 0.22);
-  color: var(--c1);
-  font-size: 0.67rem;
-  padding: 0.12rem 0.48rem;
-  border-radius: 4px;
-  margin: 0.1rem 0.15rem 0.1rem 0;
-  font-family: 'JetBrains Mono', monospace;
-  vertical-align: middle;
-}
-
-.chat-msg.bot .chat-msg-bubble .cb-hi {
-  color: var(--c4);
-  font-weight: 600;
-}
-
 /* ── Typing indicator ───────────────────────── */
 .chat-typing {
   display: flex;
@@ -446,6 +428,15 @@
     right: 0;
     max-height: 72vh;
   }
+}
+
+/* Stacked (phone) layout: sit above the section bar at the bottom of the screen */
+@media (max-width:768px),(orientation:portrait),(max-height:500px) {
+  #chatbot-widget {
+    bottom: calc(var(--tab-h, 3.75rem) + .9rem + env(safe-area-inset-bottom));
+    right: calc(1rem + env(safe-area-inset-right));
+  }
+  #chat-toggle-btn { width: 54px; height: 54px; }
 }
 
 /* Phones held sideways: there is no room above the button, so the chat opens as a

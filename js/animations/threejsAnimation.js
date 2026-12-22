@@ -9,7 +9,7 @@ export function initThreeJSAnimation() {
     if (!canvas) return;
     threeJSInitialized = true;
 
-    const IMAGE_SRC = 'Main_Tech.png';
+    const IMAGE_SRC = 'assets/img/Main_Tech.png';   // relative to the page, not to this file
 
     const isMobileView = window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
 

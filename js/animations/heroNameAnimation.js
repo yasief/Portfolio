@@ -135,6 +135,7 @@ if (canvasEl && heroWebGLAvailable()) {
         uniform sampler2D texturePosition;
         uniform sampler2D textureVelocity;
         uniform float uScale;
+        uniform float uBufferScale;
         attribute vec2 reference;
         varying float vVelocityMap;
 
@@ -145,7 +146,7 @@ if (canvasEl && heroWebGLAvailable()) {
             vVelocityMap = length(vel);
             vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
 
-            gl_PointSize = uScale * (2.0 + vVelocityMap * 5.0) * (10.0 / -mvPosition.z);
+            gl_PointSize = uScale * uBufferScale * (2.0 + vVelocityMap * 5.0) * (10.0 / -mvPosition.z);
             gl_Position = projectionMatrix * mvPosition;
         }
     `;
@@ -175,11 +176,18 @@ if (canvasEl && heroWebGLAvailable()) {
         camera.position.z = 12;
 
         const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: false, powerPreference: "high-performance", alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+        const FULL_RATIO = Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2);
+        renderer.setPixelRatio(FULL_RATIO);
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setClearColor(0x000000, 0);
 
         // Bloom post-processing — desktop only (too heavy for mobile)
+        // The bloom is a stack of full-screen blurs, so its cost grows with every pixel, and
+        // the hero video plays right behind this canvas on the same GPU. While the bloom is
+        // on (Night and Solar), the canvas and the bloom buffers are therefore capped at a
+        // 1080p screen's worth of pixels: a glow loses nothing by it, and 1440p, 4K and HiDPI
+        // screens stop paying four times the work. See fitResolution() below.
+        const BLOOM_MAX_PIXELS = 1920 * 1080;
         let composer = null;
         if (!isMobile) {
             const renderScene = new RenderPass(scene, camera);
@@ -298,6 +306,7 @@ if (canvasEl && heroWebGLAvailable()) {
                 texturePosition: { value: null },
                 textureVelocity: { value: null },
                 uScale: { value: 1.0 },
+                uBufferScale: { value: 1.0 },
                 uBaseColor: { value: cssToVec3('--c1') },
                 uFastColor: { value: cssToVec3('--c2') },
             },
@@ -332,7 +341,8 @@ if (canvasEl && heroWebGLAvailable()) {
 
         applyThemeBlend();
         const particleMesh = new THREE.Points(geometry, material);
-        new MutationObserver(applyThemeBlend).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+        new MutationObserver(() => { applyThemeBlend(); fitResolution(window.innerWidth, window.innerHeight); })
+            .observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
         scene.add(particleMesh);
 
         const mouse = new THREE.Vector2(-100, -100);
@@ -384,7 +394,8 @@ if (canvasEl && heroWebGLAvailable()) {
         // Width-based size of the name, kept so lockHeroCanvasZone can cap it by height.
         let heroTextFit = null;
 
-        // Position text in the gap between hero card and badges. No clipping.
+        // Position text in the gap between hero card and badges: in its upper part, which is
+        // open sky in the backdrop, so the lettering never sits on the lit skyline below.
         function lockHeroCanvasZone() {
             if (!isMobile) { canvasEl.style.clipPath = ''; return; }
 
@@ -409,7 +420,7 @@ if (canvasEl && heroWebGLAvailable()) {
             // --- 0. Never let the name outgrow the gap. On a phone held sideways the gap
             // is wide but shallow, so the width-based size would be clipped top and bottom:
             // shrink to fit the gap's height instead (no effect when it already fits).
-            let fitOffsetY = 0;
+            let fitOffsetY = 0, tight = false;
             if (heroTextFit) {
                 const fovFit  = camera.fov * (Math.PI / 180);
                 const gapWorld = Math.max(0, gapBot - gapTop) / panelH * (2 * Math.tan(fovFit / 2) * camera.position.z);
@@ -421,7 +432,7 @@ if (canvasEl && heroWebGLAvailable()) {
                 }
                 // When the fit is this tight, centre on the lettering itself rather than
                 // on the mesh origin, so neither line touches the card or the badges.
-                if (fitted > 0 && fitted < heroTextFit.scale) fitOffsetY = -heroTextFit.midY * fitted;
+                if (fitted > 0 && fitted < heroTextFit.scale) { tight = true; fitOffsetY = -heroTextFit.midY * fitted; }
             }
 
             // --- 1. Clip canvas to gap zone (canvas-local coords) ---
@@ -429,12 +440,32 @@ if (canvasEl && heroWebGLAvailable()) {
             const clipB = Math.max(0, Math.round(panelH - gapBot));
             canvasEl.style.clipPath = `inset(${clipT}px 0px ${clipB}px 0px)`;
 
-            // --- 2. Position particle mesh Y to gap center in Three.js world space ---
+            // --- 2. Position particle mesh Y in Three.js world space ---
             // The Three.js camera covers the canvas (== panel). NDC Y: +1 = canvas top, -1 = bottom.
             const fov      = camera.fov * (Math.PI / 180);
             const frustumH = 2 * Math.tan(fov / 2) * camera.position.z;
-            const ndcY     = 1 - (2 * gapMid / panelH);
+            // With room to spare, the lettering sits just under the card; when the fit is
+            // tight it stays centred in the gap.
+            let aim = gapMid;
+            if (heroTextFit && !tight) {
+                const namePx = heroTextFit.height * particleMesh.scale.x / frustumH * panelH;
+                aim = Math.min(gapMid, gapTop + namePx / 2 + (gapBot - gapTop) * 0.07);
+                fitOffsetY = -heroTextFit.midY * particleMesh.scale.x;
+            }
+            const ndcY     = 1 - (2 * aim / panelH);
             particleMesh.position.y = ndcY * (frustumH / 2) + fitOffsetY;
+        }
+
+        // Drawing resolution for this window and theme: every device pixel when the points
+        // are drawn straight to the canvas (Day), capped while the bloom runs. uBufferScale
+        // shrinks the points by the same factor, so the name keeps its size on screen.
+        function fitResolution(vw, vh) {
+            const bloom = composer && document.body.dataset.theme !== 'daylight';
+            const ratio = bloom ? Math.min(FULL_RATIO, Math.sqrt(BLOOM_MAX_PIXELS / (vw * vh))) : FULL_RATIO;
+            renderer.setPixelRatio(ratio);
+            renderer.setSize(vw, vh);
+            if (composer) { composer.setPixelRatio(ratio); composer.setSize(vw, vh); }
+            material.uniforms.uBufferScale.value = ratio / FULL_RATIO;
         }
 
         function onWindowResize() {
@@ -443,8 +474,7 @@ if (canvasEl && heroWebGLAvailable()) {
 
             camera.aspect = vw / vh;
             camera.updateProjectionMatrix();
-            renderer.setSize(vw, vh);
-            if (composer) composer.setSize(vw, vh);
+            fitResolution(vw, vh);
 
             const fov = camera.fov * (Math.PI / 180);
             const frustumHeight = 2 * Math.tan(fov / 2) * camera.position.z;
@@ -489,8 +519,16 @@ if (canvasEl && heroWebGLAvailable()) {
             if (hcEl) new ResizeObserver(lockHeroCanvasZone).observe(hcEl);
         }
 
+        // Nothing to draw while the hero is scrolled or slid out of view.
+        let heroOnScreen = true;
+        const heroPanel = document.getElementById('p0');
+        if (heroPanel && 'IntersectionObserver' in window) {
+            new IntersectionObserver(es => { heroOnScreen = es[es.length - 1].isIntersecting; }).observe(heroPanel);
+        }
+
         function animate() {
             requestAnimationFrame(animate);
+            if (!heroOnScreen) return;
             const elapsedTime = clock.getElapsedTime();
             mouse.lerp(targetMouse, 0.1);
             velocityVariable.material.uniforms.uTime.value = elapsedTime;

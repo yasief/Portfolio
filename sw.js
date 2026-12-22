@@ -3,7 +3,7 @@
  *   - HTML navigations   -> network-first (cached copy only as an offline fallback)
  *   - other GET requests -> stale-while-revalidate (fast, self-updating)
  * Bump CACHE_VERSION on any breaking change to purge every old cache.       */
-const CACHE_VERSION = 'v4-2026-12-22';
+const CACHE_VERSION = 'v5-2026-12-22';
 const CACHE = 'yasief-' + CACHE_VERSION;
 
 // Only this site's own files and a short list of static CDNs are cached. Everything
@@ -16,11 +16,11 @@ const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 
 const CORE = [
   './',
   './index.html',
-  './style.css',
-  './chatbot.css',
-  './script.js',
+  './css/style.css',
+  './css/chatbot.css',
+  './js/script.js',
   './manifest.webmanifest',
-  './icon-192.png'
+  './assets/icons/icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {

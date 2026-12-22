@@ -120,7 +120,7 @@ body[data-theme='daylight'] .ct-note {
   color: var(--w);
 }
 
-body, #nav, #prog, #dots, .dot, .badge, .terminal, .t-bar, .stat-box, .cb, .ex-tab, .dt, .pj-c, .sk-bar, .log-w, .ac-item, .cpill, .cta, #theme-toggle, .h-ov, #cmd-backdrop, #cmd-box, .h-ticker, .srv-row, .erp-item, .pc-imp, #p-threejs #loader, .start-screen, .game-over-screen {
+body, #nav, #prog, #dots, .dot, .badge, .terminal, .t-bar, .stat-box, .cb, .ex-tab, .dt, .pj-c, .sk-bar, .log-w, .ac-item, .cpill, .cta, #theme-toggle, .h-ov, #cmd-backdrop, #cmd-box, .h-ticker, .srv-row, .erp-item, #p-threejs #loader, .start-screen, .game-over-screen {
   transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease;
 }
 
@@ -275,9 +275,6 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 .glitch::after{color:var(--c3);clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%);animation:g2 4s infinite;}
 @keyframes g1{0%,90%,100%{transform:none;opacity:0}92%{transform:translate(-2px,-1px);opacity:.8}94%{transform:translate(2px,1px);opacity:.8}96%{transform:none;opacity:0}}
 @keyframes g2{0%,90%,100%{transform:none;opacity:0}93%{transform:translate(2px,1px);opacity:.7}95%{transform:translate(-1px,-2px);opacity:.7}97%{transform:none;opacity:0}}
-.h-role{margin-top:.6rem;font-size:clamp(.72rem,.9vw,.9rem);color:var(--dim);font-weight:300;}
-.h-role strong{color:var(--w);font-weight:600;}
-.h-role .sep{margin:0 .5rem;color:var(--c2);}
 .h-loc{margin-top:.4rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--dim2);display:flex;align-items:center;gap:.4rem;}
 .h-ctas{display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap;}
 .cta{padding:.6rem 1.3rem;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .3s;font-family:'Outfit',sans-serif;position:relative;overflow:hidden;}
@@ -400,8 +397,6 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 .d-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem;flex-shrink:0;}
 .d-title{font-family:'Outfit',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,4rem);letter-spacing:-.03em;line-height:.9;}
 .d-title span{color:var(--c4);}
-.d-live{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--c4);display:flex;align-items:center;gap:.5rem;letter-spacing:.2em;}
-.d-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--c4);animation:pulse 1.5s infinite;}
 .dgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:1px;overflow:hidden;}
 .dt{background:var(--card);border:1px solid var(--border);padding:1.4rem;position:relative;overflow:hidden;transition:border-color .3s;}
 .dt:hover{border-color:var(--blight);}
@@ -459,14 +454,12 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 .sk-top{display:flex;justify-content:space-between;align-items:center;}
 .sk-nm{font-size:.82rem;font-weight:500;color:var(--w);transition:color .3s;}
 .sk-item:hover .sk-nm{color:var(--c1);}
-.sk-pc{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--c1);}
 .sk-bar{height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
 .skf{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.7,0,.3,1);}
-.skf-c{background:linear-gradient(90deg,var(--c2),var(--c1));}.skf-o{background:linear-gradient(90deg,var(--c3),var(--c5));}.skf-g{background:linear-gradient(90deg,var(--c4),var(--c1));}
+.skf-c{background:linear-gradient(90deg,var(--c2),var(--c1));}.skf-o{background:linear-gradient(90deg,var(--c3),var(--c5));}
 .sk-tags2{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem;}
 .sk-tg{font-size:.55rem;letter-spacing:.1em;padding:.15rem .5rem;border:1px solid rgba(var(--w-rgb),.06);color:var(--dim2);border-radius:2px;}
 .soft-s{padding:2rem;}
-.soft-t{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--c4);margin-bottom:1.2rem;}
 .soft-grid{display:flex;flex-wrap:wrap;gap:.6rem;}
 .sp{padding:.55rem 1.1rem;border:1px solid var(--border);font-size:.72rem;color:var(--dim);transition:all .3s;cursor:none;}
 .sp:hover{border-color:var(--c4);color:var(--c4);background:rgba(var(--c4-rgb),.04);}
@@ -486,9 +479,6 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 .pc-cat{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--c3);margin-bottom:.8rem;}
 .pc-nm{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.15;margin-bottom:1rem;}
 .pc-ds{font-size:.78rem;color:var(--dim);line-height:1.8;flex:1;}
-.pc-imp{margin-top:1.5rem;padding:1rem;background:var(--inset-2);border-left:2px solid var(--c3);}
-.pc-il{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.2em;color:var(--c3);margin-bottom:.3rem;}
-.pc-iv{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.1rem;color:var(--w);}
 .pc-tgs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
 .pc-tg{font-size:.58rem;padding:.2rem .6rem;border:1px solid var(--border);color:var(--dim2);letter-spacing:.05em;}
 
@@ -512,7 +502,6 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 
 /* ═══ P7 CONTACT ═══ */
 #p7{background:var(--bg);display:flex;align-items:center;justify-content:center;}
-#ctCanvas{position:absolute;inset:0;z-index:0;}
 .ct-c{position:relative;z-index:2;text-align:center;padding:6rem 4rem;}
 .ct-pre{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.4em;color:var(--c1);margin-bottom:2rem;display:flex;align-items:center;justify-content:center;gap:1rem;}
 .ct-pre::before,.ct-pre::after{content:'';width:30px;height:1px;background:var(--c1);}
@@ -553,9 +542,6 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
     max-width: none; border: none !important;
     border-radius: 0;
 }
-#gameContainer:fullscreen #fsExitBtn,
-#gameContainer:-webkit-full-screen #fsExitBtn,
-#gameContainer:-moz-full-screen #fsExitBtn { display:inline-block !important; }
 /* Cursor dots relocated inside fullscreen container */
 #gameContainer:fullscreen #cur,
 #gameContainer:-webkit-full-screen #cur,
@@ -855,17 +841,6 @@ body.game-fs #theme-toggle,
     100% { transform: scale(1) rotate(360deg); }
 }
 
-.score-popup {
-    position: absolute; font-family: 'JetBrains Mono', monospace;
-    font-size: 1.5rem; font-weight: 700; color: var(--c4);
-    pointer-events: none; z-index: 1000;
-    animation: scoreFloat 1s ease-out forwards;
-}
-@keyframes scoreFloat {
-    0% { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-80px) scale(1.3); opacity: 0; }
-}
-
 .start-screen, .game-over-screen {
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
@@ -890,7 +865,6 @@ body.game-fs #theme-toggle,
     transition: all 0.3s ease;
 }
 .btn-nt:hover { color: var(--bg); background: var(--c1); }
-.instructions { font-size: 0.9rem; color: var(--dim); max-width: 500px; line-height: 1.8; }
 .final-score { font-family: 'JetBrains Mono', monospace; font-size: 4rem; font-weight: 800; color: var(--c1); }
 .high-score { font-size: 1.2rem; color: var(--c4); }
 .hidden { display: none !important; }
@@ -990,266 +964,6 @@ body.cmd-open #cmd-backdrop #cmd-input{cursor:text;}
 }
 
 /* ═══ MOBILE LAYOUT ═══ */
-@media(max-width:768px),(orientation:portrait),(max-height:500px){
-
-  /* ── Global ── */
-  html{scroll-snap-type:y proximity;}
-  body,html{overflow-y:auto!important;overflow-x:hidden!important;cursor:auto;height:auto;}
-  body{padding-bottom:3.5rem;}
-  #cur,#cur2,#cur3,.nav-status,.h-scroll,#prog{display:none!important;}
-
-  /* Disable slide-in reveal animation on mobile — show content immediately */
-  .pr{opacity:1!important;transform:none!important;transition:none!important;}
-
-  /* ── Track ── */
-  #track{display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;transform:none!important;overflow-x:hidden;}
-
-  /* ── Base panel ──
-     Content-heavy panels grow with their content (height:auto).
-     #p0, #p-threejs, #p7 are capped at exactly 100vh. */
-  .panel{width:100%;height:auto;min-height:100vh;min-height:100dvh;overflow:hidden;padding:0;flex-shrink:unset;position:relative;display:flex;flex-direction:column;align-items:stretch;scroll-snap-align:start;scroll-snap-stop:always;}
-  #p0,#p-threejs,#p7{height:100vh;height:100dvh;min-height:unset;overflow:hidden;}
-
-  /* ── Nav ── */
-  #nav{padding:1rem 1.5rem;background:rgba(var(--ov),.9);width:100%;}
-  .nav-logo{font-size:1rem;}
-
-  /* ── Dots (bottom row on mobile) ── */
-  #dots{position:fixed;left:0;right:auto;top:auto;bottom:calc(.8rem + env(safe-area-inset-bottom));width:100%;transform:none;display:flex;justify-content:center;flex-direction:row;gap:8px;}
-  .dot{width:6px;height:6px;}
-  .dot.active{height:6px;width:20px;}
-
-  /* ── Hero (p0) — natural document flow: card on top, gap (canvas), badges below.
-     The hero canvas sits absolutely behind everything and stays anchored to the
-     panel — so scrolling/scrolling-direction can't shift its visible position. ── */
-  #p0{
-    display:flex!important;
-    flex-direction:column!important;
-    justify-content:space-between!important;
-    align-items:stretch!important;
-    padding:3.5rem .8rem calc(2.2rem + env(safe-area-inset-bottom))!important; /* top: nav · sides · bottom: clears dots row + phone nav/gesture bar */
-    gap:.6rem;
-    overflow:hidden!important;
-  }
-  /* Canvas layers fill the panel behind the content, fully stable */
-  #heroNetCanvas,#heroCanvas{
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-    display:block!important;
-    pointer-events:none!important;
-  }
-  #heroCanvas{z-index:1!important;mix-blend-mode:screen;}
-  /* Hero card — normal flow block at the top, no longer absolute/nav-bar style */
-  .hc{
-    display:block!important;
-    position:relative!important;
-    inset:auto!important;
-    top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
-    max-width:none!important;
-    width:100%!important;
-    transform:none!important;
-    margin:0!important;
-    padding:.85rem 1.1rem!important;
-    background:rgba(var(--ov),.75)!important;
-    backdrop-filter:blur(10px)!important;
-    -webkit-backdrop-filter:blur(10px)!important;
-    border:1px solid rgba(var(--c1-rgb),.15)!important;
-    border-radius:8px!important;
-    z-index:4!important;
-    flex:0 0 auto!important;
-  }
-  .h-pre{font-size:.5rem!important;margin-bottom:.35rem!important;letter-spacing:.15em!important;}
-  .h-name{font-size:clamp(.95rem,4vw,1.25rem)!important;line-height:1.25!important;}
-  .h-loc{font-size:.52rem!important;margin-top:.25rem!important;}
-  .h-ctas{margin-top:.6rem!important;gap:.35rem!important;}
-  .cta{font-size:.55rem!important;padding:.45rem .9rem!important;}
-  /* Badges — normal flow block at the bottom, also no longer absolute */
-  .h-badges{
-    display:grid!important;
-    grid-template-columns:1fr!important;
-    position:relative!important;
-    inset:auto!important;
-    top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
-    width:100%!important;
-    transform:none!important;
-    margin:0!important;
-    padding:.5rem .2rem!important;
-    gap:.35rem!important;
-    animation:none!important;
-    z-index:3!important;
-    background:transparent!important;
-    border:none!important;
-    flex:0 0 auto!important;
-  }
-  .badge{font-size:.6rem;padding:.5rem .7rem;gap:.5rem;background:rgba(var(--card-rgb),.85)!important;border-radius:6px!important;}
-  .bi{width:22px;height:22px;font-size:.75rem;flex-shrink:0;}
-  /* Fallback when the WebGL particle name can't render (e.g. iOS GPGPU unsupported):
-     centre the card + badges together so the hero reads as intentional instead of
-     leaving a large empty gap. The 2D network canvas still animates behind. */
-  #p0.hero-no-particles{justify-content:center!important;gap:1.5rem!important;}
-
-  /* ── Game panel (p-threejs) — canvas top half, game bottom half ── */
-  #p-threejs{
-    justify-content:flex-start;align-items:stretch;cursor:auto;
-    flex-direction:column;height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;overflow:hidden;
-    position:relative;
-  }
-  /* Ripple stays absolutely behind everything inside the panel */
-  #ripple-canvas{
-    position:absolute!important;inset:0!important;
-    width:100%!important;height:100%!important;
-    z-index:0!important;pointer-events:none!important;
-  }
-  #loader{display:none!important;}
-  /* Canvas wrapper takes up top 42% of the panel, in normal flow */
-  #p-threejs #canvas-container{
-    position:relative!important;inset:auto!important;
-    width:100%!important;height:42vh!important;height:42dvh!important;
-    flex:0 0 42vh!important;flex:0 0 42dvh!important;
-    display:flex!important;align-items:center!important;justify-content:center!important;
-    overflow:hidden!important;z-index:1;pointer-events:none;
-  }
-  #p-threejs #webgl-canvas{
-    position:relative!important;top:auto!important;left:auto!important;
-    transform:none!important;width:100%!important;height:100%!important;
-    max-width:100%!important;max-height:100%!important;
-    mix-blend-mode:screen!important;display:block!important;
-  }
-  /* Game panel takes remaining space */
-  .game-overlay{
-    position:relative!important;top:auto!important;right:auto!important;
-    left:auto!important;transform:none!important;
-    width:94%!important;max-width:440px!important;min-width:unset!important;
-    flex:1 1 0!important;min-height:0!important;max-height:none!important;
-    margin:.4rem auto!important;display:flex!important;flex-direction:column!important;
-    overflow:hidden!important;z-index:1;
-  }
-  .game-container-nt{height:100%;overflow:hidden;}
-  /* Game header — base rules use clamp() for fluid scaling, no mobile overrides needed.
-     Just hide the sound button on mobile. */
-  #gameSoundBtn{display:none!important;}
-  .game-area{min-height:200px;flex:1;}
-  .target{width:48px;height:48px;}
-  .target-ring:nth-child(2){inset:8px;}
-  .target-ring:nth-child(3){inset:16px;}
-  .start-screen,.game-over-screen{padding:1.5rem 1rem;}
-  .start-title{font-size:1.8rem;letter-spacing:2px;}
-  .btn-nt{font-size:.85rem;padding:.8rem 2rem;}
-
-  /* ── About (p1) ── */
-  #p1{display:flex;flex-direction:column;}
-  .a-left{padding:5rem 1.5rem 1.5rem;border:none;}
-  .a-right{padding:1.5rem 1.5rem 2.5rem;}
-  .a-left::before{font-size:5rem;}
-  .a-hl{font-size:clamp(1.8rem,6vw,2.4rem);}
-  .a-body{font-size:.82rem;max-width:100%;line-height:1.8;}
-  .terminal{margin-top:1rem;}
-  /* Reserve final height upfront on mobile so layout doesn't shift as lines type in.
-     10 lines @ ~1.5rem each + padding = ~17rem */
-  .t-body{padding:.8rem 1rem;font-size:.65rem;min-height:17rem;}
-  .stat-row{grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.2rem;}
-  .stat-box{padding:.9rem;}
-  .sn{font-size:2rem;}
-  .cb-list{gap:.5rem;}
-  .cb{padding:.7rem;}
-
-  /* ── Experience (p2) ── */
-  #p2{display:flex;flex-direction:column;padding:0;justify-content:flex-start;}
-  .ex-hd{padding:5rem 1.5rem 1rem;flex-direction:column;align-items:flex-start;gap:.3rem;flex-shrink:0;}
-  .ex-hd-t{font-size:clamp(2rem,8vw,3rem);}
-  .ex-bd{display:flex;flex-direction:column;}
-  /* Horizontal tab strip instead of sidebar */
-  .ex-nav{border-right:none;border-bottom:1px solid var(--border);padding:0;display:flex;flex-direction:row;overflow-x:auto;gap:0;flex-shrink:0;}
-  .ex-nav::-webkit-scrollbar{display:none;}
-  .ex-tab{padding:.8rem 1.2rem;white-space:nowrap;border-left:none;border-bottom:2px solid transparent;flex-direction:row;gap:.4rem;align-items:center;}
-  .ex-tab.active{border-left-color:transparent;border-bottom-color:var(--c1);background:rgba(var(--c1-rgb),.04);}
-  .ex-tab:hover:not(.active){border-left-color:transparent;border-bottom-color:rgba(var(--c1-rgb),.3);}
-  /* Hide badge/role/date in tab strip — only show company name */
-  .et-badge,.et-rl,.et-pr{display:none;}
-  .et-co{font-size:.85rem;}
-  .ex-cn{padding:1.5rem;overflow:visible;}
-  .ep-top{flex-direction:column;align-items:flex-start;gap:.8rem;}
-  .cur-tag{margin-left:0;}
-  .resp-grid{grid-template-columns:1fr;}
-  .ep-desc{max-width:100%;}
-
-  /* ── Dashboard (p3) ── */
-  #p3{overflow:visible;}
-  .dw{padding:5rem 1rem 2rem;height:auto;}
-  .d-hd{flex-direction:column;align-items:flex-start;gap:.2rem;margin-bottom:.8rem;}
-  .d-title{font-size:clamp(1.8rem,6vw,2.5rem);}
-  /* Stack all dashboard cards vertically */
-  .dgrid{display:flex;flex-direction:column;gap:.5rem;height:auto;overflow:visible;}
-  .dt{min-height:auto;padding:1rem;height:auto;}
-  .erp-tile{grid-column:auto;}
-  .erp-grid{grid-template-columns:1fr 1fr;gap:.4rem;height:auto;}
-  .big-met{height:auto;padding:.4rem 0;}
-  .bm-n{font-size:2.2rem;}
-  .log-w{height:140px;font-size:.55rem;}
-  .log-w .lmsg{white-space:normal;word-break:break-word;}
-  .ncw{height:160px;min-height:160px;}
-  .cw{height:auto;min-height:110px;gap:1.5rem;}
-
-  /* ── Skills (p4) ── */
-  #p4{display:flex;flex-direction:column;padding:0;justify-content:flex-start;}
-  .sk-hd{padding:5rem 1.5rem 1rem;flex-direction:column;align-items:flex-start;gap:.3rem;flex-shrink:0;}
-  .sk-ht{font-size:clamp(2rem,8vw,3rem);}
-  .sk-bd{display:flex;flex-direction:column;}
-  .sk-col{border-right:none;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);}
-  .sk-col:last-child{border-bottom:none;}
-
-  /* ── Projects (p5) ── */
-  #p5{display:flex;flex-direction:column;padding:0;justify-content:flex-start;}
-  .pj-hd{padding:5rem 1.5rem 1rem;flex-direction:column;align-items:flex-start;gap:.3rem;flex-shrink:0;}
-  .pj-ht{font-size:clamp(2rem,8vw,3rem);}
-  .pj-grid{display:flex;flex-direction:column;}
-  .pj-c{border-right:none;padding:1.5rem;border-bottom:1px solid var(--border);}
-  .pj-c:last-child{border-bottom:none;}
-  .pc-n{font-size:3rem;}
-  .pc-nm{font-size:1.1rem;}
-  .pc-ds{font-size:.75rem;}
-
-  /* ── Achievements (p6) ── */
-  #p6{display:flex;flex-direction:column;}
-  .ac-l{padding:5rem 1.5rem 2rem;border-right:none;border-bottom:1px solid var(--border);}
-  .ac-r{padding:2rem 1.5rem 3rem;}
-  .ac-big{font-size:clamp(2.5rem,10vw,4rem);}
-  .ac-sub{font-size:.82rem;max-width:100%;}
-  .ac-item{padding:1rem;gap:.8rem;}
-  .ac-num{font-size:2rem;min-width:60px;}
-  .ac-txt strong{font-size:.82rem;}
-  .ac-txt p{font-size:.72rem;}
-
-  /* ── Contact (p7) ── */
-  #p7{justify-content:center;}
-  .ct-c{padding:3rem 1.5rem 2rem;}
-  .ct-pre{font-size:.52rem;letter-spacing:.2em;flex-wrap:wrap;}
-  .ct-big{font-size:clamp(2.5rem,10vw,4rem);}
-  .ct-acts{flex-direction:column;gap:.8rem;}
-  .cpill{width:100%;justify-content:center;padding:.7rem 1.5rem;font-size:.62rem;}
-  .ct-note{font-size:.62rem;}
-  .ft{position:absolute;bottom:1rem;left:0;right:0;padding:0 1.5rem;flex-direction:column;gap:.4rem;align-items:center;}
-
-  /* ── New features mobile ── */
-  .h-ticker{display:none!important;}
-  .panel.entering{animation:none;}
-  #cmd-backdrop{padding:4vh 1rem 0;}
-  #cmd-box{max-width:100%;}
-  #cmd-hint{display:none!important;}
-  .hex-area{display:flex;flex-direction:column;overflow:visible;}
-  .hex-col{border-right:none;border-bottom:1px solid var(--border);padding:1.2rem 1.5rem;}
-  .hex-col:last-child{border-bottom:none;}
-  #p4 .sk-hd{padding:5rem 1.5rem 1rem;flex-direction:column;align-items:flex-start;gap:.3rem;}
-  #p4 .sk-ht{font-size:clamp(2rem,8vw,3rem);}
-  .hex-cell{width:66px;height:66px;}
-  .hex-pct{font-size:.8rem;}
-  .hex-nm{font-size:.34rem;}
-  .pc-outcome{margin-bottom:.6rem;}
-  .pc-oc-val{font-size:.95rem;}
-}
-
 /* ════════════════════════════════════════════════════════════════
    ENHANCED THEME — Modern depth, glow, gradient borders, polish
    ════════════════════════════════════════════════════════════════ */
@@ -1472,7 +1186,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 /* "Where am I" HUD for keyboard navigation (idea 62) */
 #nav-hud{position:fixed;left:50%;bottom:2.2rem;transform:translateX(-50%) translateY(8px);background:rgba(var(--ov),.92);border:1px solid rgba(var(--c1-rgb),.3);color:var(--w);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.5rem .9rem;border-radius:8px;z-index:9500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 #nav-hud.show{opacity:1;transform:translateX(-50%) translateY(0);}
-@media(max-width:768px),(orientation:portrait),(max-height:500px){#nav-hud{display:none;}}
 
 /* ═══ REUSABLE MODAL (ideas 12,14,15,19,21) — fixed overlay, no panel impact ═══ */
 body.modal-open{overflow:hidden;}
@@ -1577,7 +1290,8 @@ body.modal-open{overflow:hidden;}
 
 /* ── ERP configurator (idea #36) ─── */
 .modal-box-wide{max-width:880px;}
-.erp-grid{display:grid;grid-template-columns:1fr .85fr;gap:1.4rem;margin-top:1.3rem;}
+/* Scoped to the dialog: the dashboard's ERP tile has its own .erp-grid (three columns). */
+#erp-modal .erp-grid{display:grid;grid-template-columns:1fr .85fr;gap:1.4rem;margin-top:1.3rem;}
 .erp-controls{display:grid;gap:1.1rem;align-content:start;}
 .erp-field{display:grid;gap:.5rem;}
 .erp-lbl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-family:'JetBrains Mono',monospace;}
@@ -1607,7 +1321,7 @@ body.modal-open{overflow:hidden;}
 .erp-note::before{content:"\2192";position:absolute;left:0;color:var(--c1);}
 .erp-cta{margin-top:.2rem;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;padding:.6rem 1rem;border-radius:9px;border:1px solid var(--c1);background:var(--c1);color:#04080f;cursor:pointer;transition:filter .15s;}
 .erp-cta:hover{filter:brightness(1.08);}
-@media(max-width:720px){.erp-grid{grid-template-columns:1fr;}}
+@media(max-width:720px){#erp-modal .erp-grid{grid-template-columns:1fr;}}
 
 /* ── NOC live-monitoring modal (idea #38 + perf #48) ─── */
 .noc-grid{display:grid;grid-template-columns:1fr .8fr;gap:1rem;margin-top:1.3rem;}
@@ -1665,9 +1379,6 @@ body.modal-open{overflow:hidden;}
 .gh-msg{color:var(--dim);font-size:.85rem;text-align:center;padding:1.5rem 0;line-height:1.5;}
 .gh-link{display:inline-block;margin-top:1rem;color:var(--c1);font-size:.82rem;font-weight:600;text-decoration:none;}
 .gh-link:hover{text-decoration:underline;}
-.dt-click{cursor:pointer;}
-.dt-click .dt-lbl{transition:color .15s;}
-.dt-click:hover .dt-lbl{color:var(--c1);}
 
 /* ── Exit-intent lead capture (ideas #23/#27/#28) ─── */
 .modal-box-narrow{max-width:460px;}
@@ -1818,75 +1529,6 @@ body[data-theme='daylight'] .terminal{box-shadow:0 14px 32px rgba(15,23,42,.18);
   .pj-c:nth-child(2){border-right:none;}
 }
 
-/* ── Mobile polish ───────────────────────────────────────── */
-@media(max-width:768px),(orientation:portrait),(max-height:500px){
-  /* Better safe-area awareness for iOS notch + Android gesture/nav bar */
-  body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom));}
-  #nav{padding-top:calc(1rem + env(safe-area-inset-top));padding-left:calc(1.5rem + env(safe-area-inset-left));padding-right:calc(1.5rem + env(safe-area-inset-right));}
-  /* Full-height capped panels: keep bottom content clear of the phone nav/gesture bar
-     and the fixed dots row (viewport-fit=cover draws content under the system bar). */
-  #p-threejs,#p7{padding-bottom:calc(1.4rem + env(safe-area-inset-bottom))!important;}
-
-  /* Crisper hero glass card */
-  .hc{box-shadow:0 12px 30px rgba(0,0,0,.5);}
-
-  /* CTA — Get in Touch full-width top row; LinkedIn + Resume share the second row */
-  .h-ctas{flex-direction:row!important;flex-wrap:wrap!important;align-items:stretch;gap:.3rem!important;}
-  .h-ctas .cta-fill{flex:1 1 100%!important;justify-content:center;text-align:center;}
-  .h-ctas .cta-ghost{flex:1 1 0!important;min-width:0!important;justify-content:center!important;text-align:center!important;font-size:.5rem!important;padding:.4rem .5rem!important;}
-  .h-ctas .cta-arrow{display:none!important;}   /* decorative — no room once Intro joins the row */
-
-  /* Better mobile badge grid */
-  .h-badges{padding:.4rem .8rem!important;gap:.4rem!important;}
-  .badge{border-radius:5px;}
-  .badge:hover{transform:none;}
-
-  /* Larger touch hit area without resizing visible dot */
-  .dot{position:relative;}
-  .dot::after{content:'';position:absolute;inset:-12px;}
-  #dots{padding:0 .4rem;gap:10px;}
-
-  /* Theme toggle compact */
-  #theme-toggle{padding:.4rem .7rem;font-size:.55rem;}
-
-  /* Skill section vertical breathing */
-  .sk-col{padding:1.5rem;}
-
-  /* Smaller hero tilesheet on mobile */
-  .h-pre{font-size:.48rem!important;}
-
-  /* Touch friendly cb */
-  .cb{padding:.85rem;}
-  .cb-ic{width:32px;height:32px;}
-
-  /* Project — keep gradient number compact */
-  .pc-n{font-size:2.6rem;margin-bottom:.6rem;}
-
-  /* Achievements column gap */
-  .ac-r{gap:.6rem;}
-  .ac-item{border-radius:4px;}
-
-  /* Contact pills get visual lift on mobile */
-  .cpill{justify-content:center;}
-
-  /* Disable shimmer on mobile to save battery */
-  .skf::after{display:none;}
-
-  /* Magnetic hover not relevant on touch */
-  .badge:hover{transform:none!important;}
-  .dt:hover{transform:none;}
-}
-
-/* ── Small phones: extra-tight spacing ───────────────────── */
-@media(max-width:380px){
-  .nav-status{display:none;}
-  .h-pre{font-size:.45rem!important;letter-spacing:.12em!important;}
-  .badge{padding:.5rem .55rem;font-size:.55rem;}
-  .bi{width:20px;height:20px;}
-  .h-badges{grid-template-columns:1fr!important;}
-  .ac-num{font-size:1.7rem!important;min-width:54px!important;}
-}
-
 /* ── Desktop large screens (1600+) — luxurious spacing ──── */
 @media(min-width:1600px){
   .hc{max-width:38%;padding:2rem 2.4rem;left:5rem;bottom:8rem;}
@@ -1910,16 +1552,6 @@ body[data-theme='daylight'] .terminal{box-shadow:0 14px 32px rgba(15,23,42,.18);
   input,textarea,.champion-name-input,#cmd-input{cursor:text;}
 }
 
-/* ── Mobile command-palette launcher (touch devices can't press Ctrl/⌘+K) ── */
-#cmd-fab{
-  position:fixed; left:max(16px,env(safe-area-inset-left)); bottom:calc(16px + env(safe-area-inset-bottom));
-  z-index:9000; width:48px; height:48px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  background:var(--card); color:var(--c1); border:1px solid var(--blight);
-  box-shadow:var(--shadow-card); cursor:pointer;
-}
-#cmd-fab:active{transform:scale(.94);}
-
 /* ── First-visit navigation hint ── */
 #coach{
   position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%);
@@ -1938,7 +1570,7 @@ body[data-theme='daylight'] .terminal{box-shadow:0 14px 32px rgba(15,23,42,.18);
 @media print{
   *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
   body{overflow:visible !important; height:auto !important; background:#fff !important; color:#111 !important; cursor:auto !important;}
-  #noise,#cur,#cur2,#cur3,#prog,#nav,#dots,.h-scroll,.h-ticker,#cmd-fab,#coach,#cmd-backdrop,
+  #noise,#cur,#cur2,#cur3,#prog,#nav,#dots,.h-scroll,.h-ticker,#coach,#cmd-backdrop,
   #chat-toggle-btn,#chat-panel,canvas,#loader,.game-overlay,#p-threejs,.h-ov,.h-scan,
   .champion-banner,.terminal,.portrait-fallback,.skip-link{ display:none !important; }
   #track{ display:block !important; transform:none !important; width:auto !important; height:auto !important; }
@@ -2000,14 +1632,14 @@ body[data-theme='daylight'] .terminal{box-shadow:0 14px 32px rgba(15,23,42,.18);
 body.ar{font-family:'Cairo','Outfit',sans-serif;}
 /* Display headings hard-code 'Outfit' (no Arabic glyphs) — give them Cairo. */
 body.ar .h-name,body.ar h1,body.ar h2,body.ar h3,body.ar .d-title,body.ar .modal-title,
-body.ar .a-h,body.ar .sec-t,body.ar .ex-hd-t,body.ar .sk-ht,body.ar .pj-ht,
+body.ar .ex-hd-t,body.ar .sk-ht,body.ar .pj-ht,
 body.ar .ac-big,body.ar .ct-big,body.ar .pc-nm,body.ar .a-hl,body.ar .sn,
 body.ar .cta{font-family:'Cairo','Outfit',sans-serif;}
 /* Uppercase + wide tracking are meaningless/harmful for Arabic script */
-body.ar .cta,body.ar .sec-t,body.ar .ex-hd-s{text-transform:none;}
+body.ar .cta,body.ar .ex-hd-s{text-transform:none;}
 
 /* Section counters like "// 02 of 07" are mixed-direction — pin them LTR */
-body.ar .ex-hd-s,body.ar .d-hd .ex-hd-s{direction:ltr;unicode-bidi:isolate;}
+body.ar .ex-hd-s,body.ar .d-hd .ex-hd-s,body.ar .a-num{direction:ltr;unicode-bidi:isolate;}
 
 /* RTL is scoped to content containers — never <html>/<body>/#track — because
    the slider positions panels with translateX inside a max-content flex track,
@@ -2029,21 +1661,26 @@ body.ar .badge,body.ar .cta{letter-spacing:0;}
    ENHANCEMENT PASS — hero backdrop + desktop/mobile polish
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* ── Hero backdrop: a night-city still under the network + particle canvases.
-   The still and (on desktop) a muted loop of the same scene share one wrapper,
-   .h-bg-in, which drifts slowly toward the spire — so the two always move together
-   and the loop can fade in over the still without anything shifting. ── */
+/* ── Hero backdrop: an aerial drone shot of the city under the network + particle
+   canvases: the night flight for Night and Solar, the same flight in daylight for Day.
+   The still paints first; the matching clip then fades in over it. Both sit in one
+   wrapper, .h-bg-in, and are fitted identically, so the clip's first frame lands
+   exactly on the still at any window size. ── */
 .h-bg{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none;background:var(--bg);}
 .h-bg-in{position:absolute;inset:0;opacity:0;transform:scale(1.04);transform-origin:70% 62%;transition:opacity 1.4s ease;}
 .h-bg picture{position:absolute;inset:0;display:block;}
+.h-bg .h-day,body[data-theme='daylight'] .h-bg .h-night{display:none;}
+body[data-theme='daylight'] .h-bg .h-day{display:block;}
 .h-bg img,.h-vid{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%;}
-/* The loop is the same picture with only lights and traffic moving, baked at the
-   still's exact shape, so identical fitting keeps it registered at any window size. */
 .h-vid{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;}
 .h-bg.has-video .h-vid{opacity:1;}
-.h-bg.is-ready .h-bg-in{opacity:.95;animation:hBgDrift 48s ease-in-out infinite alternate;}
+/* Fully opaque once shown: a part-transparent wrapper makes the browser redraw the whole
+   video through an off-screen pass on every frame, which stutters on 1440p and larger screens. */
+.h-bg.is-ready .h-bg-in{opacity:1;animation:hBgDrift 48s ease-in-out infinite alternate;}
 @keyframes hBgDrift{from{transform:scale(1.04) translate3d(0,0,0);}to{transform:scale(1.12) translate3d(-1%,-.6%,0);}}
-/* Off-screen hero: stop compositing the drift */
+/* The clip brings its own camera move: hold the still's slow drift while it plays,
+   and whenever the hero is off-screen. */
+.h-bg.has-video .h-bg-in,
 #p0:not(.active) .h-bg.is-ready .h-bg-in{animation-play-state:paused;}
 /* Scrim tuned for the backdrop: keep the nav, the card corner and the ticker
    legible, and leave the skyline band clear. */
@@ -2052,9 +1689,15 @@ body:not([data-theme='daylight']) #p0 .h-ov{
     linear-gradient(to bottom,rgba(var(--ov),.62) 0%,rgba(var(--ov),.12) 26%,rgba(var(--ov),0) 46%,rgba(var(--ov),0) 74%,rgba(var(--ov),.72) 100%),
     linear-gradient(to right,rgba(var(--ov),.5) 0%,rgba(var(--ov),0) 38%);
 }
-/* The backdrop is a night scene: retint it for Solar, drop it for Daylight */
-body[data-theme='solar'] .h-bg-in{filter:hue-rotate(-38deg) saturate(.8);}
-body[data-theme='daylight'] .h-bg{display:none;}
+/* Solar warms the night footage a little; Day has its own daylight footage. The warmth is a
+   plain translucent veil on purpose: a CSS filter or blend mode on the video (or on anything
+   wrapped around it) is recomputed for every frame and stutters on 1440p and larger screens. */
+body[data-theme='solar'] .h-bg.is-ready::after{content:'';position:absolute;inset:0;background:rgba(255,160,60,.05);}
+body[data-theme='daylight'] #p0 .h-ov{
+  background:
+    linear-gradient(to bottom,rgba(var(--ov),.62) 0%,rgba(var(--ov),.12) 28%,rgba(var(--ov),0) 46%,rgba(var(--ov),0) 80%,rgba(var(--ov),.6) 100%),
+    linear-gradient(to right,rgba(var(--ov),.28) 0%,rgba(var(--ov),0) 38%);
+}
 @media (prefers-reduced-motion: reduce){
   .h-bg.is-ready .h-bg-in{animation:none;transform:scale(1.04);}
   .h-vid{display:none;}
@@ -2069,41 +1712,6 @@ body[data-theme='daylight'] .h-bg{display:none;}
 #nav{justify-content:flex-start;gap:.9rem;}
 #nav .nav-logo{margin-inline-end:1.2rem;}
 #nav .nav-status{margin-inline-end:auto;}
-
-@media(max-width:768px),(orientation:portrait),(max-height:500px){
-  /* Status is hidden here, so the logo pushes the controls to the far edge */
-  #nav .nav-logo{margin-inline-end:auto;}
-
-  /* Hero: portrait art, badges in two columns, and room for the floating buttons */
-  .h-bg img{object-position:50% 50%;}
-  .h-bg-in{transform-origin:74% 60%;}
-  .h-vid{display:none;}   /* phones keep the still: the loop is landscape art */
-  #p0{padding-bottom:calc(5.4rem + env(safe-area-inset-bottom))!important;}
-  .h-badges{grid-template-columns:1fr 1fr!important;}
-  .h-badges .badge:last-child{grid-column:1 / -1;}
-  .badge{min-width:0;}
-  body:not([data-theme='daylight']) #p0 .h-ov{
-    background:linear-gradient(to bottom,rgba(var(--ov),.5) 0%,rgba(var(--ov),0) 30%,rgba(var(--ov),0) 70%,rgba(var(--ov),.6) 100%);
-  }
-
-  /* Section dots: a compact pill so they read as a control, not as stray marks
-     over body text */
-  #dots{left:50%;right:auto;width:auto;transform:translateX(-50%);padding:.42rem .75rem;border-radius:999px;
-    background:rgba(var(--ov),.74);border:1px solid var(--border);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
-
-  /* Floating search + chat buttons tuck away while scrolling down (see script.js) */
-  #cmd-fab,#chat-toggle-btn{transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .25s ease,box-shadow .3s ease;}
-  body.fab-tuck #cmd-fab,
-  body.fab-tuck #chatbot-widget:not(.open) #chat-toggle-btn{transform:translateY(170%);opacity:0;pointer-events:none;}
-
-  /* Footer sits above the dots pill instead of underneath it */
-  .ft{bottom:calc(3rem + env(safe-area-inset-bottom));}
-}
-@media(max-width:340px){
-  .h-badges{grid-template-columns:1fr!important;}
-  .h-badges .badge:last-child{grid-column:auto;}
-}
 
 /* ── Short desktop windows (laptops around 720px tall): lift the badge column so
    its last card clears the chat button. ── */
@@ -2137,42 +1745,318 @@ body[data-theme='daylight'] .h-bg{display:none;}
   .pc-ds{-webkit-line-clamp:3;line-clamp:3;}
 }
 
-/* ── Phones held sideways (landscape, under 500px tall) ──
-   These use the stacked, scrolling layout (see the (max-height:500px) queries above
-   and handleViewChange in script.js) because the full-height horizontal panels
-   can't fit. The hero still fills exactly one screen, with its three bands — card,
-   particle name, badges — compacted to fit. ── */
-@media (orientation:landscape) and (max-height:500px){
-  #p0{padding:3.3rem calc(.9rem + env(safe-area-inset-right)) calc(2.7rem + env(safe-area-inset-bottom)) calc(.9rem + env(safe-area-inset-left))!important;gap:.3rem;}
+/* ════════════════════════════════════════════════════════════════
+   PHONE / STACKED LAYOUT
+   Everything that changes when the page stacks into one scrolling column:
+   narrow screens, portrait screens, and phones held sideways. Keep this query
+   in step with handleViewChange() in script.js.
 
-  /* Card: text on the left, the four actions as a 2×2 block on the right */
-  .hc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:1.2rem;align-items:center;padding:.6rem 1rem!important;}
-  .hc .h-pre,.hc .h-name,.hc .h-loc{grid-column:1;}
-  .hc .h-name{font-size:1.05rem!important;}
-  .hc .h-ctas{grid-column:2;grid-row:1 / span 3;display:grid!important;grid-template-columns:repeat(2,minmax(0,auto));gap:.35rem!important;margin-top:0!important;align-content:center;}
-  .hc .h-ctas .cta-fill,.hc .h-ctas .cta-ghost{font-size:.5rem!important;padding:.45rem .85rem!important;justify-content:center;}
+   Rules of this layout:
+   · text is never smaller than 11px, body copy is 14–15px
+   · anything you tap is at least 44px tall
+   · the page scrolls freely (no snapping); the bar at the bottom jumps between sections
+   ════════════════════════════════════════════════════════════════ */
 
-  /* Badges: one row of five, inset so the corner buttons don't cover the ends */
-  .h-badges{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:0 5.2rem!important;gap:.35rem!important;}
-  .h-badges .badge:last-child{grid-column:auto;}
-  .badge{padding:.36rem .5rem;gap:.4rem;font-size:.5rem;line-height:1.25;}
-  .badge .bn{font-size:.56rem;}
-  .bi{width:20px;height:20px;}
+/* Phone-only controls, hidden in the desktop layout */
+#mnav,#nav-search,.pj-hint{display:none;}
 
-  /* Contact: grows with its content; the four links sit two by two */
-  #p7{height:auto!important;min-height:100vh;min-height:100dvh;}
-  .ct-c{padding:4.2rem 1.5rem 6.4rem;width:100%;}
-  .ct-pre{margin-bottom:1rem;}
-  .ct-big{font-size:clamp(2.2rem,7vw,3.4rem);}
-  .ct-acts{flex-direction:row;flex-wrap:wrap;gap:.6rem;max-width:580px;margin:1.6rem auto 0;}
-  .cpill{width:calc(50% - .3rem);}
-  .ct-note{margin-top:1.4rem;}
+@media(max-width:768px),(orientation:portrait),(max-height:500px){
+  :root{--mx:1.15rem;--nav-h:3.5rem;--tab-h:3.75rem;}
+
+  /* ── Page ── */
+  body,html{overflow-y:auto!important;overflow-x:hidden!important;cursor:auto;height:auto;}
+  body{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));}
+  #cur,#cur2,#cur3,#prog,#dots,#nav-hud,#cmd-hint,.nav-status,.h-scroll,.h-ticker{display:none!important;}
+  /* Content is simply there: no slide-in reveals on a touch scroll */
+  .pr{opacity:1!important;transform:none!important;transition:none!important;}
+  .panel.entering{animation:none;}
+
+  /* ── Track and panels: one column, each section as tall as its content ── */
+  #track{display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;transform:none!important;overflow-x:hidden;}
+  .panel{width:100%;height:auto;min-height:0;overflow:hidden;padding:0;flex-shrink:unset;position:relative;display:flex;flex-direction:column;align-items:stretch;
+    scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top) - 1.2rem);}
+  /* Reading order on a phone: the story first, the portrait + reflex game as a break before Contact */
+  #p-threejs{order:1;}
+  #p7{order:2;}
+
+  /* ── Top bar ── */
+  #nav{width:100%;min-height:calc(var(--nav-h) + env(safe-area-inset-top));gap:.5rem;
+    padding:calc(.45rem + env(safe-area-inset-top)) calc(var(--mx) + env(safe-area-inset-right)) .45rem calc(var(--mx) + env(safe-area-inset-left));
+    background:rgba(var(--ov),.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+  #nav .nav-logo{font-size:1.02rem;margin-inline-end:auto;}
+  #lang-toggle,#theme-toggle,#nav-search{height:2.75rem;min-width:2.75rem;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;}
+  #lang-toggle{font-size:.95rem;padding:0 .6rem;}
+  #theme-toggle{padding:0 .8rem;font-size:.68rem;letter-spacing:.14em;gap:.45rem;}
+  #nav-search{appearance:none;border:1px solid var(--border);background:rgba(var(--card-rgb),.7);color:var(--w);padding:0;cursor:pointer;}
+  #nav-search:active,#lang-toggle:active,#theme-toggle:active{transform:scale(.95);}
+
+  /* ── Section bar (bottom) ── */
+  #mnav{position:fixed;left:0;right:0;bottom:0;z-index:210;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+    padding:0 max(.3rem,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(.3rem,env(safe-area-inset-left));
+    background:rgba(var(--ov),.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);}
+  #mnav button{appearance:none;background:none;border:0;margin:0;padding:0;min-width:0;position:relative;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.24rem;
+    color:var(--dim2);font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.01em;
+    -webkit-tap-highlight-color:transparent;transition:color .2s;}
+  #mnav button svg{width:21px;height:21px;transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+  #mnav button::before{content:'';position:absolute;top:0;left:50%;width:2.1rem;height:2px;border-radius:0 0 3px 3px;background:var(--c1);
+    box-shadow:0 0 12px rgba(var(--c1-rgb),.7);transform:translateX(-50%) scaleX(0);transition:transform .25s ease;}
+  #mnav button.on{color:var(--c1);}
+  #mnav button.on svg{transform:translateY(-1px) scale(1.08);}
+  #mnav button.on::before{transform:translateX(-50%) scaleX(1);}
+  #mnav button:active{color:var(--w);}
+  #mnav button:focus-visible{outline:2px solid var(--c1);outline-offset:-4px;border-radius:10px;}
+  body.game-pseudo-fs #mnav,body.game-fs #mnav,body.game-pseudo-fs #nav-search,body.game-fs #nav-search,
+  body.game-pseudo-fs #lang-toggle,body.game-fs #lang-toggle{display:none!important;}
+  #coach{bottom:calc(var(--tab-h) + .9rem + env(safe-area-inset-bottom));}
+  /* The chat launcher steps aside while you scroll down (body.fab-tuck, set in script.js) */
+  #chat-toggle-btn{transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .25s ease,box-shadow .3s ease;}
+  body.fab-tuck #chatbot-widget:not(.open) #chat-toggle-btn{transform:scale(.6);opacity:0;pointer-events:none;}
+
+  /* ── Hero: card at the top, the particle name in the gap, skills strip above the bar.
+     heroNameAnimation.js draws the name in the upper part of the space between .hc and .h-badges. ── */
+  #p0{height:100vh;height:100svh;min-height:33rem;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0;overflow:hidden!important;
+    padding:calc(var(--nav-h) + env(safe-area-inset-top) + .75rem) var(--mx) calc(var(--tab-h) + env(safe-area-inset-bottom) + .85rem)!important;}
+  /* The portrait cut keeps the skyline in the lower part of the frame, between the
+     particle name and the skills strip; on wider portrait screens the sky is what gets cropped. */
+  .h-bg img,.h-vid{object-position:50% 100%;}
+  .h-bg-in{transform-origin:55% 78%;}
+  body:not([data-theme='daylight']) #p0 .h-ov{
+    background:linear-gradient(to bottom,rgba(var(--ov),.55) 0%,rgba(var(--ov),0) 32%,rgba(var(--ov),0) 68%,rgba(var(--ov),.66) 100%);}
+  body[data-theme='daylight'] #p0 .h-ov{
+    background:linear-gradient(to bottom,rgba(var(--ov),.7) 0%,rgba(var(--ov),.1) 34%,rgba(var(--ov),0) 56%,rgba(var(--ov),0) 82%,rgba(var(--ov),.4) 100%);}
+  #heroNetCanvas,#heroCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important;}
+  #heroCanvas{z-index:1!important;mix-blend-mode:screen;}
+  .hc{display:block!important;position:relative!important;inset:auto!important;max-width:none!important;width:100%!important;transform:none!important;margin:0!important;
+    padding:1rem 1.05rem 1.05rem!important;border-radius:16px!important;z-index:4!important;flex:0 0 auto!important;
+    background:rgba(var(--ov),.7)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+    border:1px solid rgba(var(--c1-rgb),.16)!important;box-shadow:0 14px 34px rgba(0,0,0,.4);}
+  .h-pre{font-size:.7rem!important;letter-spacing:.1em!important;margin-bottom:.55rem!important;}
+  .h-name{font-size:clamp(1.42rem,6.5vw,1.9rem)!important;line-height:1.17!important;}
+  .h-loc{font-size:.76rem!important;margin-top:.55rem!important;}
+  .h-ctas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem!important;margin-top:.95rem!important;}
+  .h-ctas .cta{justify-content:center;min-height:2.75rem;padding:0 .4rem!important;font-size:.72rem!important;letter-spacing:.05em;white-space:nowrap;border-radius:10px;}
+  .h-ctas .cta svg{width:15px;height:15px;}
+  .h-ctas .cta-fill{grid-column:1 / -1;min-height:3rem;font-size:.82rem!important;letter-spacing:.09em;clip-path:none;}
+  .h-ctas .cta-arrow{display:none!important;}
+  .cta:hover{transform:none;}
+  /* Skills strip: one row you can swipe, faded at the edges. It stops short of the chat
+     button in the right corner (the button sits on the right in Arabic too). */
+  .h-badges{display:flex!important;flex-direction:row!important;position:relative!important;inset:auto!important;width:auto!important;transform:none!important;animation:none!important;
+    margin:auto calc(var(--mx) * -1) 0!important;padding:.2rem 4.9rem .2rem var(--mx)!important;gap:.5rem!important;z-index:3!important;background:transparent!important;border:none!important;flex:0 0 auto!important;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--mx);scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 1rem,#000 calc(100% - 5.9rem),transparent calc(100% - 4.5rem));
+    mask-image:linear-gradient(to right,transparent 0,#000 1rem,#000 calc(100% - 5.9rem),transparent calc(100% - 4.5rem));}
+  .h-badges::-webkit-scrollbar{display:none;}
+  .badge{flex:0 0 auto;min-width:0;scroll-snap-align:start;white-space:nowrap;font-size:.72rem;line-height:1.35;padding:.55rem .85rem .55rem .6rem;gap:.6rem;border-radius:12px!important;
+    background:rgba(var(--card-rgb),.8)!important;}
+  .badge .bn{font-size:.8rem;}
+  .badge:hover,.dt:hover{transform:none!important;}
+  .bi{width:30px;height:30px;flex-shrink:0;}
+  /* If the particle name cannot render (no WebGL float textures), close the gap */
+  #p0.hero-no-particles{justify-content:center!important;gap:1.2rem!important;}
+  #p0.hero-no-particles .h-badges{margin-top:0!important;}
+
+  /* ── Shared section rhythm ── */
+  .ex-hd,.sk-hd,#p4 .sk-hd,.pj-hd{padding:2.9rem var(--mx) 1rem;flex-direction:column;align-items:flex-start;gap:.35rem;flex-shrink:0;}
+  .a-hl,.ex-hd-t,.d-title,.sk-ht,#p4 .sk-ht,.pj-ht{font-size:clamp(2rem,9vw,2.7rem);line-height:1.02;}
+  .ex-hd-t span{-webkit-text-stroke:1px rgba(var(--c1-rgb),.6);}
+  .sk-ht em{-webkit-text-stroke:1px rgba(var(--c2-rgb),.7);}
+  .sec-tag{font-size:.7rem;letter-spacing:.24em;margin-bottom:0;}
+  /* Small print: one floor for every label, tag and caption */
+  .a-num,.ex-hd-s,.t-title,.sl,.cb-lbl,.ep-chip,.cur-tag,.tech-tag,.dt-lbl,.srv-nm,.srv-st,.srv-st span,.bm-l,.bm-tr,.erp-lv,.clbl,
+  .sk-ct,.sk-tg,.pc-cat,.pc-tg,.pc-oc-label,.ct-pre,.ct-note,.ft-c,.stat-label-nt,.game-header .stat-label-nt,
+  .modal-eyebrow,.par-k,.stl-when,.vs-hd,.gh-when,.noc-kpi-l,.noc-srv-st,.noc-feed-hd,.noc-spark-hd,.noc-srv-lat,.erp-stat-l,.erp-hint,.erp-rec-lbl,.erp-plan-lbl,.erp-lbl,
+  .g2-stat-l,.calc-cell .l,.calc-inputs label,.calc-sec>h3,.story-sec>h3,.cur-tog button,.cicd-ic,.cicd-dur,.champ-exp,.name-input-label,
+  .cmd-desc,.cmd-group,.cmd-tag,.cmd-esc,#cmd-footer,#cmd-footer .ck{font-size:.7rem;}
+  .a-num,.ex-hd-s,.ct-pre,.sk-ct,.dt-lbl,.pc-cat,.cb-lbl,.sl,.modal-eyebrow{letter-spacing:.14em;}
+
+  /* ── About ── */
+  #p1{display:flex;flex-direction:column;}
+  .a-left{padding:2.9rem var(--mx) 1.3rem;border:none;}
+  .a-right{padding:.3rem var(--mx) 2.8rem;}
+  .a-left::before{font-size:5rem;}
+  .a-meta{margin-bottom:1.1rem;}
+  .a-body{font-size:.95rem;max-width:100%;line-height:1.7;}
+  .terminal{margin-top:1.4rem;border-radius:12px;}
+  /* The terminal types its lines in: hold its final height from the start so nothing below jumps */
+  .t-body{padding:.9rem 1rem;font-size:.74rem;line-height:1.75;min-height:14.8rem;}
+  .stat-row{grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem;}
+  .stat-box{padding:1rem;border-radius:12px;}
+  .sn{font-size:2.1rem;}
+  .cb-list{gap:.6rem;}
+  .cb{position:relative;padding:.75rem .8rem .75rem .9rem;gap:.85rem;border-radius:12px;min-height:4rem;}
+  .cb-ic{width:38px;height:38px;}
+  .cb-val{font-size:.95rem;}
+  .cb a::after{content:'';position:absolute;inset:0;}          /* the whole row opens the link */
+  .cb-copy{position:relative;z-index:1;width:2.75rem;height:2.75rem;border-radius:10px;}
+
+  /* ── Experience ── */
+  #p2{display:flex;flex-direction:column;padding:0;justify-content:flex-start;}
+  .ex-bd{display:flex;flex-direction:column;}
+  .ex-nav{border-right:none;border-bottom:1px solid var(--border);padding:0 var(--mx);display:flex;flex-direction:row;overflow-x:auto;gap:.2rem;flex-shrink:0;scrollbar-width:none;}
+  .ex-nav::-webkit-scrollbar{display:none;}
+  .ex-tab{padding:0 1rem;min-height:3rem;white-space:nowrap;border-left:none;border-bottom:2px solid transparent;flex-direction:row;gap:.45rem;align-items:center;}
+  .ex-tab.active{border-left-color:transparent;border-bottom-color:var(--c1);background:rgba(var(--c1-rgb),.05);}
+  .ex-tab:hover:not(.active){border-left-color:transparent;}
+  .et-badge,.et-rl,.et-pr{display:none;}              /* the strip shows the company name only */
+  .et-co{font-size:.95rem;}
+  .ex-cn{padding:1.4rem var(--mx) 2.8rem;overflow:visible;}
+  .ep-top{flex-direction:column;align-items:flex-start;gap:.9rem;margin-bottom:1.3rem;padding-bottom:1.3rem;}
+  .ep-logo{width:52px;height:52px;border-radius:12px;}
+  .ep-co{font-size:1.4rem;}
+  .ep-rl{font-size:.95rem;}
+  .ep-meta{font-size:.74rem;gap:.35rem .9rem;flex-wrap:wrap;}
+  .cur-tag{margin-left:0;}
+  .ep-desc{max-width:100%;font-size:.95rem;line-height:1.7;}
+  .resp-grid{grid-template-columns:1fr;gap:.6rem;margin-bottom:1.4rem;}
+  .resp-item{padding:1rem;border-radius:12px;}
+  .resp-txt strong{font-size:.98rem;}
+  .resp-txt p{font-size:.88rem;line-height:1.6;}
+  .tech-row{gap:.45rem;}
+  .tech-tag{padding:.45rem .7rem;border-radius:8px;}
+
+  /* ── Dashboard: two columns, wide tiles span both ── */
+  #p3{overflow:visible;}
+  .dw{padding:2.9rem var(--mx) 2.8rem;height:auto;}
+  .d-hd{flex-direction:column;align-items:flex-start;gap:.35rem;margin-bottom:1.1rem;}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:.6rem;height:auto;overflow:visible;}
+  .dt{grid-column:1 / -1;min-height:0;height:auto;padding:1rem;border-radius:14px;}
+  .dt:has(.big-met){grid-column:auto;}
+  .erp-tile{grid-column:1 / -1;}
+  .dt .erp-grid{grid-template-columns:1fr 1fr;gap:.5rem;height:auto;}
+  .erp-item{padding:.75rem;border-radius:10px;}
+  .erp-nm{font-size:.9rem;}
+  .big-met{height:auto;padding:.5rem 0 .2rem;}
+  .bm-n{font-size:2.1rem;}
+  .dt-lbl.dt-trig{min-height:2.75rem;margin:-.55rem 0 .25rem;}     /* these labels open a dialog: a full-size tap target */
+  .srv-row{min-height:2.1rem;}
+  .log-w{height:150px;font-size:.7rem;line-height:1.6;}
+  .log-w .lmsg{white-space:normal;word-break:break-word;}
+  .ncw{height:170px;min-height:170px;}
+  .cw{height:auto;min-height:110px;gap:1.2rem;}
+  .cpct{font-size:.85rem;}
+
+  /* ── Skills ── */
+  #p4{display:flex;flex-direction:column;padding:0;justify-content:flex-start;}
+  .sk-bd{display:flex;flex-direction:column;}
+  .sk-col{border-right:none;border-bottom:1px solid var(--border);padding:1.3rem var(--mx);overflow:visible;}
+  .sk-col:last-child{border-bottom:none;padding-bottom:2.8rem;}
+  .sk-nm{font-size:1rem;}
+  .sk-tags2{gap:.4rem;}
+  .sk-tg{padding:.38rem .6rem;border-radius:7px;}
+  .soft-s{padding:.9rem 0 .4rem;}
+  .soft-grid{gap:.5rem;}
+  .sp{font-size:.86rem;padding:.6rem .9rem;border-radius:10px;}
+  .skf::after{display:none;}                           /* no shimmer on battery */
+
+  /* ── Projects: a swipeable row of cards instead of six stacked screens ── */
+  #p5{display:flex;flex-direction:column;padding:0 0 2.6rem;justify-content:flex-start;}
+  .pj-grid{display:flex;flex-direction:row;align-items:stretch;gap:.75rem;padding:.2rem var(--mx) .9rem;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-padding-inline:var(--mx);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .pj-grid::-webkit-scrollbar{display:none;}
+  .pj-c{flex:0 0 min(84vw,23rem);scroll-snap-align:start;border:1px solid var(--border)!important;border-radius:16px;padding:1.2rem 1.15rem 1.1rem;background:var(--card);}
+  .pc-n{font-size:2.4rem;margin-bottom:.55rem;}
+  .pc-outcome{margin-bottom:.7rem;border-radius:0 8px 8px 0;}
+  .pc-oc-val{font-size:.98rem;}
+  .pc-nm{font-size:1.15rem;}
+  .pc-ds{font-size:.9rem;line-height:1.65;}
+  .pc-tg{padding:.34rem .6rem;border-radius:7px;}
+  .pj-hint{display:flex;align-items:center;gap:.5rem;margin:0 var(--mx);font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);}
+  .pj-hint::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);}
+
+  /* ── Achievements ── */
+  #p6{display:flex;flex-direction:column;}
+  .ac-l{padding:2.9rem var(--mx) 1.6rem;border-right:none;border-bottom:1px solid var(--border);}
+  .ac-r{padding:1.4rem var(--mx) 2.8rem;gap:.6rem;}
+  .ac-big{font-size:clamp(2.6rem,11vw,3.6rem);margin-top:1rem;}
+  .ac-sub{font-size:.95rem;max-width:100%;line-height:1.7;}
+  .ac-cta{margin-top:1.5rem;min-height:3rem;padding:0 1.4rem;font-size:.74rem;letter-spacing:.14em;border-radius:10px;}
+  .ac-item{padding:1rem;gap:.9rem;border-radius:12px;}
+  .ac-num{font-size:1.9rem;min-width:62px;}
+  .ac-txt strong{font-size:.98rem;}
+  .ac-txt p{font-size:.88rem;line-height:1.6;}
+
+  /* ── Portrait + reflex game: the portrait on top, the game card under it ── */
+  #p-threejs{justify-content:flex-start;align-items:stretch;cursor:auto;flex-direction:column;height:auto;min-height:0;overflow:hidden;position:relative;
+    padding-bottom:1.6rem!important;}
+  #ripple-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;}
+  #loader{display:none!important;}
+  #p-threejs #canvas-container{position:relative!important;inset:auto!important;width:100%!important;height:44vh!important;height:44svh!important;flex:0 0 auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;z-index:1;pointer-events:none;}
+  #p-threejs #webgl-canvas{position:relative!important;top:auto!important;left:auto!important;transform:none!important;width:100%!important;height:100%!important;
+    max-width:100%!important;max-height:100%!important;mix-blend-mode:screen!important;display:block!important;}
+  .game-overlay{position:relative!important;top:auto!important;right:auto!important;left:auto!important;transform:none!important;
+    width:calc(100% - 2 * var(--mx))!important;max-width:440px!important;min-width:unset!important;height:21rem;flex:0 0 auto!important;min-height:0!important;max-height:none!important;
+    margin:.4rem auto 0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;z-index:1;border-radius:16px;}
+  .game-container-nt{height:100%;overflow:hidden;}
+  #gameSoundBtn{display:none!important;}
+  .game-area{min-height:200px;flex:1;}
+  .target{width:52px;height:52px;}
+  .target-ring:nth-child(2){inset:8px;}
+  .target-ring:nth-child(3){inset:16px;}
+  .game-header .stat-label-nt{font-size:.7rem!important;letter-spacing:.12em!important;}
+  .start-screen,.game-over-screen{padding:1.5rem 1rem;}
+  .start-title{font-size:1.8rem;letter-spacing:2px;}
+  .start-subtitle{font-size:.9rem;}
+  .btn-nt{font-size:.9rem;padding:0 2.2rem;min-height:3rem;}
+
+  /* ── Contact ── */
+  #p7{height:auto;min-height:74vh;min-height:74svh;justify-content:center;padding:0!important;}
+  .ct-c{padding:3.2rem var(--mx) 2rem;width:100%;}
+  .ct-pre{flex-wrap:wrap;justify-content:center;}
+  .ct-big{font-size:clamp(2.7rem,12vw,4rem);}
+  .ct-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:2rem;}
+  .cpill{width:100%;min-width:0;min-height:3.25rem;justify-content:center;padding:0 .8rem;font-size:.8rem;letter-spacing:.08em;border-radius:14px;white-space:nowrap;}
+  /* Email and phone number get a full row each; WhatsApp and LinkedIn share the one between */
+  .ct-acts .cpill:first-child,.ct-acts .cpill:last-child{grid-column:1 / -1;}
+  .ct-acts .cpill[href^="mailto:"]{text-transform:none;letter-spacing:.02em;font-size:.92rem;}
+  .ct-note{margin-top:1.5rem;line-height:1.7;}
+  .ft{position:static;padding:1.2rem var(--mx) 1.6rem;flex-direction:column;gap:.35rem;align-items:center;text-align:center;}
+
+  /* ── Command palette, modals ── */
+  #cmd-backdrop{padding:calc(.8rem + env(safe-area-inset-top)) .8rem 0;}
+  #cmd-box{max-width:100%;border-radius:16px;}
+  #cmd-input{font-size:1rem;}                           /* 16px: iOS does not zoom the page on focus */
+  .cmd-row{min-height:3.25rem;}
+  .cmd-label{font-size:.95rem;}
+  .modal-backdrop{padding:calc(.8rem + env(safe-area-inset-top)) .7rem calc(1rem + env(safe-area-inset-bottom));}
+  .modal-box{padding:1.5rem 1.15rem 1.6rem;border-radius:18px;}
+  .modal-close{width:2.75rem;height:2.75rem;}
 }
-/* Narrower sideways phones: badge titles only, no icon or second line */
-@media (orientation:landscape) and (max-height:500px) and (max-width:740px){
-  .h-badges{padding:0 4.9rem!important;}
-  .h-badges .bi{display:none;}
-  .h-badges .badge{justify-content:center;text-align:center;}
-  .h-badges .badge > div:last-child{font-size:0;}
-  .h-badges .badge .bn{font-size:.54rem;margin:0;}
+
+/* Narrow phones: the theme button drops its label, type steps down a notch */
+@media(max-width:379px){
+  :root{--mx:1rem;}
+  #theme-toggle{padding:0;}
+  #theme-toggle > span:not(.tt-ic){display:none;}
+  .h-name{font-size:1.36rem!important;}
+  .h-ctas .cta{font-size:.68rem!important;letter-spacing:.02em;}
+  #mnav button{font-size:.66rem;}
+  .ac-num{min-width:54px;font-size:1.7rem;}
+}
+
+/* ── Phones held sideways (landscape, under 500px tall). Same stacked layout; the hero
+   still fills one screen, with the card laid out in two columns to save height. ── */
+@media (orientation:landscape) and (max-height:500px){
+  :root{--nav-h:3.1rem;--tab-h:3.1rem;}
+  #mnav button{flex-direction:row;gap:.45rem;font-size:.74rem;}
+  #mnav button svg{width:18px;height:18px;}
+  #p0{min-height:20rem;padding:calc(var(--nav-h) + env(safe-area-inset-top) + .5rem) calc(var(--mx) + env(safe-area-inset-right)) calc(var(--tab-h) + env(safe-area-inset-bottom) + .5rem) calc(var(--mx) + env(safe-area-inset-left))!important;}
+  .hc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:1.2rem;align-items:center;padding:.65rem 1rem!important;}
+  .hc .h-pre,.hc .h-name,.hc .h-loc{grid-column:1;}
+  .hc .h-pre{margin-bottom:.25rem!important;}
+  .hc .h-name{font-size:1.15rem!important;}
+  .hc .h-loc{margin-top:.25rem!important;}
+  .hc .h-ctas{grid-column:2;grid-row:1 / span 3;grid-template-columns:repeat(2,minmax(7.2rem,auto));margin-top:0!important;align-content:center;}
+  .hc .h-ctas .cta-fill{grid-column:auto;min-height:2.75rem;font-size:.72rem!important;}
+  .badge{padding:.4rem .75rem .4rem .5rem;}
+  .bi{width:26px;height:26px;}
+  #p-threejs #canvas-container{height:70vh!important;height:70svh!important;}
+  #p7{min-height:100vh;min-height:100svh;}
+  .ct-c{padding-top:2.4rem;}
+  .ct-big{font-size:clamp(2.2rem,7vw,3.4rem);}
+  .ct-acts{max-width:40rem;margin-inline:auto;}
+  .ct-acts .cpill:first-child,.ct-acts .cpill:last-child{grid-column:auto;}
 }

@@ -1,0 +1,6 @@
+# Media and documents are binary: never converted or diffed as text.
+*.mp4  binary
+*.webp binary
+*.png  binary
+*.jpg  binary
+*.pdf  binary

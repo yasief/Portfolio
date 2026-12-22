@@ -239,7 +239,7 @@ const AR = {
   'Analytics': 'التحليلات',
 
   // ── Achievements ──
-  '// Results': '// النتائج',
+  'Results': 'النتائج',
   'Real': 'نتائج',
   'results,': 'حقيقية،',
   'measured.': 'ومقاسة.',
@@ -278,7 +278,7 @@ const AR = {
   'Take the tour': 'ابدأ الجولة',
   'Scroll, use ←/→ arrows, or press': 'مرّر، أو استخدم الأسهم ←/→، أو اضغط',
   'to jump anywhere.': 'للانتقال إلى أي قسم.',
-  'Swipe or tap the dots to move between sections.': 'اسحب أو انقر على النقاط للتنقل بين الأقسام.',
+  'Use the bar at the bottom to jump between sections.': 'استخدم الشريط في الأسفل للتنقل بين الأقسام.',
 
   // ── Misc chrome ──
   'Welcome back 👋': 'أهلًا بعودتك 👋',
@@ -287,7 +287,7 @@ const AR = {
 };
 
 const PLACEHOLDERS = {
-  'Ask about Mohamed…': 'اسأل عن محمد…',
+  'Ask about Yasief…': 'اسأل عن ياسيف…',
   'Navigate or search…': 'تنقّل أو ابحث…'
 };
 
@@ -318,7 +318,10 @@ function toArabic() {
   textNodes().forEach(n => {
     const raw = n.nodeValue;
     const key = raw.trim();
-    const hit = AR[key];
+    // An element can carry its own Arabic text (data-ar) where the same English word
+    // needs a different translation than the dictionary's, e.g. short labels in the section bar.
+    const own = n.parentNode && n.parentNode.dataset ? n.parentNode.dataset.ar : '';
+    const hit = own || AR[key];
     if (!hit) return;
     if (!originals.has(n)) originals.set(n, raw);
     n.nodeValue = raw.replace(key, hit);

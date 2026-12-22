@@ -37,8 +37,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Mohamed Yasief",
-  "givenName": "Mohamed",
-  "familyName": "Yasief",
+  "alternateName": "Yasief",
   "jobTitle": "IT Administrator, System Administrator & Software Engineer",
   "description": "IT Administrator, System Administrator and Software Engineer based in Dubai: system administration, IT infrastructure and network security, plus mobile app development for iOS and Android.",
   "worksFor": { "@type": "Organization", "name": "Laundrybox LLC" },
@@ -68,7 +67,7 @@
 
 <!-- Progressive Web App: installable, offline-capable app shell -->
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="M. Yasief">
@@ -95,8 +94,8 @@
 <!-- Load fonts without blocking first paint; noscript keeps them for non-JS clients -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,wght@0,300;0,400;1,300;1,700&family=Orbitron:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,wght@0,300;0,400;1,300;1,700&family=Orbitron:wght@400;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="chatbot.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chatbot.css">
 </head>
 <body>
 <a href="#p0" class="skip-link">Skip to content</a>
@@ -230,6 +229,7 @@
   <div class="nav-status"><div class="nav-dot"></div>Available · Dubai, UAE</div>
   <button id="lang-toggle" type="button" aria-label="التبديل إلى العربية" aria-pressed="false" title="العربية / English"><span class="lang-lbl">ع</span></button>
   <button id="theme-toggle" type="button" aria-label="Switch theme"><span class="tt-ic" aria-hidden="true"><svg width="14" height="14"><use href="#i-moon"/></svg></span><span>Night</span></button>
+  <button id="nav-search" type="button" aria-label="Search and commands"><svg width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg></button>
   <div id="cmd-hint" role="button" tabindex="0" aria-label="Open command palette" onclick="window.openCmdPalette&&window.openCmdPalette()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openCmdPalette&&window.openCmdPalette()}"><svg width="11" height="11" style="opacity:.7;margin-right:.2rem" aria-hidden="true"><use href="#i-search"/></svg><span class="ck">Ctrl</span><span class="ck">K</span>&nbsp;Command</div>
 </nav>
 <div id="dots" role="tablist" aria-label="Section navigation">
@@ -243,20 +243,37 @@
   <button class="dot" data-i="7" type="button" role="tab" aria-label="Achievements" aria-selected="false" tabindex="0"></button>
   <button class="dot" data-i="8" type="button" role="tab" aria-label="Contact" aria-selected="false" tabindex="0"></button>
 </div>
+<!-- Phone layout: section bar at the bottom of the screen (hidden on desktop; wired in script.js) -->
+<nav id="mnav" aria-label="Sections">
+  <button type="button" data-go="2"><svg aria-hidden="true"><use href="#i-users"/></svg><span data-ar="نبذة">About</span></button>
+  <button type="button" data-go="3"><svg aria-hidden="true"><use href="#i-server"/></svg><span data-ar="الخبرة">Work</span></button>
+  <button type="button" data-go="5"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span data-ar="المهارات">Skills</span></button>
+  <button type="button" data-go="6"><svg aria-hidden="true"><use href="#i-rocket"/></svg><span data-ar="المشاريع">Projects</span></button>
+  <button type="button" data-go="8"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-ar="تواصل">Contact</span></button>
+</nav>
 
 <div id="track" role="main">
 
 <div class="panel" id="p0" tabindex="-1">
-  <!-- Hero backdrop: night-city still — landscape art on desktop, portrait art on phones.
-       On desktop a muted loop of the same scene (only the city lights and traffic move)
-       fades in over the still once the page is up — see "HERO VIDEO LOOP" in script.js. -->
+  <!-- Hero backdrop: an aerial drone shot of the Dubai skyline, at night for the Night and
+       Solar themes and the same flight in daylight for the Day theme. The still paints first
+       (landscape art on wide screens, a portrait cut on phones); the matching muted clip then
+       fades in over it. The clip glides out from the skyline and back in along the same path,
+       ending on its first frame, so it loops with no cut. Which file plays (night or day;
+       4K, 1080p or the phone cut) is decided in "HERO VIDEO" in script.js. -->
   <div class="h-bg" aria-hidden="true">
     <div class="h-bg-in">
-      <picture>
-        <source media="(max-width:768px),(orientation:portrait)" srcset="hero-city-portrait.webp" width="1170" height="2069">
-        <img src="hero-city.webp" alt="" width="2560" height="1448" decoding="async" fetchpriority="high" onload="this.closest('.h-bg').classList.add('is-ready')">
+      <picture class="h-still h-night">
+        <source media="(max-width:768px),(orientation:portrait)" srcset="assets/hero/night-portrait.webp" width="900" height="1500">
+        <img src="assets/hero/night.webp" alt="" width="2560" height="1440" decoding="async" fetchpriority="high" onload="this.closest('.h-bg').classList.add('is-ready')">
       </picture>
-      <video class="h-vid" data-src="hero-city.mp4" width="1920" height="1086" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <picture class="h-still h-day">
+        <source media="(max-width:768px),(orientation:portrait)" srcset="assets/hero/day-portrait.webp" width="900" height="1500">
+        <img src="assets/hero/day.webp" alt="" width="2560" height="1440" decoding="async" loading="lazy" onload="this.closest('.h-bg').classList.add('is-ready')">
+      </picture>
+      <video class="h-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"
+        data-src="assets/hero/night-1080.mp4" data-src-uhd="assets/hero/night-2160.mp4" data-src-tall="assets/hero/night-portrait.mp4"
+        data-day="assets/hero/day-1080.mp4" data-day-uhd="assets/hero/day-2160.mp4" data-day-tall="assets/hero/day-portrait.mp4"></video>
     </div>
   </div>
   <canvas id="heroNetCanvas" aria-hidden="true"></canvas>
@@ -275,7 +292,7 @@
     </div>
     <div class="h-ctas">
       <a href="mailto:mohamedyasief@gmail.com" class="cta cta-fill"><svg width="13" height="13" aria-hidden="true"><use href="#i-mail"/></svg>Get in Touch</a>
-      <a href="https://wa.me/971503593856?text=Hi%20Mohamed%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20role%2Fproject." target="_blank" rel="noopener" class="cta cta-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.18 1.55 1.91 1.06.95 1.95 1.24 2.23 1.38.28.14.44.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.09 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>WhatsApp</a>
+      <a href="https://wa.me/971503593856?text=Hi%20Yasief%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20role%2Fproject." target="_blank" rel="noopener" class="cta cta-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.18 1.55 1.91 1.06.95 1.95 1.24 2.23 1.38.28.14.44.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.09 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>WhatsApp</a>
       <a href="https://linkedin.com/in/yasief" target="_blank" rel="noopener" class="cta cta-ghost"><svg width="13" height="13" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn <svg width="11" height="11" aria-hidden="true" class="cta-arrow"><use href="#i-arrow"/></svg></a>
       <a href="Mohamed_Yasief_IT_Administrator_Resume.pdf" download class="cta cta-ghost"><svg width="13" height="13" aria-hidden="true"><use href="#i-download"/></svg>Resume</a>
       <button type="button" class="cta cta-ghost" data-modal="video-modal" aria-haspopup="dialog" aria-controls="video-modal"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>Intro</button>
@@ -631,6 +648,7 @@
     <h2 class="pj-ht" data-scramble="KEY PROJECTS">Key<br><span>Projects</span></h2>
     <div class="ex-hd-s">// 05 of 07</div>
   </div>
+  <div class="pj-hint" aria-hidden="true"><span data-ar="اسحب لعرض المزيد">Swipe for more</span></div>
   <div class="pj-grid">
     <div class="pj-c pr pr-d1">
       <div class="pc-n">01</div>
@@ -685,7 +703,7 @@
 
 <div class="panel" id="p6">
   <div class="ac-l pr">
-    <div class="sec-tag" style="margin-bottom:1.5rem">// Results</div>
+    <div class="sec-tag" style="margin-bottom:1.5rem">Results</div>
     <h2 class="ac-big" data-scramble="REAL RESULTS MEASURED">Real<br>results,<br><em>measured.</em></h2>
     <p class="ac-sub">Every number below is a real, documented business outcome — delivered through technical precision, cross-team leadership, and a relentless focus on measurable impact.</p>
     <a href="mailto:mohamedyasief@gmail.com" class="ac-cta">Discuss a Project →</a>
@@ -705,7 +723,7 @@
     <h2 class="ct-big" data-scramble="LETS CONNECT">Let's<br><span class="ci2">connect</span></h2>
     <div class="ct-acts">
       <a href="mailto:mohamedyasief@gmail.com" class="cpill cp1"><svg width="14" height="14" aria-hidden="true"><use href="#i-mail"/></svg>mohamedyasief@gmail.com</a>
-      <a href="https://wa.me/971503593856?text=Hi%20Mohamed%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20role%2Fproject." target="_blank" rel="noopener" class="cpill cp2"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.18 1.55 1.91 1.06.95 1.95 1.24 2.23 1.38.28.14.44.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.09 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>WhatsApp</a>
+      <a href="https://wa.me/971503593856?text=Hi%20Yasief%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20role%2Fproject." target="_blank" rel="noopener" class="cpill cp2"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.28.72 1.18 1.55 1.91 1.06.95 1.95 1.24 2.23 1.38.28.14.44.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.09 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>WhatsApp</a>
       <a href="https://linkedin.com/in/yasief" target="_blank" rel="noopener" class="cpill cp3"><svg width="14" height="14" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
       <a href="tel:+971503593856" class="cpill cp1"><svg width="14" height="14" aria-hidden="true"><use href="#i-phone"/></svg>+971 50 359 3856</a>
     </div>
@@ -1100,7 +1118,7 @@
       <a class="exit-btn exit-primary" href="Mohamed_Yasief_IT_Administrator_Resume.pdf" download>
         <svg width="15" height="15" aria-hidden="true"><use href="#i-download"/></svg> Download résumé (PDF)
       </a>
-      <a class="exit-btn" href="https://wa.me/971503593856?text=Hi%20Mohamed%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">
+      <a class="exit-btn" href="https://wa.me/971503593856?text=Hi%20Yasief%20%E2%80%94%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">
         <svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg> Message on WhatsApp
       </a>
       <button class="exit-btn" type="button" data-copy="mohamedyasief@gmail.com" data-copy-msg="Email copied">
@@ -1145,7 +1163,7 @@
   <div class="modal-box modal-box-wide" role="document">
     <button class="modal-close" type="button" aria-label="Close">&#10005;</button>
     <div class="modal-eyebrow">// 45 seconds</div>
-    <h2 id="video-modal-title" class="modal-title">Meet Mohamed</h2>
+    <h2 id="video-modal-title" class="modal-title">Meet Yasief</h2>
     <p class="arch-intro">A quick introduction — who I am, what I run, and the results behind it.</p>
     <div class="vid-wrap" id="vid-wrap">
       <video id="intro-video" preload="none" controls playsinline poster="og-card.jpg"
@@ -1184,60 +1202,19 @@
 </script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script type="module" src="chatbot.js"></script>
-<script defer src="mathUniverseAnimation.js"></script>
-<script defer src="rippleAnimation.js"></script>
-<script type="module" src="script.js"></script>
-<script type="module" src="i18n.js"></script>
-<script type="module" src="animation.js"></script>
-<script type="module" src="threejsAnimation.js"></script>      <!-- For p-threejs -->
-<script type="module" src="networkTopologyAnimation.js"></script> <!-- For p3 -->
+<script type="module" src="js/chatbot.js"></script>
+<script defer src="js/animations/mathUniverseAnimation.js"></script>   <!-- Contact: drifting maths -->
+<script defer src="js/animations/rippleAnimation.js"></script>         <!-- Portrait panel: ripples -->
+<script type="module" src="js/script.js"></script>
+<script type="module" src="js/i18n.js"></script>
+<script type="module" src="js/animations/heroNameAnimation.js"></script>        <!-- Hero: particle name -->
+<script type="module" src="js/animations/threejsAnimation.js"></script>         <!-- Portrait panel -->
+<script type="module" src="js/animations/networkTopologyAnimation.js"></script> <!-- Dashboard: network map -->
 
-<!-- Microsoft Clarity (deferred — loads after page is interactive, doesn't block render) -->
-<script>
-window.addEventListener('load', function () {
-  (function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "wmbjbans6o");
-});
-</script>
+<!-- Microsoft Clarity (starts after the page has loaded) -->
+<script defer src="js/analytics.js"></script>
 
-<!-- PWA: register the service worker + honour ?go= deep links from install shortcuts -->
-<script>
-(function () {
-  // Service worker (offline shell + installability). Freshness handled inside sw.js.
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) {
-        reg.addEventListener('updatefound', function () {
-          var nw = reg.installing;
-          if (!nw) return;
-          nw.addEventListener('statechange', function () {
-            if (nw.state === 'installed' && navigator.serviceWorker.controller && window.toast) {
-              window.toast('Refreshed in the background — reload for the latest ✨');
-            }
-          });
-        });
-      }).catch(function () {});
-    });
-  }
-
-  // Manifest shortcuts / deep links: /?go=contact|projects|about|…  -> jump to that panel.
-  try {
-    var go = new URLSearchParams(location.search).get('go');
-    if (!go) return;
-    var MAP = { hero:0, game:1, about:2, experience:3, dashboard:4, skills:5, projects:6, achievements:7, contact:8 };
-    if (!(go in MAP)) return;
-    var idx = MAP[go], tries = 0;
-    var iv = setInterval(function () {
-      var dot = document.querySelector('.dot[data-i="' + idx + '"]');
-      if (dot) { clearInterval(iv); setTimeout(function () { dot.click(); }, 450); }
-      else if (++tries > 50) clearInterval(iv);
-    }, 100);
-  } catch (e) {}
-})();
-</script>
+<!-- PWA: service worker registration + ?go= deep links from install shortcuts -->
+<script defer src="js/pwa.js"></script>
 </body>
 </html>

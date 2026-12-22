@@ -105,7 +105,7 @@ async function updateSessionDocument(role, text, isContactMsg = false) {
   } catch (e) { /* silent — never break chat UX on log failure */ }
 }
 
-// ─── EmailJS: notify Mohamed when someone leaves a direct message ──────────────
+// ─── EmailJS: notify Yasief when someone leaves a direct message ──────────────
 // Returns true only if the email was actually accepted, so the UI can tell the
 // visitor the truth instead of a blanket "Done ✓".
 async function notifyByEmail(text) {
@@ -211,9 +211,9 @@ function getContextualSuggestions(intentType, userType, phaseNumber) {
   const suggestionMap = {
     'greeting': {
       'recruiter': ['Current job', 'Available roles', 'Technical stack', 'Leave a message'],
-      'student': ['Who is Mohamed?', 'Technical skills', 'How to learn?', 'Projects'],
+      'student': ['Who is Yasief?', 'Technical skills', 'How to learn?', 'Projects'],
       'investor': ['Key achievements', 'Performance metrics', 'Business impact', 'Contact info'],
-      'employee': ['Project details', 'Previous work', 'Skills', 'Contact Mohamed'],
+      'employee': ['Project details', 'Previous work', 'Skills', 'Contact Yasief'],
       'curious': ['Current job', 'Technical skills', 'Projects', 'Key achievements'],
     },
     'who_is': {
@@ -233,27 +233,6 @@ function getContextualSuggestions(intentType, userType, phaseNumber) {
   };
   
   return suggestionMap[intentType]?.[userType || 'curious'] || ['More details', 'Technical skills', 'Contact info', 'Leave message'];
-}
-
-// Get phase-aware greeting
-function getPhaseAwareGreeting(phase, userType) {
-  if (phase === 0) {
-    // First exchange - establish rapport
-    const greetings = {
-      'recruiter': `Hey! 👋 I'm Mohamed's AI assistant. Looking to **hire** or discuss an **opportunity**? I can help!`,
-      'investor': `Hi there! 💼 I'm Mohamed's AI assistant. Interested in his **achievements** or **business impact**? Let me tell you!`,
-      'student': `Hello! 📚 I'm Mohamed's AI assistant. Curious about **IT careers** or **technical skills**? Ask away!`,
-      'employee': `Hi! 👋 I'm Mohamed's AI assistant. Want to know about **past projects** or **technical expertise**? I've got details!`,
-      'curious': `Hey! 👋 I'm Mohamed's AI assistant. Ask me anything about his **experience**, **skills**, or **projects**!`,
-    };
-    return greetings[userType] || greetings['curious'];
-  } else if (phase <= 2) {
-    // Mid conversation - go deeper
-    return `Still here! 😊 Want to explore more about Mohamed's **expertise** or **projects**?`;
-  } else {
-    // Late conversation - decision phase
-    return `Great questions! Ready to **contact Mohamed** or need more specific details?`;
-  }
 }
 
 // Minimal markdown → HTML: **bold** and newlines only.
@@ -279,22 +258,22 @@ const INTENTS = [
     keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'howdy', 'greetings', 'welcome'],
     match: q => /\b(hi|hello|hey|good\s*(morning|afternoon|evening|day)|howdy|greetings|welcome)\b/.test(q) && !/\b(where|what|how|when|why)\b/.test(q.substring(0, 20)),
     respond: () => pick([
-      `Hey! 👋 I'm Mohamed's AI assistant. Ask me about his experience, skills, projects, or how to get in touch!`,
-      `Hi there! I can help with questions about Mohamed's career, expertise, achievements, or contact details.`,
-      `Hello! Welcome! I'm here to tell you everything about Mohamed's IT leadership journey and skills.`,
+      `Hey! 👋 I'm Yasief's AI assistant. Ask me about his experience, skills, projects, or how to get in touch!`,
+      `Hi there! I can help with questions about Yasief's career, expertise, achievements, or contact details.`,
+      `Hello! Welcome! I'm here to tell you everything about Yasief's IT leadership journey and skills.`,
       `Hey! What would you like to know? I cover his background, current role, technical skills, and projects.`,
     ]),
-    suggestions: ['Who is Mohamed?', 'Current job', 'Technical skills', 'Key achievements'],
+    suggestions: ['Who is Yasief?', 'Current job', 'Technical skills', 'Key achievements'],
   },
 
-  // Who is Mohamed
+  // Who is Yasief
   {
     intentType: 'who_is',
-    keywords: ['who is', 'about him', 'about mohamed', 'overview', 'summary', 'background', 'profile', 'biography'],
-    match: q => /\b(who (is|are)|about (him|mohamed)|overview|summary|introduce|profile|background|tell me about|biography|career summary|quick bio)\b/.test(q),
+    keywords: ['who is', 'about him', 'about yasief', 'about mohamed', 'overview', 'summary', 'background', 'profile', 'biography'],
+    match: q => /\b(who (is|are)|about (him|yasief|mohamed)|overview|summary|introduce|profile|background|tell me about|biography|career summary|quick bio)\b/.test(q),
     respond: () => pick([
       `Mohamed Yasief is an IT Administrator, System Administrator and Software Engineer. He's currently **IT Administrator at Laundrybox LLC in Dubai** (since May 2025) — the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry) — where he built and launched both customer apps (iOS and Android) and runs the systems, integrations and marketing tech behind them. Previously, he was IT Administrator at a multi-brand F&B group in India (2021-2025), where he deployed ERP systems, built CRM solutions, and led digital campaigns. His unique blend: technical range (infrastructure, security, app development) + business acumen (marketing, strategy, operations).`,
-      `Mohamed is a Dubai-based IT Administrator, System Administrator and Software Engineer with experience across **system administration, IT infrastructure, network security, mobile app development, and digital marketing**. As the sole IT administrator at Laundrybox LLC, he built and launched two production customer apps (iOS and Android) single-handedly. He's deployed 3+ ERP systems, trained 50+ staff, achieved 99.7% uptime, and grew online engagement by 35% through strategic digital initiatives. Available for IT administration, systems, and software roles.`,
+      `Yasief is a Dubai-based IT Administrator, System Administrator and Software Engineer with experience across **system administration, IT infrastructure, network security, mobile app development, and digital marketing**. As the sole IT administrator at Laundrybox LLC, he built and launched two production customer apps (iOS and Android) single-handedly. He's deployed 3+ ERP systems, trained 50+ staff, achieved 99.7% uptime, and grew online engagement by 35% through strategic digital initiatives. Available for IT administration, systems, and software roles.`,
     ]),
     suggestions: ['Current job', 'Previous job', 'Key achievements', 'Is he available to hire?'],
   },
@@ -305,10 +284,10 @@ const INTENTS = [
     keywords: ['current job', 'current role', 'laundrybox', 'head of it', 'present role', 'what does he do'],
     match: q => /\b(current (job|role|position)|laundrybox|laundry box|head of it|present role|what does he do|what do you do|2025 role|latest role)\b/.test(q),
     respond: () => pick([
-      `**IT Administrator at Laundrybox LLC, Dubai** — since May 2025. He's the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry). Mohamed's scope: he **built and launched the Laundrybox customer app** (iOS and Android) from scratch — live since August 2026 — then the **Diva Laundry app** from the same codebase (live since October 2026), with Stripe payments and tracking. Around the apps: AppsFlyer and Microsoft Clarity analytics, Google Workspace administration, Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots, CCTV and a Yeastar PBX tied into Zoho CRM, hosting and both WordPress sites, ad accounts, automated reporting, and AI-generated promo videos. Everything digital goes through him.`,
+      `**IT Administrator at Laundrybox LLC, Dubai** — since May 2025. He's the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry). Yasief's scope: he **built and launched the Laundrybox customer app** (iOS and Android) from scratch — live since August 2026 — then the **Diva Laundry app** from the same codebase (live since October 2026), with Stripe payments and tracking. Around the apps: AppsFlyer and Microsoft Clarity analytics, Google Workspace administration, Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots, CCTV and a Yeastar PBX tied into Zoho CRM, hosting and both WordPress sites, ad accounts, automated reporting, and AI-generated promo videos. Everything digital goes through him.`,
       `He's the **IT Administrator at Laundrybox LLC** in Dubai — the sole IT administrator for two laundry brands, Laundrybox and Diva Laundry. His responsibilities: build, test and release the two customer apps (iOS and Android), administer Google Workspace and user accounts, manage the Azure middleware between CleanCloud POS, the apps and the WhatsApp ordering bots, maintain CCTV and the Yeastar PBX, run hosting and the WordPress sites, set up ad accounts and automated reporting, and coordinate vendors and agencies. A one-person IT department.`,
     ]),
-    suggestions: ['Technical skills', 'WhatsApp chatbot', 'IoT systems', 'Contact Mohamed'],
+    suggestions: ['Technical skills', 'WhatsApp chatbot', 'IoT systems', 'Contact Yasief'],
   },
 
   // Previous job
@@ -326,7 +305,7 @@ const INTENTS = [
   {
     keywords: ['whatsapp chatbot', 'chatbot', 'bot', 'doubletick', 'whatsapp bot'],
     match: q => /\b(chatbot|whatsapp (bot|chatbot|chat)|bot|doubletick|messaging bot|ai bot|24.?7 bot)\b/.test(q),
-    respond: () => `One of Mohamed's standout projects is the **24/7 WhatsApp chatbot** he built at Laundrybox — completely from scratch, no template. He started by analysing real user behaviour patterns, then designed the conversation flows around how customers actually use the service. It handles bookings and support around the clock, significantly cut response times, and is built on DoubleTick with Meta Flow automation. It's not just a FAQ bot — it's a proper customer experience tool built on data.`,
+    respond: () => `One of Yasief's standout projects is the **24/7 WhatsApp chatbot** he built at Laundrybox — completely from scratch, no template. He started by analysing real user behaviour patterns, then designed the conversation flows around how customers actually use the service. It handles bookings and support around the clock, significantly cut response times, and is built on DoubleTick with Meta Flow automation. It's not just a FAQ bot — it's a proper customer experience tool built on data.`,
     suggestions: ['Heat Seal label system', 'All projects', 'Current job', 'Key achievements'],
   },
 
@@ -334,15 +313,15 @@ const INTENTS = [
   {
     keywords: ['heat seal', 'heat seal label system', 'garment tracking', 'label system', 'garment label'],
     match: q => /\b(heat seal|garment track|label system|garment label|heat seal label)\b/.test(q),
-    respond: () => `The Heat Seal Label System is something Mohamed implemented at Laundrybox to solve a real operational problem — garments getting mixed up or lost in the process. Every item that comes in now gets a heat seal label, and it's tracked through every stage: wash, dry, fold, delivery. It transformed accuracy and completely changed how departments communicate about orders. It was a cross-functional rollout involving operations, customer service, and IT — the kind of project that looks simple but requires careful coordination to actually work.`,
-    suggestions: ['WhatsApp chatbot', 'All projects', 'Current job', 'Contact Mohamed'],
+    respond: () => `The Heat Seal Label System is something Yasief implemented at Laundrybox to solve a real operational problem — garments getting mixed up or lost in the process. Every item that comes in now gets a heat seal label, and it's tracked through every stage: wash, dry, fold, delivery. It transformed accuracy and completely changed how departments communicate about orders. It was a cross-functional rollout involving operations, customer service, and IT — the kind of project that looks simple but requires careful coordination to actually work.`,
+    suggestions: ['WhatsApp chatbot', 'All projects', 'Current job', 'Contact Yasief'],
   },
 
   // ERP
   {
     keywords: ['erp', 'odoo', 'zoho', 'quickbill', 'tally', 'cleancloud', 'erp expertise', 'erp systems'],
     match: q => /\b(erp|odoo|zoho|quickbill|tally|enterprise resource|cleancloud|erp expertise|erp systems|erp experience|erp rollout|erp implementation)\b/.test(q),
-    respond: () => `ERP is genuinely Mohamed's deepest technical area. He's been doing **Odoo** for 4+ years at expert level — custom modules, data migration, go-live support, the full cycle. He also knows **Zoho Suite**, **QuickBill** (currently at Laundrybox), **Tally**, and **Cleancloud**. He's led end-to-end ERP rollouts across multi-brand businesses, training 50+ staff and handling everything from requirements through post-go-live. It's a real differentiator — a lot of IT people know ERP in theory, fewer have actually shipped one.`,
+    respond: () => `ERP is genuinely Yasief's deepest technical area. He's been doing **Odoo** for 4+ years at expert level — custom modules, data migration, go-live support, the full cycle. He also knows **Zoho Suite**, **QuickBill** (currently at Laundrybox), **Tally**, and **Cleancloud**. He's led end-to-end ERP rollouts across multi-brand businesses, training 50+ staff and handling everything from requirements through post-go-live. It's a real differentiator — a lot of IT people know ERP in theory, fewer have actually shipped one.`,
     suggestions: ['CRM experience', 'Previous job', 'Technical skills', 'All projects'],
   },
 
@@ -390,8 +369,8 @@ const INTENTS = [
   {
     keywords: ['digital marketing', 'marketing', 'seo', 'google ads', 'analytics', 'campaign'],
     match: q => /\b(marketing|seo|campaign|social media|google ads|analytics|digital marketing|engagement|clarity|appsflyer)\b/.test(q),
-    respond: () => `This is where Mohamed stands out from most IT people — he genuinely runs digital marketing. **SEO** (including AI SEO), **Google Analytics**, **Google Ads**, social campaigns. At MFoods he co-led campaigns that grew online engagement by 35%. At Laundrybox he drives digital strategy alongside the marketing team. He uses **MS Clarity** for heatmaps, **Firebase** and **AppsFlyer** for app analytics. It's data-driven marketing, not just social posting.`,
-    suggestions: ['CRM experience', 'Key achievements', 'Design & creative', 'Contact Mohamed'],
+    respond: () => `This is where Yasief stands out from most IT people — he genuinely runs digital marketing. **SEO** (including AI SEO), **Google Analytics**, **Google Ads**, social campaigns. At MFoods he co-led campaigns that grew online engagement by 35%. At Laundrybox he drives digital strategy alongside the marketing team. He uses **MS Clarity** for heatmaps, **Firebase** and **AppsFlyer** for app analytics. It's data-driven marketing, not just social posting.`,
+    suggestions: ['CRM experience', 'Key achievements', 'Design & creative', 'Contact Yasief'],
   },
 
   // Design
@@ -399,7 +378,7 @@ const INTENTS = [
     keywords: ['design', 'figma', 'photoshop', 'adobe', 'canva', 'design & creative'],
     match: q => /\b(design|figma|photoshop|illustrator|adobe|canva|creative|graphic|video|premiere|after effects|visual design|design & creative)\b/.test(q),
     respond: () => `He's comfortable across the full **Adobe Creative Suite** — Photoshop, Illustrator, After Effects, Premiere Pro — plus Figma and Canva. He uses these for campaign assets, brand materials, and UI mockups. It means he can close the loop on visual work without pulling in a designer every time. For a technical lead, that's a genuinely useful extra skill.`,
-    suggestions: ['Digital marketing', 'Technical skills', 'All projects', 'Contact Mohamed'],
+    suggestions: ['Digital marketing', 'Technical skills', 'All projects', 'Contact Yasief'],
   },
 
   // IoT / Smart Systems
@@ -407,7 +386,7 @@ const INTENTS = [
     keywords: ['iot', 'iot systems', 'smart locker', 'cctv', 'yeastar', 'tracksolid', 'locker'],
     match: q => /\b(iot|iot systems|locker|smart locker|hardware|tracksolid|pabx|yeastar|cctv|smart system|firmware|iot infrastructure|iot network)\b/.test(q),
     respond: () => `**IoT & Smart Systems** is a growing part of his expertise at Laundrybox. He manages:\n\n• **100+ Smart Lockers** — firmware updates, cloud sync, 24/7 uptime\n• **Locker Management Software** — custom backend, user app integration\n• **Hardware Tracking** — Tracksolid platform for device monitoring\n• **CCTV Infrastructure** — security cameras, remote monitoring\n• **IP Telephony** — Yeastar PABX system for customer support\n• **IoT Security** — encryption, access control, threat detection\n\nThis is cutting-edge work — most IT people don't have hands-on IoT experience. He's doing industrial-grade operational technology, not just office IT.`,
-    suggestions: ['Current job', 'Cybersecurity', 'Technical skills', 'Contact Mohamed'],
+    suggestions: ['Current job', 'Cybersecurity', 'Technical skills', 'Contact Yasief'],
   },
 
   // Leadership
@@ -424,14 +403,14 @@ const INTENTS = [
     keywords: ['uptime', 'metrics', 'performance numbers', 'statistics', 'sla'],
     match: q => /\b(uptime|metric|performance number|stat|sla|reliability|how reliable|statistics|proven numbers|kpi)\b/.test(q),
     respond: () => `**Documented Performance Metrics:**\n\n• **99.7% Uptime** — across all managed infrastructure (enterprise-grade)\n• **347 Support Tickets Closed** — average response time <2 hours\n• **Zero Critical Security Incidents** — across entire 7+ year career\n• **3 ERP Systems Deployed** — Odoo, Zoho, QuickBill (50+ users trained per system)\n• **+20% Lead Conversion** — through CRM optimization (MFoods)\n• **+35% Online Engagement** — through digital marketing strategy\n• **+15% Operational Efficiency** — through process optimization\n• **8+ Sites Managed** — across multiple countries and business models\n\nThese aren't buzzwords — all documented and verified through business operations.`,
-    suggestions: ['Key achievements', 'Current job', 'Technical skills', 'Contact Mohamed'],
+    suggestions: ['Key achievements', 'Current job', 'Technical skills', 'Contact Yasief'],
   },
 
   // Certifications
   {
     keywords: ['certifications', 'certified', 'qualifications', 'credentials', 'courses'],
     match: q => /\b(certificate|certified|qualification|license|accred|credential|course|what certifications|certifications)\b/.test(q),
-    respond: () => `He doesn't chase certification letters, but his **practical qualifications** speak louder:\n\n• **5+ years hands-on IT experience** — more valuable than any certificate\n• **ERP Expert** — 4+ years deep Odoo experience, trained 50+ users, deployed across multiple businesses\n• **Cybersecurity Framework** — built from scratch at MFoods, maintained zero-breach record\n• **Cloud Architecture** — deployed and maintained AWS, Azure, and hybrid infrastructures\n• **Digital Marketing Proficiency** — SEO, CRM, analytics, campaign strategy\n• **IoT Systems Management** — currently managing 100+ connected smart devices\n• **B.Tech Mechanical Engineering** — from PRIST College (2021-2024) — shows ability to pivot and learn\n\nHe believes in learning-by-doing over collecting badges. His portfolio is his resume.`,
+    respond: () => `He holds two certifications:\n\n• **Junior Python Developer Certification**\n• **Digital Media and Office Tools Certification**\n\nBehind them is the practical record:\n\n• **7+ years hands-on IT experience** — system administration, infrastructure, network security and support\n• **Two production apps** — built and launched the Laundrybox and Diva Laundry customer apps (iOS and Android)\n• **ERP** — ERP integration and data migration, with 50+ employees trained\n• **Network security** — firewalls, antivirus and encryption across multi-branch operations\n• **Cloud and hosting** — Microsoft Azure, AWS, Google Cloud Platform, Firebase, Hostinger\n• **Digital marketing and analytics** — Meta, Google and TikTok Ads, AppsFlyer, Microsoft Clarity, SEO\n• **B.Tech Mechanical Engineering** — PRIST College of Engineering, Chennai (2021-2024)`,
     suggestions: ['Technical skills', 'Education', 'Current job', 'Key achievements'],
   },
 
@@ -440,7 +419,7 @@ const INTENTS = [
     keywords: ['resume', 'cv', 'download resume', 'pdf', 'download cv'],
     match: q => /\b(resume|cv|download|pdf|full profile|send resume|your resume|download resume|download cv)\b/.test(q),
     respond: () => `His **full resume** is available for download — covers all positions, skills, achievements, and certifications. The resume includes:\n\n✓ Work history (2021-present)\n✓ Technical stack (IT administration, infrastructure and security, cloud, software development, ERP/CRM, marketing analytics)\n✓ Key projects and measurable results\n✓ Education & certifications\n✓ Contact information\n\nYou can download it directly from the portfolio page using the Download Resume button, or email him at **mohamedyasief@gmail.com** to request it.`,
-    suggestions: ['Contact Mohamed', 'Current job', 'Key achievements', 'Is he available to hire?'],
+    suggestions: ['Contact Yasief', 'Current job', 'Key achievements', 'Is he available to hire?'],
   },
 
   // Rates / Consulting
@@ -448,7 +427,7 @@ const INTENTS = [
     keywords: ['rates', 'consulting', 'pricing', 'how much', 'fees'],
     match: q => /\b(rate|price|cost|fee|hourly|consult|budget|how much|charge|pricing|affordable|rates)\b/.test(q),
     respond: () => `He's available for **full-time roles** and **project-based consulting** in Dubai and beyond. For rates and terms:\n\n📧 Email him: **mohamedyasief@gmail.com**\n📱 Call/WhatsApp: **+971 50 359 3856**\n💼 LinkedIn: **linkedin.com/in/yasief**\n\nHe customizes his engagement model based on your needs — could be:\n• **Full-time IT Leadership**\n• **ERP Implementation Projects** (3-12 months)\n• **Digital Transformation Consulting**\n• **Fractional CTO / Tech Advisory**\n\nAvailable for immediate starts. Happy to discuss details on a call.`,
-    suggestions: ['Contact Mohamed', 'Is he available to hire?', 'Technical skills', 'Leave a message'],
+    suggestions: ['Contact Yasief', 'Is he available to hire?', 'Technical skills', 'Leave a message'],
   },
 
   // Achievements
@@ -457,7 +436,7 @@ const INTENTS = [
     keywords: ['key achievements', 'achievements', 'accomplishments', 'results', 'impact'],
     match: q => /\b(key achievements|achievements|accomplish|result|outcome|impact|success|milestone|what did he|deliver|numbers)\b/.test(q),
     respond: () => `The numbers that stand out from his career:\n\n• Built a **24/7 WhatsApp chatbot** from scratch at Laundrybox\n• Implemented the **Heat Seal garment tracking system**\n• **+20%** CRM lead conversion at MFoods\n• **+35%** online engagement through digital campaigns\n• **+15%** operational efficiency gain\n• **99%+** system uptime across all managed infrastructure\n• **Zero** critical security incidents, ever\n\nAll documented real-world outcomes.`,
-    suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Contact Mohamed', 'Previous job'],
+    suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Contact Yasief', 'Previous job'],
   },
 
   // All projects
@@ -473,7 +452,7 @@ const INTENTS = [
     keywords: ['education', 'degree', 'college', 'university', 'studied', 'prist'],
     match: q => /\b(education|study|degree|college|university|graduate|academic|school|prist|studied)\b/.test(q),
     respond: () => `He has a **Bachelor of Technology in Mechanical Engineering** from PRIST College of Engineering (2021–2024). A bit of a pivot from mechanical to IT — but honestly, that's what makes him interesting. His entire tech skillset was built through hands-on real-world experience, not a CS degree. He's deployed actual ERP systems, run production IoT networks, and built AI chatbots. That's worth more than most textbooks.`,
-    suggestions: ['Previous job', 'Technical skills', 'Key achievements', 'Contact Mohamed'],
+    suggestions: ['Previous job', 'Technical skills', 'Key achievements', 'Contact Yasief'],
   },
 
   // Languages
@@ -481,7 +460,7 @@ const INTENTS = [
     keywords: ['languages', 'speaks', 'english', 'arabic', 'tamil', 'multilingual'],
     match: q => /\b(language|speak|spoken|english|arabic|tamil|malayalam|multilingual|languages)\b/.test(q),
     respond: () => `He speaks four languages: **English** (fluent), **Tamil** (native), **Malayalam** (fluent), and **Arabic** (basic). Being genuinely multilingual is a real asset in Dubai's international work environment — it's not just a line on a CV.`,
-    suggestions: ['Who is Mohamed?', 'Where is he based?', 'Contact Mohamed', 'Previous job'],
+    suggestions: ['Who is Yasief?', 'Where is he based?', 'Contact Yasief', 'Previous job'],
   },
 
   // Location
@@ -489,7 +468,7 @@ const INTENTS = [
     keywords: ['where is he based?', 'dubai', 'uae', 'location', 'relocate'],
     match: q => /\b(where.*based|where.*located|dubai|uae|united arab emirates|based in|located in|relocate|kerala|bangalore|current location|where is he)\b/.test(q),
     respond: () => `He's based in **Dubai, UAE**. Relocated there in May 2025 for the Laundrybox role. Before that he was in Kerala and Bangalore, India for about 4 years. He's available for roles in Dubai and open to discussing other arrangements.`,
-    suggestions: ['Current job', 'Previous job', 'Contact Mohamed', 'Is he available to hire?'],
+    suggestions: ['Current job', 'Previous job', 'Contact Yasief', 'Is he available to hire?'],
   },
 
   // Availability / hiring
@@ -503,10 +482,10 @@ const INTENTS = [
 
   // Contact
   {
-    keywords: ['contact mohamed', 'contact', 'email', 'phone', 'linkedin', 'get in touch'],
+    keywords: ['contact yasief', 'contact mohamed', 'contact', 'email', 'phone', 'linkedin', 'get in touch'],
     match: q => /\b(contact|reach|email|phone|number|linkedin|connect|get in touch|how to contact|call)\b/.test(q),
-    respond: () => `You can reach Mohamed at:\n\n📧 **mohamedyasief@gmail.com**\n📱 **+971 50 359 3856**\n💼 **linkedin.com/in/yasief**\n\nHe's based in Dubai and open to full-time roles and project work.`,
-    suggestions: ['Leave a message', 'Who is Mohamed?', 'Current job', 'Key achievements'],
+    respond: () => `You can reach Yasief at:\n\n📧 **mohamedyasief@gmail.com**\n📱 **+971 50 359 3856**\n💼 **linkedin.com/in/yasief**\n\nHe's based in Dubai and open to full-time roles and project work.`,
+    suggestions: ['Leave a message', 'Who is Yasief?', 'Current job', 'Key achievements'],
   },
 
   // Leave a message
@@ -515,7 +494,7 @@ const INTENTS = [
     match: q => /\b(leave a message|leave.*message|send.*(him|a).*(message|note)|message.*(for|to|him)|write.*(to|him)|tell him|reach out|inquire|contact him directly)\b/.test(q),
     respond: () => {
       awaitingContactMsg = true;
-      return `Sure! Go ahead and type your message for Mohamed below. I'll make sure he gets it. 👇`;
+      return `Sure! Go ahead and type your message for Yasief below. I'll make sure he gets it. 👇`;
     },
     suggestions: [],
   },
@@ -533,34 +512,34 @@ const INTENTS = [
     keywords: ['thank', 'thanks', 'appreciate', 'helpful', 'awesome', 'great'],
     match: q => /\b(thank|thanks|cheers|appreciate|helpful|great|perfect|awesome|nice one|good job|well done|brilliant|useful|many thanks)\b/.test(q),
     respond: () => pick([
-      `Glad I could help! Anything else you'd like to know about Mohamed or his work?`,
+      `Glad I could help! Anything else you'd like to know about Yasief or his work?`,
       `Happy to help! Feel free to ask more about his projects, skills, or how to reach him.`,
       `Of course! Let me know if there's anything else — I've got plenty more details about his career.`,
-      `No problem! Want to know anything else, or ready to get in touch with Mohamed?`,
+      `No problem! Want to know anything else, or ready to get in touch with Yasief?`,
     ]),
-    suggestions: ['Leave a message', 'Contact Mohamed', 'Key achievements', 'Technical skills'],
+    suggestions: ['Leave a message', 'Contact Yasief', 'Key achievements', 'Technical skills'],
   },
 
   // Off-topic / Nonsensical query — detect completely unrelated questions
   {
     keywords: ['off-topic', 'unrelated', 'nonsense'], // General keywords for off-topic
     match: q => {
-      // Check if query is completely unrelated to Mohamed or business
+      // Check if query is completely unrelated to Yasief or business
       const offTopicKeywords = ['pants|shirt|clothes|food|recipe|movie|game|sport|car|house|pet|animal|weather|school|university|homework|love|dating|girlfriend|boyfriend|wife|baby|child|family members|music|song|concert|actor|celebrity|tv show|book|novel|videogame|pizza|coffee|tea|drink|alcohol|beer|wine|smoking|drugs|medicine|doctor|hospital|pain|illness|disease|virus|covid|vaccination|politics|election|president|government|law|lawyer|court|police|crime|prison|bomb|gun|weapon|hack|steal|money|debt|loan|bank|stock|bitcoin|crypto|nsfw|adult|xxx|porn|sex'];
       const isOffTopic = new RegExp(`\\b(${offTopicKeywords})\\b`).test(q);
       
-      // If it has Mohamed/business keywords, don't match this
+      // If it has Yasief/business keywords, don't match this
       const hasRelevantKeywords = /\b(mohamed|yasief|job|work|skill|experience|project|erp|chatbot|laundrybox|hiring|hire|available|contact|email|phone)\b/.test(q);
       
       return isOffTopic && !hasRelevantKeywords;
     },
     respond: () => pick([
-      `Ha! That's outside my wheelhouse. 😄 I'm specifically here to help with questions about **Mohamed's career, skills, and projects**. What would you like to know about him?`,
-      `Fun question, but I'm focused on Mohamed's professional profile! Ask me about his **ERP expertise**, **current job**, **projects**, or **how to contact him**.`,
-      `That's not something I know about! But I'm great at answering questions about **Mohamed's IT leadership journey**. What can I tell you about him?`,
-      `I think you've got the wrong AI for that! 😊 I'm here to help with questions about **Mohamed's work experience and skills**. What else would you like to know?`,
+      `Ha! That's outside my wheelhouse. 😄 I'm specifically here to help with questions about **Yasief's career, skills, and projects**. What would you like to know about him?`,
+      `Fun question, but I'm focused on Yasief's professional profile! Ask me about his **ERP expertise**, **current job**, **projects**, or **how to contact him**.`,
+      `That's not something I know about! But I'm great at answering questions about **Yasief's IT leadership journey**. What can I tell you about him?`,
+      `I think you've got the wrong AI for that! 😊 I'm here to help with questions about **Yasief's work experience and skills**. What else would you like to know?`,
     ]),
-    suggestions: ['Who is Mohamed?', 'Current job', 'Technical skills', 'Contact info'],
+    suggestions: ['Who is Yasief?', 'Current job', 'Technical skills', 'Contact info'],
   },
 
   // Fallback / Unknown query — always matches last
@@ -568,12 +547,12 @@ const INTENTS = [
     keywords: ['unknown', 'fallback'], // General keywords for fallback
     match: () => true,
     respond: () => pick([
-      `I don't have that info, but I'm great at answering questions about Mohamed's **experience**, **skills**, **projects**, **achievements**, or **how to contact** him. What would you like to know?`,
+      `I don't have that info, but I'm great at answering questions about Yasief's **experience**, **skills**, **projects**, **achievements**, or **how to contact** him. What would you like to know?`,
       `Good question, but that's outside my knowledge base! Try asking: What's his current job? What are his technical skills? What projects has he built? How can I contact him?`,
-      `Not sure about that one! I can help with: **Who is Mohamed?** · **His current role** · **ERP expertise** · **Key achievements** · **Contact details**. Pick one!`,
-      `That's a bit beyond what I know. But I can answer almost anything about Mohamed's **career**, **tech skills**, **leadership experience**, or **availability**. Ask away!`,
+      `Not sure about that one! I can help with: **Who is Yasief?** · **His current role** · **ERP expertise** · **Key achievements** · **Contact details**. Pick one!`,
+      `That's a bit beyond what I know. But I can answer almost anything about Yasief's **career**, **tech skills**, **leadership experience**, or **availability**. Ask away!`,
     ]),
-    suggestions: ['Who is Mohamed?', 'Technical skills', 'Current job', 'Contact info'],
+    suggestions: ['Who is Yasief?', 'Technical skills', 'Current job', 'Contact info'],
   },
 ];
 
@@ -583,7 +562,7 @@ function buildWidget() {
   widget.id = 'chatbot-widget';
   widget.setAttribute('aria-label', 'Chat assistant');
   widget.innerHTML = `
-    <button id="chat-toggle-btn" type="button" aria-label="Open Mohamed's AI assistant">
+    <button id="chat-toggle-btn" type="button" aria-label="Open Yasief's AI assistant">
       <span class="chat-icon-open" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -595,11 +574,11 @@ function buildWidget() {
       <span class="chat-notif-dot" aria-hidden="true"></span>
     </button>
 
-    <div id="chat-panel" role="dialog" aria-modal="true" aria-label="Chat with Mohamed's assistant">
+    <div id="chat-panel" role="dialog" aria-modal="true" aria-label="Chat with Yasief's assistant">
       <div class="chat-header">
         <div class="chat-header-avatar" aria-hidden="true">MY</div>
         <div class="chat-header-info">
-          <div class="chat-header-name">Mohamed's AI</div>
+          <div class="chat-header-name">Yasief's AI</div>
           <div class="chat-header-status">● Online · Ask me anything</div>
         </div>
         <button class="chat-tts-btn" id="chat-tts-btn" type="button" aria-label="Read replies aloud" aria-pressed="false" title="Read replies aloud" hidden>
@@ -614,7 +593,7 @@ function buildWidget() {
       <div class="chat-input-row">
         <input
           id="chat-input" type="text"
-          placeholder="Ask about Mohamed…"
+          placeholder="Ask about Yasief…"
           autocomplete="off" spellcheck="false" maxlength="300"
           aria-label="Type your question"
         >
@@ -732,10 +711,10 @@ async function sendMessage(rawText) {
     // silent failure. On failure, fall back to direct email/phone.
     notifyByEmail(text).then(sent => {
       const botResponse = sent
-        ? `Done! ✓ Mohamed will see your message. For urgent matters, you can also email him directly at **mohamedyasief@gmail.com** or call **+971 50 359 3856**.`
-        : `I couldn't send that just now — sorry about that. Please email Mohamed directly at **mohamedyasief@gmail.com** or call **+971 50 359 3856** and he'll get right back to you.`;
+        ? `Done! ✓ Yasief will see your message. For urgent matters, you can also email him directly at **mohamedyasief@gmail.com** or call **+971 50 359 3856**.`
+        : `I couldn't send that just now — sorry about that. Please email Yasief directly at **mohamedyasief@gmail.com** or call **+971 50 359 3856** and he'll get right back to you.`;
       updateSessionDocument('bot', botResponse, false); // Log bot's response
-      showTypingThen(botResponse, ['Who is Mohamed?', 'Technical skills', 'Contact info'], 1200);
+      showTypingThen(botResponse, ['Who is Yasief?', 'Technical skills', 'Contact info'], 1200);
     });
     return;
   }
@@ -778,7 +757,7 @@ async function sendMessage(rawText) {
   if (userType === 'recruiter' && ['current_job', 'who_is', 'achievements'].includes(intentType)) {
     responseText += '\n\n💼 **Interested in hiring?** Leave me a message or contact directly!';
   } else if (userType === 'investor' && ['achievements', 'metrics'].includes(intentType)) {
-    responseText += '\n\n📊 **Want to discuss opportunities?** I can connect you with Mohamed!';
+    responseText += '\n\n📊 **Want to discuss opportunities?** I can connect you with Yasief!';
   }
 
   conversationHistory.push({ role: 'bot', content: responseText });
@@ -826,7 +805,7 @@ function setupVoice() {
       rec = new SR();
       rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1; rec.continuous = false;
       rec.onstart = () => { listening = true; micBtn.classList.add('listening'); const i = input(); if (i) i.placeholder = 'Listening…'; };
-      rec.onend = () => { listening = false; micBtn.classList.remove('listening'); const i = input(); if (i) i.placeholder = 'Ask about Mohamed…'; };
+      rec.onend = () => { listening = false; micBtn.classList.remove('listening'); const i = input(); if (i) i.placeholder = 'Ask about Yasief…'; };
       rec.onerror = () => { listening = false; micBtn.classList.remove('listening'); };
       rec.onresult = (e) => {
         const t = e.results[0][0].transcript;
@@ -872,8 +851,8 @@ function init() {
   // Welcome message
   setTimeout(() => {
     addBotMsg(
-      `**Hi! 👋 I'm Mohamed's AI assistant.** I answer questions about his **5+ years** of IT administration, **ERP expertise**, **smart systems**, and **digital transformation** work. Ask me anything — or pick a quick reply below to get started!`,
-      ['Who is Mohamed?', 'Current job', 'Key achievements', 'Leave a message']
+      `**Hi! 👋 I'm Yasief's AI assistant.** I answer questions about his **7+ years** in IT: **system administration**, **infrastructure and network security**, **mobile app development** (iOS and Android), **middleware integration** and **digital marketing**. Ask me anything — or pick a quick reply below to get started!`,
+      ['Who is Yasief?', 'Current job', 'Key achievements', 'Leave a message']
     );
   }, 600);
 }

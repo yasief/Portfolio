@@ -385,9 +385,20 @@ let prepareTargetGame;
         const exitBtn = document.getElementById('gameExitBtn');
         if (exitBtn) exitBtn.style.display = 'none';
 
-        // log every game to Firestore scores collection
+        // The result goes up first. Saving the round must never hold the score screen back:
+        // with no connection Firestore queues the write and its promise does not settle, which
+        // used to leave an empty full-screen game with nothing to press.
+        const fs = document.getElementById('finalScore');
+        if (fs) fs.textContent = score;
+        const gos = document.getElementById('gameOverScreen');
+        if (gos) gos.classList.remove('hidden');
+
+        const hs = document.getElementById('highScore');
+        if (hs) hs.textContent = 'Checking scores…';
+
+        // log every game to Firestore scores collection (in the background)
         try {
-            await addDoc(collection(_db, 'scores'), {
+            addDoc(collection(_db, 'scores'), {
                 score,
                 playedAt: new Date().toISOString(),
                 device: /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
@@ -398,18 +409,20 @@ let prepareTargetGame;
                 userAgent: navigator.userAgent,
                 pageUrl: window.location.href,
                 referrer: document.referrer || 'N/A'
-            });
-        } catch(e) { /* silent fail — don't block game over screen */ }
+            }).catch(() => {});
+        } catch(e) { /* never blocks the score screen */ }
 
-        const fs = document.getElementById('finalScore');
-        if (fs) fs.textContent = score;
-        const gos = document.getElementById('gameOverScreen');
-        if (gos) gos.classList.remove('hidden');
-
-        const hs = document.getElementById('highScore');
-        if (hs) hs.textContent = 'Checking scores…';
-
-        const champ = await getChampion();
+        // The champion lookup gets a few seconds. If the scoreboard cannot be reached, show
+        // the best on this device and do not claim (or save) a record that was never checked.
+        const roundScore = score, NO_ANSWER = {};
+        const champ = await Promise.race([getChampion(), new Promise(r => setTimeout(() => r(NO_ANSWER), 4000))]);
+        if (gameActive || score !== roundScore) return;   // left, or a new round started, while waiting
+        if (champ === NO_ANSWER) {
+            if (score > highScore) { highScore = score; localStorage.setItem('yasiefTargetHighScore', score); }
+            if (hs) hs.textContent = `High Score: ${highScore > 0 ? highScore : '---'}`;
+            hideNameInput();
+            return;
+        }
         const cloudBest = champ ? champ.score : 0;
         const isNewHigh = score > cloudBest;
 
@@ -602,6 +615,10 @@ let prepareTargetGame;
 
     if (startBtn)    startBtn.addEventListener('click',   () => { startGame(); enterFullscreen(); });
     if (restartBtn)  restartBtn.addEventListener('click', () => { startGame(); enterFullscreen(); });
+    // Score screen: a way out. The round ends with the game still full screen and the
+    // in-game EXIT button gone, which left "Again" as the only thing to press.
+    const gameCloseBtn = document.getElementById('gameCloseBtn');
+    if (gameCloseBtn) gameCloseBtn.addEventListener('click', exitGame);
     if (gameExitBtn) {
         gameExitBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); exitGame(); });
         gameExitBtn.addEventListener('click', exitGame);
@@ -913,7 +930,7 @@ const TERM_CMDS={
   help:()=>'commands: <span>help whoami skills experience projects resume contact theme clear hire</span>',
   whoami:()=>'Mohamed Yasief — IT Administrator &middot; System Administrator &middot; Software Engineer &middot; Dubai',
   skills:()=>'Systems &middot; Networks &middot; Security &middot; Cloud &middot; iOS/Android &middot; Python &middot; ERP/CRM &middot; Digital Marketing',
-  experience:()=>'Laundrybox LLC, Dubai (2025–now) &middot; Muffin House / Yumm Bites / MFoods, India (2021–2025)',
+  experience:()=>'Laundrybox LLC, Dubai (2025–now) &middot; Muffin House / Yumm Bites / Mfoods, India (2021–2025)',
   projects:()=>{ setTimeout(()=>goTo(6,true),350); return 'opening Key Projects…'; },
   resume:()=>{ const a=document.createElement('a');a.href='Mohamed_Yasief_IT_Administrator_Resume.pdf';a.download='';a.click(); return 'downloading resume.pdf…'; },
   contact:()=>'mohamedyasief@gmail.com &middot; wa.me/971503593856 &middot; linkedin.com/in/yasief',
@@ -948,7 +965,7 @@ function initTermRepl(){
 
 /* ACTIVITY LOG */
 const logs=[
-  {cl:'lok',m:'[SUCCESS] ERP sync completed — 0 errors'},{cl:'linf',m:'[INFO] Backup job initiated on BKUP-01'},
+  {cl:'lok',m:'[SUCCESS] ERP sync completed — 0 errors'},{cl:'linf',m:'[INFO] Backup job initiated on BACKUP-SRV'},
   {cl:'lok',m:'[SUCCESS] Firewall rules updated'},{cl:'lwn',m:'[WARN] IoT node 07 high latency'},
   {cl:'linf',m:'[INFO] New device enrolled — MOBILE-42'},{cl:'lok',m:'[SUCCESS] SSL certificates renewed'},
   {cl:'lerr',m:'[ALERT] Unauthorized access attempt blocked'},{cl:'lok',m:'[SUCCESS] Threat neutralized'},
@@ -978,7 +995,7 @@ function triggerAbout(){
     let n=0;const el=document.getElementById(id);if(!el)return;
     const iv=setInterval(()=>{n=Math.min(n+end/40,end);el.innerHTML=Math.round(n)+(suf?`<span style="font-size:1.5rem">${suf}</span>`:'');if(n>=end)clearInterval(iv);},40);
   }
-  cu('cnt1',7,'+');cu('cnt2',3,'');cu('cnt3',20,'%');cu('cnt4',35,'%');
+  cu('cnt1',7,'+');cu('cnt2',5,'');cu('cnt3',20,'%');cu('cnt4',35,'%');
   document.querySelectorAll('.sf').forEach(b=>{b.style.width=(b.dataset.w||50)+'%';});
   
   // Reset terminal animation state
@@ -1010,10 +1027,10 @@ function triggerAbout(){
 }
 function triggerDash(){
   if(dashDone)return;dashDone=true;
-  let u=0;const uel=document.getElementById('uptimeCount');
-  const iv=setInterval(()=>{u=Math.min(u+2.5,99.7);if(uel)uel.textContent=u.toFixed(1);if(u>=99.7)clearInterval(iv);},30); // No change needed, uel is checked
+  let u=0;const uel=document.getElementById('uptimeCount'); // résumé: downtime reduced by 25%
+  const iv=setInterval(()=>{u=Math.min(u+1,25);if(uel)uel.textContent=String(u);if(u>=25)clearInterval(iv);},40);
   let inc=0;const iel=document.getElementById('incCount');
-  const iv2=setInterval(()=>{inc=Math.min(inc+7,347);if(iel)iel.textContent=String(inc);if(inc>=347)clearInterval(iv2);},20);
+  const iv2=setInterval(()=>{inc=Math.min(inc+2,50);if(iel)iel.textContent=inc+'+';if(inc>=50)clearInterval(iv2);},40); // résumé: 50+ employees trained on ERP
   setTimeout(()=>{
     document.querySelectorAll('.cfill').forEach(r=>{r.style.strokeDashoffset=r.dataset.offset;});
   },300);
@@ -1284,7 +1301,7 @@ window.toast=toast;
     modal.querySelector('#sla-day').textContent=fmtDur(86400*frac);
     modal.querySelector('#sla-month').textContent=fmtDur(2592000*frac);
     modal.querySelector('#sla-year').textContent=fmtDur(31536000*frac);
-    modal.querySelector('#sla-note').textContent='At '+curSla+'% you can be down up to '+fmtDur(31536000*frac)+' a year. I sustain 99.7% across ERP, IoT and networks.';
+    modal.querySelector('#sla-note').textContent='At '+curSla+'% you can be down up to '+fmtDur(31536000*frac)+' a year.';
   }
   const presets=modal.querySelector('#sla-presets');
   presets.addEventListener('click',e=>{const b=e.target.closest('button[data-sla]');if(!b)return;curSla=parseFloat(b.dataset.sla);[...presets.children].forEach(x=>x.classList.toggle('on',x===b));renderSla();});
@@ -1311,36 +1328,36 @@ window.toast=toast;
   const modal=document.getElementById('project-modal');
   if(!modal) return;
   const PROJECTS={
-    '01':{cat:'Automation',name:'24/7 WhatsApp Chatbot',outcome:'24/7 coverage · faster replies',
-      p:'Customers needed bookings and support around the clock, but off-hours queries went unanswered and response times lagged.',
-      a:'Built from scratch on DoubleTick with Meta Flow automation — no template. Designed the conversation flows around real customer behaviour so it handles bookings and support end to end.',
-      r:'Now handles 100+ interactions a day, 24/7, significantly cutting response times.',
-      tags:['DoubleTick','Meta Flow','Automation']},
+    '01':{cat:'Automation',name:'WhatsApp Ordering Chatbots',outcome:'Ordering on WhatsApp',
+      p:'Laundrybox takes customer orders over WhatsApp, and those orders have to reach the POS and the apps.',
+      a:'Managed the chatbot flows in DoubleTick Bot Studio and the Azure middleware connecting the ordering bots and both apps to CleanCloud POS.',
+      r:'Customer ordering on WhatsApp, with DoubleTick leads tracked via webhooks into Google Sheets.',
+      tags:['DoubleTick','Bot Studio','Webhooks']},
     '02':{cat:'IoT & Ops',name:'Heat Seal Garment Tracking',outcome:'Order accuracy transformed',
       p:'Garments were getting mixed up or lost as they moved through wash, dry, fold and delivery.',
       a:'Gave every item a heat-seal label tracked through each stage, in a cross-functional rollout across operations, customer service and IT.',
       r:'Transformed order accuracy across the facility.',
       tags:['IoT','Process Design','Tracking']},
-    '03':{cat:'Infrastructure',name:'Enterprise Infrastructure Upgrade',outcome:'15% efficiency gain',
-      p:'Aging infrastructure across multiple locations was limiting scalability and raising cost of ownership.',
-      a:'Re-architected the network topology, upgraded server hardware, and integrated cloud services for scalability.',
-      r:'Improved operational efficiency by ~15% while reducing cost of ownership.',
-      tags:['AWS','Networking','Server Admin']},
-    '04':{cat:'Security',name:'Cybersecurity Enhancement Program',outcome:'Zero critical breaches',
-      p:'The environment needed a layered defense and a repeatable way to respond to incidents.',
-      a:'Deployed endpoint protection, firewall rules, VPN and encryption policies, plus staff awareness training and incident-response procedures.',
-      r:'Maintained a zero critical-breach record.',
-      tags:['Firewall','VPN','Encryption']},
-    '05':{cat:'ERP',name:'End-to-End ERP Integration',outcome:'3 brands unified',
-      p:'Multiple brands were running on disconnected systems with no unified ERP.',
-      a:'Led the full-lifecycle Odoo rollout — scoping, data migration, custom modules, training 50+ employees, and post-go-live hypercare.',
-      r:'Unified 3 brands on one ERP, delivered ahead of schedule.',
-      tags:['Odoo','SQL','Migration']},
-    '06':{cat:'Marketing & CRM',name:'CRM & Digital Marketing Overhaul',outcome:'+20% conv · +35% reach',
-      p:'Lead tracking was unstructured and campaign performance went unmeasured.',
-      a:'Implemented Reelo CRM for structured lead tracking and ran digital campaigns across social and email, with analytics dashboards to measure ROI.',
-      r:'Lifted conversion by ~20% and grew reach ~35%.',
-      tags:['Reelo CRM','Adobe','Analytics']},
+    '03':{cat:'Infrastructure',name:'Multi-Site Infrastructure Upgrade',outcome:'25% less downtime',
+      p:'Systems across 10+ locations needed upgrading.',
+      a:'Led the system upgrades, moved the IT infrastructure to integrated services and optimised network speed and reliability.',
+      r:'Reduced downtime by 25%, improved scalability and reduced costs.',
+      tags:['System Upgrades','Networking','Servers']},
+    '04':{cat:'Security',name:'Network Security & Backup',outcome:'Data & systems protected',
+      p:'Data and systems across multiple branches needed protecting from cyber threats.',
+      a:'Implemented and monitored firewalls, antivirus software and encryption, and managed data backup and disaster recovery plans.',
+      r:'Protected data and systems, with recovery plans in place for business continuity.',
+      tags:['Firewall','Antivirus','Encryption']},
+    '05':{cat:'ERP',name:'ERP Integration',outcome:'50+ trained · +30% adoption',
+      p:'A new ERP system had to be integrated with the finance and operations teams.',
+      a:'Managed the integration, including data migration, and trained 50+ employees on ERP systems.',
+      r:'Improved ERP adoption rates by 30%.',
+      tags:['ERP','Data Migration','Training']},
+    '06':{cat:'Marketing & CRM',name:'CRM & Digital Marketing',outcome:'+20% conv · +35% engagement',
+      p:'Lead tracking and online engagement needed to improve.',
+      a:'Implemented a new CRM system and played a key role in the digital marketing campaigns.',
+      r:'Lead conversion up 20%; online engagement up 35%.',
+      tags:['CRM','Lead Tracking','Campaigns']},
   };
   function fill(n){
     const d=PROJECTS[n]; if(!d) return;
@@ -1374,13 +1391,13 @@ window.toast=toast;
     {g:'Navigate',ic:ic('i-spark'), label:'Reflex Game',desc:'Interactive mini-game + 3D',tag:'02',fn:()=>goTo(1)},
     {g:'Navigate',ic:ic('i-users'), label:'About Me',desc:'Background & philosophy',tag:'03',fn:()=>goTo(2)},
     {g:'Navigate',ic:ic('i-list'),  label:'Experience',desc:'Laundrybox · Muffin House',tag:'04',fn:()=>goTo(3)},
-    {g:'Navigate',ic:ic('i-server'),label:'IT Dashboard',desc:'Live metrics & system status',tag:'05',fn:()=>goTo(4)},
+    {g:'Navigate',ic:ic('i-server'),label:'IT Dashboard',desc:'Demo metrics & system status',tag:'05',fn:()=>goTo(4)},
     {g:'Navigate',ic:ic('i-tool'),  label:'Technical Skills',desc:'Skill bars & proficiency',tag:'06',fn:()=>goTo(5)},
-    {g:'Navigate',ic:ic('i-rocket'),label:'Key Projects',desc:'4 impact projects',tag:'07',fn:()=>goTo(6)},
+    {g:'Navigate',ic:ic('i-rocket'),label:'Key Projects',desc:'6 impact projects',tag:'07',fn:()=>goTo(6)},
     {g:'Navigate',ic:ic('i-chart'), label:'Achievements',desc:'Measurable outcomes',tag:'08',fn:()=>goTo(7)},
     {g:'Navigate',ic:ic('i-mail'),  label:'Contact',desc:'Get in touch',tag:'09',fn:()=>goTo(8)},
     {g:'Navigate',ic:ic('i-users'), label:'My Story',desc:'Education, journey & how I work',tag:'',fn:()=>{close();if(window.openModal)window.openModal('story-modal');}},
-    {g:'Navigate',ic:ic('i-network'),label:'System Architecture',desc:'Real Laundrybox stack diagram',tag:'',fn:()=>{close();if(window.openModal)window.openModal('arch-modal');}},
+    {g:'Navigate',ic:ic('i-network'),label:'System Architecture',desc:'Laundrybox stack diagram',tag:'',fn:()=>{close();if(window.openModal)window.openModal('arch-modal');}},
     {g:'Navigate',ic:ic('i-search'), label:'FAQ',desc:'Straight answers to common questions',tag:'',fn:()=>{close();if(window.openModal)window.openModal('faq-modal');}},
     {g:'Navigate',ic:ic('i-spark'),  label:'Watch my intro',desc:'45-second video introduction',tag:'',fn:()=>{close();if(window.openModal)window.openModal('video-modal');}},
     {g:'Actions', ic:ic('i-mail'),  label:'Copy Email',desc:'mohamedyasief@gmail.com',tag:'',fn:()=>copy('mohamedyasief@gmail.com','Email copied!')},
@@ -2149,14 +2166,14 @@ function onModalToggle(id,onOpen,onClose){
   const NODES={
     lockers:['Smart Lockers','100+ IoT locker units across Dubai residential buildings — firmware managed centrally, 24/7 cloud sync, tamper detection on every door.'],
     cctv:['CCTV','Remote-monitored cameras at each site: security coverage and fast dispute resolution when an order is questioned.'],
-    pabx:['Yeastar PABX','IP telephony powering the support line — call routing, IVR and extension management for the operations team.'],
+    pabx:['Yeastar PBX','IP PBX configured and integrated with Zoho CRM, so every call is tracked against the customer record.'],
     gateway:['IoT Gateway','The secure, encrypted bridge between edge hardware and the cloud — the single controlled path in and out of the device fleet.'],
     tracksolid:['Tracksolid','Hardware tracking and health monitoring across the fleet — location, connectivity and status at a glance.'],
     backend:['Locker Management Backend','The custom brain of the platform: assigns lockers, drives the customer app and orchestrates the whole order lifecycle.'],
     cloud:['AWS · Azure · Firebase','Compute, object storage and a realtime database — the elastic backbone that keeps everything online and in sync.'],
-    app:['Customer App','Bookings, payments and locker access in the customer’s hand — the primary self-service channel.'],
-    whatsapp:['WhatsApp Bot','24/7 automated support and bookings on DoubleTick + Meta Flow — built from real user behaviour, not a template.'],
-    quickbill:['QuickBill','Billing and ERP — closing the loop from service delivered to invoice raised, with no manual re-entry.'],
+    app:['Customer Apps','Bookings, payments and locker access in the customer’s hand — the primary self-service channel.'],
+    whatsapp:['WhatsApp Bots','Customer ordering flows managed in DoubleTick Bot Studio, connected to CleanCloud POS through the Azure middleware.'],
+    cleancloud:['CleanCloud POS','The point-of-sale system behind both brands — escalations and B2B contract price-list configurations handled in-house.'],
     security:['IoT Security','Not a layer, a spine: encryption in transit and at rest, least-privilege access control and threat detection across every tier. Zero breaches to date.']
   };
   function show(key,el){
@@ -2183,8 +2200,10 @@ function onModalToggle(id,onOpen,onClose){
   let armed=false, fired=false;
   setTimeout(()=>{ armed=true; },15000); // only after ~15s of genuine engagement
   function overlayOpen(){
-    return document.body.classList.contains('modal-open') ||
-           document.body.classList.contains('cmd-open') ||
+    const b=document.body.classList, a=document.activeElement;
+    return b.contains('modal-open') || b.contains('cmd-open') ||
+           b.contains('game-fs') || b.contains('game-pseudo-fs') ||      // mid-game
+           !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||        // typing
            !!document.querySelector('#chatbot-widget.open');
   }
   function fire(){
@@ -2196,7 +2215,14 @@ function onModalToggle(id,onOpen,onClose){
   if(window.matchMedia('(pointer:fine)').matches){
     document.addEventListener('mouseout',e=>{ if(e.clientY<=0 && !e.relatedTarget) fire(); });
   } else {
-    setTimeout(fire,45000); // mobile has no reliable exit signal — gentle timed fallback
+    // A phone gives no exit signal, and a pop-up on a timer lands in the middle of reading
+    // or of a game. Offer it once the visitor has reached the end of the page and paused there.
+    let idle=0;
+    const atEnd=()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      if(max>0 && window.scrollY>=max*0.96) fire();
+    };
+    window.addEventListener('scroll',()=>{ clearTimeout(idle); idle=setTimeout(atEnd,2500); },{passive:true});
   }
 })();
 

@@ -43,13 +43,13 @@ const AR = {
   'Ads · AppsFlyer · SEO': 'الإعلانات · AppsFlyer · SEO',
 
   // ── Ticker / stats ──
-  'UPTIME': 'زمن التشغيل',
-  'TICKETS CLOSED': 'التذاكر المغلقة',
-  'ERP SYSTEMS': 'أنظمة تخطيط الموارد',
-  '3 DEPLOYED': '٣ أنظمة مُطبّقة',
-  'SECURITY INCIDENTS': 'الحوادث الأمنية',
-  'RESPONSE TIME': 'زمن الاستجابة',
-  'SITES MANAGED': 'المواقع المُدارة',
+  'DOWNTIME CUT': 'خفض التوقف',
+  'STAFF TRAINED': 'الموظفون المدرَّبون',
+  'APPS LAUNCHED': 'التطبيقات المُطلقة',
+  '2 LIVE': '٢ قيد التشغيل',
+  'ERP ADOPTION': 'اعتماد نظام تخطيط الموارد',
+  'IT SUPPORT': 'الدعم التقني',
+  'LOCATIONS': 'المواقع',
   'LOCATION': 'الموقع',
   'DUBAI, UAE': 'دبي، الإمارات',
   'STATUS': 'الحالة',
@@ -66,6 +66,8 @@ const AR = {
   'Complete': 'انتهى',
   'Save': 'حفظ',
   'Again': 'مرة أخرى',
+  'Exit': 'خروج',
+  'Touch and drag the name': 'المس الاسم واسحب',
   'New High Score! Enter your name:': 'رقم قياسي جديد! أدخل اسمك:',
 
   // ── About ──
@@ -95,73 +97,82 @@ const AR = {
   'Feb 2021 – Mar 2025': 'فبراير ٢٠٢١ – مارس ٢٠٢٥',
   'Live Role': 'الدور الحالي',
   'Laundry & Dry-Cleaning · Multi-Brand': 'الغسيل والتنظيف الجاف · علامات متعددة',
-  'Sole IT administrator for a multi-brand laundry and dry-cleaning business in Dubai — Laundrybox and Diva Laundry. I built and launched both customer apps single-handedly, and run the systems, integrations and marketing tech behind them.':
-    'المسؤول الوحيد عن تقنية المعلومات في شركة غسيل وتنظيف جاف متعددة العلامات في دبي — Laundrybox وDiva Laundry. بنيتُ وأطلقتُ تطبيقَي العملاء بمفردي، وأدير الأنظمة والتكاملات وتقنيات التسويق التي تقف خلفهما.',
+  'Sole IT administrator for a multi-brand laundry and dry-cleaning business in Dubai — Laundrybox and Diva Laundry. I built and launched both customer apps single-handedly, run the systems, integrations and marketing tech behind them, and coordinate vendors and agencies — from IDS Logic to SEO — including the AI SEO agency selection I led for the CEO.':
+    'المسؤول الوحيد عن تقنية المعلومات في شركة غسيل وتنظيف جاف متعددة العلامات في دبي — Laundrybox وDiva Laundry. بنيتُ وأطلقتُ تطبيقَي العملاء بمفردي، وأدير الأنظمة والتكاملات وتقنيات التسويق التي تقف خلفهما، وأنسّق مع المورّدين والوكالات — من IDS Logic إلى وكالات تحسين محركات البحث — بما في ذلك اختيار وكالة SEO المعتمدة على الذكاء الاصطناعي الذي قدتُه نيابةً عن الرئيس التنفيذي.',
   'Mobile App Development': 'تطوير تطبيقات الهاتف',
-  'Built and launched the Laundrybox app (iOS and Android) from scratch, then the Diva Laundry app from the same codebase — both live since 2026':
-    'بنيتُ وأطلقتُ تطبيق Laundrybox (iOS وAndroid) من الصفر، ثم تطبيق Diva Laundry من الشيفرة نفسها — وكلاهما متاح منذ ٢٠٢٦',
+  'Built and launched the Laundrybox app (iOS and Android) from scratch — live since August 2026 — then the Diva Laundry app from the same codebase, live since October 2026, with Stripe payments and tracking':
+    'بنيتُ وأطلقتُ تطبيق Laundrybox (iOS وAndroid) من الصفر — متاح منذ أغسطس ٢٠٢٦ — ثم تطبيق Diva Laundry من الشيفرة نفسها، المتاح منذ أكتوبر ٢٠٢٦، مع مدفوعات Stripe وتتبّع الطلبات',
   'App Analytics & Release': 'تحليلات التطبيقات والإصدار',
-  'AppsFlyer attribution, Microsoft Clarity funnels, BrowserStack testing, and app-install campaigns with deep links':
-    'إسناد AppsFlyer ومسارات Microsoft Clarity واختبارات BrowserStack وحملات تثبيت التطبيق بروابط عميقة',
+  'AppsFlyer attribution, Microsoft Clarity funnels, BrowserStack testing and codebase fixes before each release, and app-install campaigns with deep links':
+    'إسناد AppsFlyer ومسارات Microsoft Clarity واختبارات BrowserStack وإصلاح الشيفرة قبل كل إصدار، وحملات تثبيت التطبيق بروابط عميقة',
   'Middleware & Integrations': 'الأنظمة الوسيطة والتكاملات',
-  'Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots built in DoubleTick':
-    'نظام وسيط على Azure يربط CleanCloud POS بالتطبيقات وبروبوتات الطلب عبر واتساب المبنية على DoubleTick',
+  'Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots built in DoubleTick, plus POS escalations and B2B price lists':
+    'نظام وسيط على Azure يربط CleanCloud POS بالتطبيقات وبروبوتات الطلب عبر واتساب المبنية على DoubleTick، إضافةً إلى معالجة تصعيدات نقاط البيع وقوائم أسعار عقود الشركات',
   'Systems & Infrastructure': 'الأنظمة والبنية التحتية',
-  'Google Workspace and user security, Hikvision PoE CCTV, and a Yeastar PBX integrated with Zoho CRM':
-    'Google Workspace وأمن المستخدمين، وكاميرات المراقبة Hikvision PoE، ومقسم Yeastar المتكامل مع Zoho CRM',
+  'Google Workspace and user security, Hikvision PoE CCTV with a 16-channel NVR, and a Yeastar PBX integrated with Zoho CRM':
+    'Google Workspace وأمن المستخدمين، وكاميرات المراقبة Hikvision PoE مع مسجّل NVR بست عشرة قناة، ومقسم Yeastar المتكامل مع Zoho CRM',
   'Hosting, Web & Marketing Ops': 'الاستضافة والويب وعمليات التسويق',
-  "Hostinger migration, both brands' WordPress sites, PPC landing pages, and Meta, Google and TikTok ad accounts":
-    'ترحيل الاستضافة إلى Hostinger، وموقعا WordPress للعلامتين، وصفحات هبوط الإعلانات، وحسابات إعلانات Meta وGoogle وTikTok',
+  'Hostinger migration and domain transfers, the laundrybox.com and divalaundry.com WordPress sites, PPC landing pages, and Meta, Google and TikTok ad accounts':
+    'ترحيل الاستضافة إلى Hostinger ونقل النطاقات، وموقعا laundrybox.com وdivalaundry.com على WordPress، وصفحات هبوط الإعلانات، وحسابات إعلانات Meta وGoogle وTikTok',
   'Reporting & AI Video': 'التقارير والفيديو بالذكاء الاصطناعي',
-  'Automated reporting from AppsFlyer to Google Sheets, Porter Metrics and Looker Studio; AI-generated promo videos':
-    'تقارير مؤتمتة من AppsFlyer إلى Google Sheets وPorter Metrics وLooker Studio، وفيديوهات ترويجية مولّدة بالذكاء الاصطناعي',
+  'Automated reporting from AppsFlyer to Google Sheets, Porter Metrics and Looker Studio, DoubleTick leads via webhooks; Higgsfield promo videos and CTWA reel ads':
+    'تقارير مؤتمتة من AppsFlyer إلى Google Sheets وPorter Metrics وLooker Studio، وتتبّع العملاء المحتملين من DoubleTick عبر webhooks، وفيديوهات ترويجية وإعلانات CTWA بأدوات Higgsfield',
   'Kerala & Bangalore, India': 'كيرالا وبنغالور، الهند',
   'Food & Beverage · Multi-Location': 'الأغذية والمشروبات · مواقع متعددة',
-  'Managed end-to-end IT operations across three brands and multiple locations — from server infrastructure and network reliability to ERP deployment, digital marketing campaigns, and vendor management. A high-impact role demanding both technical depth and strategic leadership.':
-    'أدرتُ عمليات تقنية المعلومات بالكامل عبر ثلاث علامات تجارية ومواقع متعددة — من بنية الخوادم وموثوقية الشبكات إلى تطبيق أنظمة تخطيط الموارد وحملات التسويق الرقمي وإدارة المورّدين. دور عالي الأثر يتطلب عمقًا تقنيًا وقيادة استراتيجية.',
+  'IT operations for three food-service brands across 10+ locations in Kerala and Bangalore — servers, networks and security, ERP and CRM integration, POS and CCTV, and digital marketing. I led IT, sales and marketing operations with the department heads, mentored the team and ran regular cross-department meetings.':
+    'عمليات تقنية المعلومات لثلاث علامات تجارية في قطاع الأغذية عبر أكثر من ١٠ مواقع في كيرالا وبنغالور — الخوادم والشبكات والأمن، وتكامل أنظمة تخطيط الموارد وإدارة العملاء، ونقاط البيع وكاميرات المراقبة، والتسويق الرقمي. قدتُ عمليات تقنية المعلومات والمبيعات والتسويق مع رؤساء الأقسام، ووجّهتُ أعضاء الفريق، وعقدتُ اجتماعات دورية بين الأقسام.',
   'Multi-Site Infrastructure': 'بنية تحتية متعددة المواقع',
-  'Managed servers, networks, and hardware across multiple restaurant locations ensuring high performance and uptime':
-    'إدارة الخوادم والشبكات والأجهزة عبر عدة فروع لضمان الأداء العالي واستمرارية التشغيل',
+  'Managed servers, networks, hardware and user accounts across branches in Kerala and Bangalore; led system upgrades for 10+ locations, cutting downtime 25%':
+    'أدرتُ الخوادم والشبكات والأجهزة وحسابات المستخدمين عبر الفروع في كيرالا وبنغالور، وقدتُ ترقيات الأنظمة في أكثر من ١٠ مواقع فانخفض التوقف بنسبة ٢٥٪',
   'ERP Integration': 'تكامل أنظمة تخطيط الموارد',
-  'Led Odoo, QuickBill & Zoho ERP rollout across business units — data migration, training, go-live support':
-    'قدتُ تطبيق أنظمة Odoo وQuickBill وZoho عبر وحدات العمل — ترحيل البيانات والتدريب ودعم الإطلاق',
-  'Security Protocols': 'بروتوكولات الأمان',
-  'Implemented endpoint protection, firewall policies and data encryption across all systems':
-    'طبّقتُ حماية الأجهزة الطرفية وسياسات جدار الحماية وتشفير البيانات عبر جميع الأنظمة',
-  'Designed campaigns increasing online engagement by 35% and CRM lead conversion by 20%':
-    'صمّمتُ حملات رفعت التفاعل الرقمي بنسبة ٣٥٪ وتحويل العملاء المحتملين بنسبة ٢٠٪',
-  'Backup & Disaster Recovery': 'النسخ الاحتياطي والتعافي من الكوارث',
-  'Built comprehensive data backup strategies and DR plans for business continuity':
-    'بنيتُ استراتيجيات شاملة للنسخ الاحتياطي وخطط التعافي لضمان استمرارية الأعمال',
-  'Training & Vendor Mgmt': 'التدريب وإدارة المورّدين',
-  'Trained staff on new systems; coordinated IT vendors and procurement within budget':
-    'درّبتُ الموظفين على الأنظمة الجديدة ونسّقتُ مع مورّدي التقنية والمشتريات ضمن الميزانية',
+  "Managed a new ERP system's integration with finance and operations — data migration, 50+ employees trained, adoption up 30%":
+    'أدرتُ تكامل نظام جديد لتخطيط الموارد مع فريقَي المالية والعمليات — ترحيل البيانات وتدريب أكثر من ٥٠ موظفًا وارتفاع الاعتماد بنسبة ٣٠٪',
+  'Security & Backup': 'الأمن والنسخ الاحتياطي',
+  'Implemented and monitored firewalls, antivirus software and encryption; managed data backup and disaster recovery plans':
+    'طبّقتُ جدران الحماية وبرامج مكافحة الفيروسات والتشفير وراقبتُها، وأدرتُ خطط النسخ الاحتياطي والتعافي من الكوارث',
+  'Key role in campaigns that raised online engagement 35%; a new CRM lifted lead conversion 20%':
+    'دور رئيسي في حملات رفعت التفاعل الرقمي بنسبة ٣٥٪، ونظام جديد لإدارة العملاء رفع تحويل العملاء المحتملين بنسبة ٢٠٪',
+  'Support, POS & CCTV': 'الدعم ونقاط البيع وكاميرات المراقبة',
+  '1st and 2nd level support for hardware, software and network issues; POS systems and business apps; CCTV for security compliance':
+    'دعم فني بالمستويين الأول والثاني لأعطال الأجهزة والبرمجيات والشبكات، وأنظمة نقاط البيع وتطبيقات الأعمال، وكاميرات المراقبة للامتثال الأمني',
+  'Training, Records & Vendors': 'التدريب والتوثيق والمورّدون',
+  'Trained employees on new systems; kept IT process and configuration records; coordinated equipment, software and connectivity vendors within budget':
+    'درّبتُ الموظفين على الأنظمة الجديدة، ووثّقتُ عمليات تقنية المعلومات وإعداداتها بالتفصيل، ونسّقتُ مع مورّدي الأجهزة والبرمجيات والاتصال ضمن الميزانية',
+  'Servers': 'الخوادم',
+  'Vendor Mgmt': 'إدارة المورّدين',
+  'CRM': 'إدارة العملاء',
+  'POS': 'نقاط البيع',
 
   // ── Dashboard ──
   'IT Admin': 'لوحة تحكم',
   'Dashboard': 'تقنية المعلومات',
-  'Server Status': 'حالة الخوادم',
+  'Server Status (demo)': 'حالة الخوادم (عرض توضيحي)',
   'Network Topology': 'طوبولوجيا الشبكة',
-  'System Uptime': 'زمن تشغيل النظام',
-  'Monthly Average': 'المتوسط الشهري',
-  'Tickets Resolved': 'التذاكر المُنجزة',
-  'Total Tickets Closed': 'إجمالي التذاكر المغلقة',
-  'ERP & Software Expertise': 'خبرة أنظمة تخطيط الموارد والبرمجيات',
-  'Expert · 4+ yrs': 'خبير · أكثر من ٤ سنوات',
-  'Advanced · 3 yrs': 'متقدم · ٣ سنوات',
-  'Advanced': 'متقدم',
-  'Proficient': 'متمكّن',
-  'Core Competency': 'الكفاءات الأساسية',
-  'Networks': 'الشبكات',
+  'Downtime Reduced': 'خفض زمن التوقف',
+  'Across 10+ locations': 'عبر أكثر من ١٠ مواقع',
+  'Employees Trained': 'الموظفون المدرَّبون',
+  'On ERP systems': 'على أنظمة تخطيط الموارد',
+  '↓ via system upgrades': '↓ عبر ترقيات الأنظمة',
+  '↑ 30% adoption rate': '↑ ٣٠٪ معدل الاعتماد',
+  'CRM · call tracking': 'إدارة العملاء · تتبّع المكالمات',
+  'POS · middleware': 'نقاط البيع · نظام وسيط',
+  'Accounts': 'المحاسبة',
+  'Measured Impact': 'الأثر المُقاس',
+  'Downtime ↓': 'التوقف ↓',
+  'ERP Adoption ↑': 'اعتماد تخطيط الموارد ↑',
+  'Efficiency ↑': 'الكفاءة ↑',
   'ERP': 'تخطيط الموارد',
   'Security': 'الأمن',
-  'Activity Log': 'سجل النشاط',
+  'Activity Log (demo)': 'سجل النشاط (عرض توضيحي)',
 
   // ── Skills ──
   'Technical': 'المهارات',
   'Skills': 'التقنية',
   'Core Technologies': 'التقنيات الأساسية',
   'System Administration': 'إدارة الأنظمة',
+  'IT Operations': 'عمليات تقنية المعلومات',
+  'Network Administration': 'إدارة الشبكات',
+  'IT Documentation': 'توثيق تقنية المعلومات',
   'User Accounts': 'حسابات المستخدمين',
   'L1/L2 Support': 'الدعم بالمستويين ١ و٢',
   'Troubleshooting': 'تشخيص الأعطال',
@@ -169,6 +180,11 @@ const AR = {
   'Servers & LAN': 'الخوادم والشبكات المحلية',
   'Antivirus': 'مكافحة الفيروسات',
   'Backup & DR': 'النسخ الاحتياطي والتعافي',
+  'Network Security': 'أمن الشبكات',
+  'Business Continuity': 'استمرارية الأعمال',
+  'POS Systems': 'أنظمة نقاط البيع',
+  'Hosting Migration': 'ترحيل الاستضافة',
+  'Domain Management': 'إدارة النطاقات',
   'Software Development': 'تطوير البرمجيات',
   'ERP, POS & CRM': 'تخطيط الموارد ونقاط البيع وإدارة العملاء',
   'Digital Marketing & Analytics': 'التسويق الرقمي والتحليلات',
@@ -184,7 +200,7 @@ const AR = {
   'Vendor Management': 'إدارة المورّدين',
   'Process Improvement': 'تحسين العمليات',
   'Time Management': 'إدارة الوقت',
-  'Adaptability': 'المرونة والتكيّف',
+  'Communication': 'التواصل',
   'Data Analysis': 'تحليل البيانات',
   'Technical Support': 'الدعم التقني',
   'User Training': 'تدريب المستخدمين',
@@ -196,16 +212,19 @@ const AR = {
   'Malayalam': 'المالايالامية',
   'Arabic': 'العربية',
   '(Basic)': '(أساسية)',
+  'Certifications': 'الشهادات',
+  'Junior Python Developer': 'مطوّر Python مبتدئ',
+  'Digital Media & Office Tools': 'الوسائط الرقمية والأدوات المكتبية',
 
   // ── Projects ──
   'Key': 'أبرز',
   'Projects': 'المشاريع',
   'Outcome': 'النتيجة',
-  '24/7 coverage · faster replies': 'تغطية على مدار الساعة · ردود أسرع',
+  'Ordering on WhatsApp': 'الطلب عبر واتساب',
   'Automation': 'الأتمتة',
-  '24/7 WhatsApp Chatbot': 'روبوت محادثة واتساب على مدار الساعة',
-  'Built from scratch at Laundrybox — no template. Designed the conversation flows around real customer behaviour so it handles bookings and support around the clock (100+ daily interactions), significantly cutting response times. Built on DoubleTick with Meta Flow automation.':
-    'بُني من الصفر في Laundrybox دون أي قالب جاهز. صمّمتُ مسارات المحادثة بناءً على سلوك العملاء الفعلي ليتولى الحجوزات والدعم على مدار الساعة (أكثر من ١٠٠ تفاعل يوميًا)، مما قلّص زمن الاستجابة بشكل كبير. مبني على DoubleTick مع أتمتة Meta Flow.',
+  'WhatsApp Ordering Chatbots': 'روبوتات الطلب عبر واتساب',
+  'Managed the WhatsApp chatbot flows for customer ordering at Laundrybox in DoubleTick Bot Studio, plus the Azure middleware that connects the ordering bots and both apps to CleanCloud POS. DoubleTick leads flow via webhooks into Google Sheets for daily reporting.':
+    'أدرتُ مسارات روبوتات واتساب لطلبات العملاء في Laundrybox عبر DoubleTick Bot Studio، إضافةً إلى النظام الوسيط على Azure الذي يربط روبوتات الطلب والتطبيقين بـ CleanCloud POS. وتنتقل بيانات العملاء المحتملين من DoubleTick عبر webhooks إلى Google Sheets لإعداد التقارير اليومية.',
   'Order accuracy transformed': 'نقلة في دقة الطلبات',
   'IoT & Ops': 'إنترنت الأشياء والتشغيل',
   'Heat Seal Garment Tracking': 'تتبّع الملابس بملصقات حرارية',
@@ -213,30 +232,30 @@ const AR = {
     'حلَّ مشكلة تشغيلية حقيقية في Laundrybox — اختلاط الملابس أو ضياعها. أصبحت كل قطعة تحمل ملصقًا حراريًا يُتتبع عبر كل مرحلة: الغسل والتجفيف والطي والتسليم. تطبيق شامل شمل التشغيل وخدمة العملاء وتقنية المعلومات، وأحدث نقلة في الدقة.',
   'Process Design': 'تصميم العمليات',
   'Tracking': 'التتبّع',
-  '15% efficiency gain': 'زيادة كفاءة ١٥٪',
+  '25% less downtime': 'توقف أقل بنسبة ٢٥٪',
   'Infrastructure': 'البنية التحتية',
-  'Enterprise Infrastructure Upgrade': 'ترقية البنية التحتية للمؤسسة',
-  'Spearheaded a comprehensive overhaul of IT infrastructure across multiple locations — re-architecting network topology, upgrading server hardware, and integrating cloud services to improve scalability and reduce cost of ownership.':
-    'قدتُ إصلاحًا شاملًا للبنية التحتية التقنية عبر مواقع متعددة — بإعادة تصميم طوبولوجيا الشبكة وترقية أجهزة الخوادم ودمج الخدمات السحابية لتحسين القابلية للتوسع وخفض تكلفة التملّك.',
+  'Multi-Site Infrastructure Upgrade': 'ترقية البنية التحتية متعددة المواقع',
+  'Led system upgrades for 10+ locations across Kerala and Bangalore, reducing downtime by 25% — upgrading the IT infrastructure to integrated services to improve scalability and reduce costs, and optimising network speed and reliability.':
+    'قدتُ ترقيات الأنظمة في أكثر من ١٠ مواقع في كيرالا وبنغالور، مما خفّض التوقف بنسبة ٢٥٪ — بترقية البنية التحتية التقنية إلى خدمات متكاملة لتحسين القابلية للتوسع وخفض التكاليف، وتحسين سرعة الشبكة وموثوقيتها.',
   'Networking': 'الشبكات',
-  'Server Admin': 'إدارة الخوادم',
-  'Zero critical breaches': 'صفر اختراقات حرجة',
-  'Cybersecurity Enhancement Program': 'برنامج تعزيز الأمن السيبراني',
-  'Deployed a layered security framework — implementing endpoint protection, firewall rules, VPN configuration, and encryption policies. Conducted staff awareness training and established incident response procedures.':
-    'طبّقتُ إطارًا أمنيًا متعدد الطبقات — حماية الأجهزة الطرفية وقواعد جدار الحماية وإعداد الشبكات الافتراضية وسياسات التشفير. ونفّذتُ تدريبًا توعويًا للموظفين وأسّستُ إجراءات الاستجابة للحوادث.',
+  'System Upgrades': 'ترقيات الأنظمة',
+  'Data & systems protected': 'حماية البيانات والأنظمة',
+  'Network Security & Backup': 'أمن الشبكات والنسخ الاحتياطي',
+  'Implemented and monitored security protocols across multi-branch operations — firewalls, antivirus software and encryption — to protect data and systems from cyber threats, and managed data backup and disaster recovery plans for business continuity.':
+    'طبّقتُ بروتوكولات الأمان وراقبتُها عبر عمليات متعددة الفروع — جدران الحماية وبرامج مكافحة الفيروسات والتشفير — لحماية البيانات والأنظمة من التهديدات السيبرانية، وأدرتُ خطط النسخ الاحتياطي والتعافي من الكوارث لضمان استمرارية الأعمال.',
   'Firewall': 'جدار الحماية',
   'Encryption': 'التشفير',
-  '3 brands unified': 'توحيد ٣ علامات تجارية',
-  'End-to-End ERP Integration': 'تكامل شامل لأنظمة تخطيط الموارد',
-  'Led the full lifecycle Odoo ERP rollout across multiple brands — scoping requirements, managing data migration, building custom modules, training 50+ employees, and post-go-live hypercare. Delivered ahead of schedule.':
-    'قدتُ دورة تطبيق Odoo كاملة عبر علامات تجارية متعددة — تحديد المتطلبات وإدارة ترحيل البيانات وبناء وحدات مخصصة وتدريب أكثر من ٥٠ موظفًا والدعم المكثّف بعد الإطلاق. وسُلّم قبل الموعد المحدد.',
-  'Migration': 'ترحيل البيانات',
-  '+20% conv · +35% reach': '+٢٠٪ تحويل · +٣٥٪ وصول',
+  '50+ trained · +30% adoption': 'أكثر من ٥٠ متدرّبًا · +٣٠٪ اعتماد',
+  'Managed the integration of a new ERP system with the finance and operations teams, including data migration, then trained 50+ employees on ERP systems — improving adoption rates by 30% — and kept detailed IT process and configuration records.':
+    'أدرتُ تكامل نظام جديد لتخطيط الموارد مع فريقَي المالية والعمليات، بما في ذلك ترحيل البيانات، ثم درّبتُ أكثر من ٥٠ موظفًا على أنظمة تخطيط الموارد — فارتفعت معدلات الاعتماد بنسبة ٣٠٪ — مع توثيق تفصيلي لعمليات تقنية المعلومات وإعداداتها.',
+  'Training': 'التدريب',
+  '+20% conv · +35% engagement': '+٢٠٪ تحويل · +٣٥٪ تفاعل',
   'Marketing & CRM': 'التسويق وإدارة العملاء',
-  'CRM & Digital Marketing Overhaul': 'إصلاح شامل لإدارة العملاء والتسويق الرقمي',
-  'Implemented Reelo CRM for structured lead tracking and designed a suite of digital campaigns across social and email channels. Built analytics dashboards to measure ROI and continuously optimise campaign performance.':
-    'طبّقتُ نظام Reelo لتتبّع منظّم للعملاء المحتملين وصمّمتُ مجموعة حملات رقمية عبر قنوات التواصل والبريد الإلكتروني. وبنيتُ لوحات تحليلات لقياس العائد وتحسين أداء الحملات باستمرار.',
-  'Analytics': 'التحليلات',
+  'CRM & Digital Marketing': 'إدارة العملاء والتسويق الرقمي',
+  'Implemented a new CRM system that improved lead tracking and conversion rates by 20%, and played a key role in digital marketing campaigns that increased online engagement by 35%.':
+    'طبّقتُ نظامًا جديدًا لإدارة العملاء حسّن تتبّع العملاء المحتملين ورفع معدلات التحويل بنسبة ٢٠٪، وأدّيتُ دورًا رئيسيًا في حملات تسويق رقمي رفعت التفاعل الرقمي بنسبة ٣٥٪.',
+  'Lead Tracking': 'تتبّع العملاء المحتملين',
+  'Campaigns': 'الحملات',
 
   // ── Achievements ──
   'Results': 'النتائج',
@@ -247,17 +266,16 @@ const AR = {
     'كل رقم أدناه نتيجة أعمال حقيقية وموثّقة — تحققت بدقة تقنية وقيادة عابرة للفرق وتركيز دائم على الأثر القابل للقياس.',
   'Discuss a Project →': 'لنناقش مشروعًا ←',
   'CRM Lead Conversion Uplift': 'ارتفاع تحويل العملاء المحتملين',
-  'Implemented a structured CRM system that improved lead tracking workflows and directly increased conversion rates by 20% across sales teams.':
-    'طبّقتُ نظامًا منظّمًا لإدارة العملاء حسّن مسارات تتبّع العملاء المحتملين ورفع معدلات التحويل بنسبة ٢٠٪ عبر فرق المبيعات.',
+  'Implemented a new CRM system that improved lead tracking and raised conversion rates by 20%.':
+    'طبّقتُ نظامًا جديدًا لإدارة العملاء حسّن تتبّع العملاء المحتملين ورفع معدلات التحويل بنسبة ٢٠٪.',
   'Online Engagement Increase': 'زيادة التفاعل الرقمي',
-  'Designed and executed targeted digital marketing campaigns that grew audience engagement by 35% across social and email platforms.':
-    'صمّمتُ ونفّذتُ حملات تسويق رقمي موجّهة رفعت تفاعل الجمهور بنسبة ٣٥٪ عبر منصات التواصل والبريد الإلكتروني.',
+  'Played a key role in digital marketing campaigns that increased online engagement by 35% across the three brands.':
+    'أدّيتُ دورًا رئيسيًا في حملات تسويق رقمي رفعت التفاعل الرقمي بنسبة ٣٥٪ عبر العلامات التجارية الثلاث.',
   'IT Process Efficiency Gain': 'تحسين كفاءة عمليات تقنية المعلومات',
-  'Streamlined core IT operations, workflows, and vendor management, yielding a 15% improvement in departmental efficiency.':
-    'بسّطتُ عمليات تقنية المعلومات الأساسية ومساراتها وإدارة المورّدين، محققًا تحسنًا بنسبة ١٥٪ في كفاءة القسم.',
-  'System Uptime Maintained': 'استمرارية تشغيل الأنظمة',
-  'Consistently maintained 99%+ uptime across all managed infrastructure including ERP systems, networks, and IoT locker fleets.':
-    'حافظتُ باستمرار على تشغيل يتجاوز ٩٩٪ عبر كل البنية التحتية المُدارة، شاملة أنظمة تخطيط الموارد والشبكات وأساطيل الخزائن الذكية.',
+  'Streamlined IT and implemented process improvements, yielding a 15% increase in overall efficiency.':
+    'بسّطتُ عمليات تقنية المعلومات وطبّقتُ تحسينات على العمليات، محققًا زيادة بنسبة ١٥٪ في الكفاءة الإجمالية.',
+  'Led system upgrades for 10+ locations, reducing downtime by 25% while optimising network speed and reliability.':
+    'قدتُ ترقيات الأنظمة في أكثر من ١٠ مواقع، فانخفض التوقف بنسبة ٢٥٪ مع تحسين سرعة الشبكة وموثوقيتها.',
 
   // ── Contact ──
   'Open to Opportunities': 'متاح للفرص',

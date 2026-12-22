@@ -26,6 +26,14 @@ if (canvasEl && heroWebGLAvailable()) {
   // empty hero. See the matching gpuCompute.init() check and the catch block below.
   try {
     const isMobile = window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
+    const heroPanel = document.getElementById('p0');
+    // The space to draw in is the hero panel the canvas fills, not the browser window. On a
+    // phone the window grows and shrinks as the address bar slides away during a scroll while
+    // the panel keeps its height, so sizing from the window squashed the name every time.
+    const viewSize = () => [
+        (heroPanel && heroPanel.clientWidth) || window.innerWidth,
+        (heroPanel && heroPanel.clientHeight) || window.innerHeight
+    ];
 
     // Advanced Simplex 3D & Curl Noise Shader
     const snoiseGLSL = `
@@ -172,13 +180,14 @@ if (canvasEl && heroWebGLAvailable()) {
         const scene = new THREE.Scene();
         // Transparent background so bgCanvas network shows through on mobile
 
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        const [vw0, vh0] = viewSize();
+        const camera = new THREE.PerspectiveCamera(60, vw0 / vh0, 0.1, 100);
         camera.position.z = 12;
 
         const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: false, powerPreference: "high-performance", alpha: true });
         const FULL_RATIO = Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2);
         renderer.setPixelRatio(FULL_RATIO);
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(vw0, vh0);
         renderer.setClearColor(0x000000, 0);
 
         // Bloom post-processing — desktop only (too heavy for mobile)
@@ -191,7 +200,7 @@ if (canvasEl && heroWebGLAvailable()) {
         let composer = null;
         if (!isMobile) {
             const renderScene = new RenderPass(scene, camera);
-            const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+            const bloomPass = new UnrealBloomPass(new THREE.Vector2(vw0, vh0), 1.5, 0.4, 0.85);
             bloomPass.threshold = 0.1;
             bloomPass.strength = 1.8;
             bloomPass.radius = 0.5;
@@ -218,6 +227,9 @@ if (canvasEl && heroWebGLAvailable()) {
 
         // GPGPU Initializer
         const gpuCompute = new GPUComputationRenderer(WIDTH, WIDTH, renderer);
+        // Phones keep the simulation in half-float textures: every mobile GPU can draw into
+        // those, which is not true of full floats, and they are ample for a name this size.
+        if (isMobile) gpuCompute.setDataType(THREE.HalfFloatType);
         const dtPosition = gpuCompute.createTexture();
         const dtVelocity = gpuCompute.createTexture();
         const dtOrigins = gpuCompute.createTexture();
@@ -243,8 +255,7 @@ if (canvasEl && heroWebGLAvailable()) {
             const nx = px / 512;
             const ny = py / 512;
 
-            const vw = window.innerWidth;
-            const scale = vw / 58;
+            const scale = vw0 / 58;
             const offsetX = -(scale * 0.48);
             const offsetY = isMobile ? 0.0 : 1.5;
 
@@ -341,7 +352,7 @@ if (canvasEl && heroWebGLAvailable()) {
 
         applyThemeBlend();
         const particleMesh = new THREE.Points(geometry, material);
-        new MutationObserver(() => { applyThemeBlend(); fitResolution(window.innerWidth, window.innerHeight); })
+        new MutationObserver(() => { applyThemeBlend(); fitResolution(...viewSize()); })
             .observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
         scene.add(particleMesh);
 
@@ -349,47 +360,67 @@ if (canvasEl && heroWebGLAvailable()) {
         const targetMouse = new THREE.Vector2(-100, -100);
         const clock = new THREE.Clock();
 
-        window.addEventListener('mousemove', (e) => {
-            const aspect = window.innerWidth / window.innerHeight;
+        // Where a pointer or finger sits, in the particles' own space. Measured against the
+        // canvas, so it stays right while the page is scrolled or the address bar is hidden.
+        function pointTo(clientX, clientY) {
+            const r = canvasEl.getBoundingClientRect();
+            if (!r.width || !r.height) return;
             const frustumHeight = 2.0 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-            const frustumWidth = frustumHeight * aspect;
-            let worldX = (e.clientX / window.innerWidth) * 2 - 1;
-            let worldY = -(e.clientY / window.innerHeight) * 2 + 1;
-            worldX *= (frustumWidth / 2);
-            worldY *= (frustumHeight / 2);
+            const frustumWidth = frustumHeight * camera.aspect;
+            const worldX = ((clientX - r.left) / r.width * 2 - 1) * (frustumWidth / 2);
+            const worldY = (1 - (clientY - r.top) / r.height * 2) * (frustumHeight / 2);
             targetMouse.x = (worldX - particleMesh.position.x) / particleMesh.scale.x;
             targetMouse.y = (worldY - particleMesh.position.y) / particleMesh.scale.y;
-        });
+        }
 
-        // Touch: swipe-responsive. Listen on window because heroCanvas has pointer-events:none.
-        // Activates only after the finger moves >6px so vertical scroll-snaps still work cleanly.
-        let _tStartX = 0, _tStartY = 0, _tSwiping = false;
-        window.addEventListener('touchstart', (e) => {
-            if (!e.touches.length) return;
-            _tStartX = e.touches[0].clientX;
-            _tStartY = e.touches[0].clientY;
-            _tSwiping = false;
-        }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-            if (!e.touches.length) return;
-            const t = e.touches[0];
-            const dx = t.clientX - _tStartX, dy = t.clientY - _tStartY;
-            if (!_tSwiping && dx * dx + dy * dy < 36) return;
-            _tSwiping = true;
-            const aspect = window.innerWidth / window.innerHeight;
-            const frustumHeight = 2.0 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
-            const frustumWidth = frustumHeight * aspect;
-            let worldX = (t.clientX / window.innerWidth) * 2 - 1;
-            let worldY = -(t.clientY / window.innerHeight) * 2 + 1;
-            worldX *= (frustumWidth / 2);
-            worldY *= (frustumHeight / 2);
-            targetMouse.x = (worldX - particleMesh.position.x) / particleMesh.scale.x;
-            targetMouse.y = (worldY - particleMesh.position.y) / particleMesh.scale.y;
-        }, { passive: true });
-        window.addEventListener('touchend', () => {
-            targetMouse.set(-100, -100);
-            _tSwiping = false;
-        }, { passive: true });
+        // A real mouse stirs the name wherever it moves. Touches are handled below: the mouse
+        // events a browser makes up after a tap would otherwise leave the swirl stuck there.
+        window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pointTo(e.clientX, e.clientY); });
+
+        // Touch. The band the name sits in (#heroTouch, placed by lockHeroCanvasZone) takes
+        // the finger: a tap stirs the letters under it, and a drag stirs them as it goes.
+        // The band is touch-action:pan-y, so a sideways drag stays on the name while a swipe
+        // up or down still scrolls the page (and stirs the letters it passes on the way).
+        const touchPad = isMobile ? document.getElementById('heroTouch') : null;
+        const hintEl = isMobile ? document.getElementById('heroHint') : null;
+        let hintSeen = true;
+        try { hintSeen = localStorage.getItem('yasiefNameHint') === '1'; } catch (e) {}
+        if (hintEl && !hintSeen) setTimeout(() => { if (!hintSeen) hintEl.classList.add('on'); }, 2600);
+        function hintDone() {
+            if (hintSeen) return;
+            hintSeen = true;
+            try { localStorage.setItem('yasiefNameHint', '1'); } catch (e) {}
+            if (hintEl) hintEl.classList.remove('on');
+        }
+        if (touchPad) {
+            let tId = null, tX0 = 0, tY0 = 0, tMode = '', letGo = 0;
+            const mine = (list) => { for (const t of list) if (t.identifier === tId) return t; return null; };
+            touchPad.addEventListener('touchstart', (e) => {
+                const t = e.changedTouches[0];
+                tId = t.identifier; tX0 = t.clientX; tY0 = t.clientY; tMode = '';
+                clearTimeout(letGo);
+                pointTo(t.clientX, t.clientY);
+            }, { passive: true });
+            touchPad.addEventListener('touchmove', (e) => {
+                const t = mine(e.changedTouches);
+                if (!t) return;
+                const dx = t.clientX - tX0, dy = t.clientY - tY0;
+                if (!tMode && dx * dx + dy * dy > 16) {
+                    tMode = Math.abs(dx) > Math.abs(dy) ? 'stir' : 'scroll';
+                    if (tMode === 'stir') hintDone();
+                }
+                pointTo(t.clientX, t.clientY);
+            }, { passive: true });
+            const release = (e) => {
+                if (!mine(e.changedTouches)) return;
+                if (!tMode && e.type === 'touchend') hintDone();          // a plain tap counts
+                tId = null;
+                clearTimeout(letGo);
+                letGo = setTimeout(() => targetMouse.set(-100, -100), 450); // let the swirl show, then settle
+            };
+            touchPad.addEventListener('touchend', release, { passive: true });
+            touchPad.addEventListener('touchcancel', release, { passive: true });
+        }
 
         // Width-based size of the name, kept so lockHeroCanvasZone can cap it by height.
         let heroTextFit = null;
@@ -454,6 +485,16 @@ if (canvasEl && heroWebGLAvailable()) {
             }
             const ndcY     = 1 - (2 * aim / panelH);
             particleMesh.position.y = ndcY * (frustumH / 2) + fitOffsetY;
+
+            // --- 3. The touch band covers the lettering (plus a margin), the hint sits under it ---
+            if (touchPad && heroTextFit) {
+                const namePx = heroTextFit.height * particleMesh.scale.x / frustumH * panelH;
+                const top = Math.max(gapTop, aim - namePx / 2 - 14);
+                const bot = Math.min(gapBot, aim + namePx / 2 + 14);
+                touchPad.style.top = Math.round(top) + 'px';
+                touchPad.style.height = Math.max(0, Math.round(bot - top)) + 'px';
+                if (hintEl) hintEl.style.top = Math.round(Math.min(bot + 2, gapBot - 30)) + 'px';
+            }
         }
 
         // Drawing resolution for this window and theme: every device pixel when the points
@@ -468,9 +509,13 @@ if (canvasEl && heroWebGLAvailable()) {
             material.uniforms.uBufferScale.value = ratio / FULL_RATIO;
         }
 
-        function onWindowResize() {
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
+        let fitW = 0, fitH = 0;
+        function onWindowResize(force) {
+            const [vw, vh] = viewSize();
+            // Same box as last time (a phone's address bar sliding away fires resize without
+            // changing the hero): nothing to redraw, just keep the name's zone in place.
+            if (force !== true && vw === fitW && vh === fitH) { lockHeroCanvasZone(); return; }
+            fitW = vw; fitH = vh;
 
             camera.aspect = vw / vh;
             camera.updateProjectionMatrix();
@@ -509,6 +554,9 @@ if (canvasEl && heroWebGLAvailable()) {
 
         window.addEventListener('resize', onWindowResize);
         onWindowResize();
+        // The panel itself can change without the window doing so (rotation, the layout
+        // switching between the phone and desktop arrangements).
+        if (heroPanel && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => onWindowResize()).observe(heroPanel);
         // Re-lock at multiple points to catch font-load and layout shifts
         setTimeout(lockHeroCanvasZone, 100);
         setTimeout(lockHeroCanvasZone, 400);
@@ -519,16 +567,41 @@ if (canvasEl && heroWebGLAvailable()) {
             if (hcEl) new ResizeObserver(lockHeroCanvasZone).observe(hcEl);
         }
 
+        // If the browser takes the drawing context away (a graphics driver reset, memory
+        // pressure, a long spell in the background) a dead canvas must not stay blended over
+        // the hero: show the plain name instead, and rebuild the particles if it comes back.
+        let contextLost = false, losses = 0;
+        function showPlainName(on) {
+            if (heroPanel) heroPanel.classList.toggle('hero-no-particles', on);
+        }
+        canvasEl.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();                 // allows the browser to hand the context back
+            contextLost = true; losses++;
+            showPlainName(true);
+        });
+        canvasEl.addEventListener('webglcontextrestored', () => {
+            if (losses > 2) return;             // it keeps dying on this device: keep the plain name
+            try {
+                // The simulation's textures died with the context: seed them again.
+                [positionVariable, velocityVariable].forEach((v) => {
+                    gpuCompute.renderTexture(v.initialValueTexture, v.renderTargets[0]);
+                    gpuCompute.renderTexture(v.initialValueTexture, v.renderTargets[1]);
+                });
+                contextLost = false;
+                onWindowResize(true);
+                showPlainName(false);
+            } catch (e) { /* keep the plain name */ }
+        });
+
         // Nothing to draw while the hero is scrolled or slid out of view.
         let heroOnScreen = true;
-        const heroPanel = document.getElementById('p0');
         if (heroPanel && 'IntersectionObserver' in window) {
             new IntersectionObserver(es => { heroOnScreen = es[es.length - 1].isIntersecting; }).observe(heroPanel);
         }
 
         function animate() {
             requestAnimationFrame(animate);
-            if (!heroOnScreen) return;
+            if (!heroOnScreen || contextLost) return;
             const elapsedTime = clock.getElapsedTime();
             mouse.lerp(targetMouse, 0.1);
             velocityVariable.material.uniforms.uTime.value = elapsedTime;
@@ -543,17 +616,13 @@ if (canvasEl && heroWebGLAvailable()) {
         animate();
   } catch (heroErr) {
     // Particle name couldn't initialise (WebGL/GPGPU unsupported or a runtime error).
-    // Hide the blank canvas and flag the hero so CSS collapses the reserved gap — the
-    // 2D network canvas still animates behind, so the hero reads as intentional.
+    // Flag the hero: CSS then hides the canvas and shows the name as plain text in its place.
     console.warn('[hero] particle system unavailable; using static fallback.', heroErr);
-    if (canvasEl) canvasEl.style.display = 'none';
     const p0el = document.getElementById('p0');
     if (p0el) p0el.classList.add('hero-no-particles');
   }
 } else if (canvasEl) {
-  // WebGL unavailable up front — apply the same graceful fallback so the hero
-  // never shows a large empty gap where the particle name would be.
-  canvasEl.style.display = 'none';
+  // WebGL unavailable up front: the same fallback, so the hero never goes without the name.
   const p0Fallback = document.getElementById('p0');
   if (p0Fallback) p0Fallback.classList.add('hero-no-particles');
 }

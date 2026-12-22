@@ -260,7 +260,7 @@ const INTENTS = [
     respond: () => pick([
       `Hey! 👋 I'm Yasief's AI assistant. Ask me about his experience, skills, projects, or how to get in touch!`,
       `Hi there! I can help with questions about Yasief's career, expertise, achievements, or contact details.`,
-      `Hello! Welcome! I'm here to tell you everything about Yasief's IT leadership journey and skills.`,
+      `Hello! Welcome! I'm here to tell you everything about Yasief's IT career and skills.`,
       `Hey! What would you like to know? I cover his background, current role, technical skills, and projects.`,
     ]),
     suggestions: ['Who is Yasief?', 'Current job', 'Technical skills', 'Key achievements'],
@@ -272,8 +272,8 @@ const INTENTS = [
     keywords: ['who is', 'about him', 'about yasief', 'about mohamed', 'overview', 'summary', 'background', 'profile', 'biography'],
     match: q => /\b(who (is|are)|about (him|yasief|mohamed)|overview|summary|introduce|profile|background|tell me about|biography|career summary|quick bio)\b/.test(q),
     respond: () => pick([
-      `Mohamed Yasief is an IT Administrator, System Administrator and Software Engineer. He's currently **IT Administrator at Laundrybox LLC in Dubai** (since May 2025) — the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry) — where he built and launched both customer apps (iOS and Android) and runs the systems, integrations and marketing tech behind them. Previously, he was IT Administrator at a multi-brand F&B group in India (2021-2025), where he deployed ERP systems, built CRM solutions, and led digital campaigns. His unique blend: technical range (infrastructure, security, app development) + business acumen (marketing, strategy, operations).`,
-      `Yasief is a Dubai-based IT Administrator, System Administrator and Software Engineer with experience across **system administration, IT infrastructure, network security, mobile app development, and digital marketing**. As the sole IT administrator at Laundrybox LLC, he built and launched two production customer apps (iOS and Android) single-handedly. He's deployed 3+ ERP systems, trained 50+ staff, achieved 99.7% uptime, and grew online engagement by 35% through strategic digital initiatives. Available for IT administration, systems, and software roles.`,
+      `Mohamed Yasief is an IT Administrator, System Administrator and Software Engineer. He's currently **IT Administrator at Laundrybox LLC in Dubai** (since May 2025) — the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry) — where he built and launched both customer apps (iOS and Android) and runs the systems, integrations and marketing tech behind them. Previously he was IT Administrator for The Muffin House / Yumm Bites / Mfoods in India (Feb 2021 – Mar 2025), where he managed a new ERP integration, implemented a new CRM system and played a key role in digital marketing campaigns. His unique blend: technical range (infrastructure, security, app development) + business acumen (marketing, strategy, operations).`,
+      `Yasief is a Dubai-based IT Administrator, System Administrator and Software Engineer with experience across **system administration, IT infrastructure, network security, mobile app development, and digital marketing**. As the sole IT administrator at Laundrybox LLC, he built and launched two production customer apps (iOS and Android) single-handedly. He's cut downtime by 25% across 10+ locations, trained 50+ employees on ERP systems (adoption up 30%), lifted CRM lead conversion by 20% and helped grow online engagement by 35%. Available for IT administration, systems, and software roles.`,
     ]),
     suggestions: ['Current job', 'Previous job', 'Key achievements', 'Is he available to hire?'],
   },
@@ -281,8 +281,8 @@ const INTENTS = [
   // Current job
   {
     intentType: 'current_job',
-    keywords: ['current job', 'current role', 'laundrybox', 'head of it', 'present role', 'what does he do'],
-    match: q => /\b(current (job|role|position)|laundrybox|laundry box|head of it|present role|what does he do|what do you do|2025 role|latest role)\b/.test(q),
+    keywords: ['current job', 'current role', 'laundrybox', 'it administrator', 'present role', 'what does he do'],
+    match: q => /\b(current (job|role|position)|laundrybox|laundry box|it admin(istrator)?|present role|what does he do|what do you do|2025 role|latest role)\b/.test(q),
     respond: () => pick([
       `**IT Administrator at Laundrybox LLC, Dubai** — since May 2025. He's the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry). Yasief's scope: he **built and launched the Laundrybox customer app** (iOS and Android) from scratch — live since August 2026 — then the **Diva Laundry app** from the same codebase (live since October 2026), with Stripe payments and tracking. Around the apps: AppsFlyer and Microsoft Clarity analytics, Google Workspace administration, Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots, CCTV and a Yeastar PBX tied into Zoho CRM, hosting and both WordPress sites, ad accounts, automated reporting, and AI-generated promo videos. Everything digital goes through him.`,
       `He's the **IT Administrator at Laundrybox LLC** in Dubai — the sole IT administrator for two laundry brands, Laundrybox and Diva Laundry. His responsibilities: build, test and release the two customer apps (iOS and Android), administer Google Workspace and user accounts, manage the Azure middleware between CleanCloud POS, the apps and the WhatsApp ordering bots, maintain CCTV and the Yeastar PBX, run hosting and the WordPress sites, set up ad accounts and automated reporting, and coordinate vendors and agencies. A one-person IT department.`,
@@ -295,8 +295,8 @@ const INTENTS = [
     keywords: ['previous job', 'past job', 'muffin house', 'mfoods', 'india', 'bangalore', 'kerala', 'earlier role', 'where did he work before'],
     match: q => /\b(previous (job|role|work|experience)|past (job|role)|muffin house|yumm|mfoods|india|bangalore|kerala|2021|2022|2023|2024|earlier role|where did he work|work history)\b/.test(q),
     respond: () => pick([
-      `He was **IT Administrator at The Muffin House / Yumm Bites / MFoods** (Feb 2021 – March 2025) in Kerala and Bangalore, India. Managed IT for 3 F&B brands: server infrastructure, network security, Odoo ERP rollout across multiple locations (50+ staff trained), CRM implementation (Reelo — drove **+20% lead conversion**), cybersecurity, backups, and spearheaded digital marketing campaigns that increased online engagement by **+35%**. Key learning: IT can directly impact revenue when aligned with business strategy.`,
-      `His previous role was **IT Administrator** at a multi-brand F&B group in India (4 years, 2021-2025). Responsibilities: full IT infrastructure for 3 brands across 2 states, enterprise ERP implementation, cybersecurity framework, CRM setup, digital marketing strategy, and staff training. Tangible results: **20% conversion lift**, **35% engagement growth**, **99%+ uptime**, **zero security breaches**. That experience showed him how to run IT like a business unit, not just a support function.`,
+      `He was **IT Administrator at The Muffin House / Yumm Bites / Mfoods** (Feb 2021 – March 2025) in Kerala and Bangalore, India. Managed IT for three food-service brands: servers, networks and user accounts across branches, network security (firewalls, antivirus, encryption), system upgrades for 10+ locations (25% less downtime), a new ERP integration (50+ employees trained, +30% adoption), a new CRM system (**+20% lead conversion**), backup and disaster recovery, POS and CCTV — and played a key role in campaigns that increased online engagement by **+35%**. Key learning: IT can directly impact revenue when aligned with business strategy.`,
+      `His previous role was **IT Administrator** for The Muffin House / Yumm Bites / Mfoods in India (4 years, 2021-2025). Responsibilities: IT infrastructure for three brands across Kerala and Bangalore, ERP integration, network security, CRM implementation, digital marketing and staff training. Tangible results: **25% less downtime**, **+30% ERP adoption**, **+20% conversion**, **+35% engagement**, **+15% overall efficiency**. That experience showed him how to run IT like a business unit, not just a support function.`,
     ]),
     suggestions: ['Current job', 'ERP expertise', 'Key achievements', 'Technical skills'],
   },
@@ -305,7 +305,7 @@ const INTENTS = [
   {
     keywords: ['whatsapp chatbot', 'chatbot', 'bot', 'doubletick', 'whatsapp bot'],
     match: q => /\b(chatbot|whatsapp (bot|chatbot|chat)|bot|doubletick|messaging bot|ai bot|24.?7 bot)\b/.test(q),
-    respond: () => `One of Yasief's standout projects is the **24/7 WhatsApp chatbot** he built at Laundrybox — completely from scratch, no template. He started by analysing real user behaviour patterns, then designed the conversation flows around how customers actually use the service. It handles bookings and support around the clock, significantly cut response times, and is built on DoubleTick with Meta Flow automation. It's not just a FAQ bot — it's a proper customer experience tool built on data.`,
+    respond: () => `At Laundrybox Yasief manages the **WhatsApp chatbot flows for customer ordering**, built in DoubleTick Bot Studio. Behind them he manages the Azure middleware that connects the ordering bots and both customer apps to CleanCloud POS, and he tracks DoubleTick leads via webhooks into Google Sheets for daily reporting.`,
     suggestions: ['Heat Seal label system', 'All projects', 'Current job', 'Key achievements'],
   },
 
@@ -319,17 +319,17 @@ const INTENTS = [
 
   // ERP
   {
-    keywords: ['erp', 'odoo', 'zoho', 'quickbill', 'tally', 'cleancloud', 'erp expertise', 'erp systems'],
-    match: q => /\b(erp|odoo|zoho|quickbill|tally|enterprise resource|cleancloud|erp expertise|erp systems|erp experience|erp rollout|erp implementation)\b/.test(q),
-    respond: () => `ERP is genuinely Yasief's deepest technical area. He's been doing **Odoo** for 4+ years at expert level — custom modules, data migration, go-live support, the full cycle. He also knows **Zoho Suite**, **QuickBill** (currently at Laundrybox), **Tally**, and **Cleancloud**. He's led end-to-end ERP rollouts across multi-brand businesses, training 50+ staff and handling everything from requirements through post-go-live. It's a real differentiator — a lot of IT people know ERP in theory, fewer have actually shipped one.`,
+    keywords: ['erp', 'odoo', 'zoho', 'quickbill', 'tally', 'cleancloud', 'pagarbook', 'bill free labs', 'erp expertise', 'erp systems'],
+    match: q => /\b(erp|odoo|zoho|quickbill|tally|enterprise resource|cleancloud|pagarbook|bill ?free|erp expertise|erp systems|erp experience|erp rollout|erp implementation)\b/.test(q),
+    respond: () => `On the ERP side Yasief managed the integration of a new ERP system with the finance and operations teams — including data migration — and trained 50+ employees on ERP systems, improving adoption rates by 30%. Platforms he works with: **Odoo**, **Zoho CRM**, **CleanCloud POS** (current, at Laundrybox), **QuickBill**, **Tally**, **PagarBook**, **Reelo** and **Bill Free Labs**.`,
     suggestions: ['CRM experience', 'Previous job', 'Technical skills', 'All projects'],
   },
 
   // CRM
   {
-    keywords: ['crm', 'reelo', 'freshdesk', 'zoho crm', 'customer relationship', 'crm experience'],
-    match: q => /\b(crm|customer rel|reelo|freshdesk|zoho crm|crm experience|crm platform|lead conversion)\b/.test(q),
-    respond: () => `He's worked with several CRM platforms — **Zoho CRM**, **Reelo** (which drove a 20% conversion lift at MFoods), **DoubleTick** for WhatsApp CRM at Laundrybox, and **Freshdesk** for support ticketing. The Reelo CRM implementation at MFoods is a good example of his approach: he didn't just deploy it, he structured the lead tracking process and tied it to measurable outcomes. The 20% conversion improvement came from that whole redesign, not just the tool.`,
+    keywords: ['crm', 'reelo', 'zoho crm', 'customer relationship', 'crm experience'],
+    match: q => /\b(crm|customer rel|reelo|zoho crm|crm experience|crm platform|lead conversion)\b/.test(q),
+    respond: () => `In his previous role he implemented a new CRM system that improved lead tracking and conversion rates by **20%**. At Laundrybox he configured a Yeastar PBX integrated with **Zoho CRM** for call tracking and tracks **DoubleTick** WhatsApp leads via webhooks into Google Sheets. He has also worked with **Reelo**.`,
     suggestions: ['ERP expertise', 'WhatsApp chatbot', 'Digital marketing', 'Key achievements'],
   },
 
@@ -337,23 +337,23 @@ const INTENTS = [
   {
     keywords: ['security', 'cybersecurity', 'firewall', 'vpn', 'endpoint', 'cyber'],
     match: q => /\b(security|cybersecurity|cyber|firewall|vpn|encrypt|endpoint|threat|breach|protect|data safe|zero breach|incident response)\b/.test(q),
-    respond: () => `Security is something he takes seriously at every role. He's done firewall configuration, endpoint protection, VPN setup, data encryption, and IoT security for the locker network at Laundrybox. He's run staff security awareness training and built incident response procedures. The most telling stat: **zero critical security incidents** across his entire career. That's not luck — that's consistent, layered security practice.`,
+    respond: () => `Security is something he takes seriously at every role. In India he implemented and monitored security protocols — **firewalls**, **antivirus software** and **encryption** — and managed data backup and disaster recovery plans. At Laundrybox he administers Google Workspace, user accounts and org-wide security, maintains Hikvision PoE CCTV (16-channel NVR, IP cameras), and handles IoT security for the locker network.`,
     suggestions: ['Cloud & DevOps', 'IoT systems', 'Key achievements', 'Current job'],
   },
 
   // Cloud / DevOps
   {
-    keywords: ['cloud', 'aws', 'azure', 'devops', 'github', 'hosting', 'cloud & devops'],
-    match: q => /\b(aws|cloud|azure|git|github|devops|server|hosting|cpanel|ec2|cloud infra|cloud & devops)\b/.test(q),
-    respond: () => `Cloud-wise he works with **AWS** (EC2, S3), **Azure PaaS**, and manages hosting through cPanel and Hostinger. He uses Git and GitHub for version control. It's more infrastructure and deployment focused — managing cloud environments, web hosting, backend services — rather than deep DevOps engineering. He keeps things running reliably rather than over-engineering the pipeline.`,
+    keywords: ['cloud', 'aws', 'azure', 'devops', 'git', 'bitbucket', 'hosting', 'cloud & devops'],
+    match: q => /\b(aws|cloud|azure|git|github|bitbucket|firebase|devops|server|hosting|cpanel|ec2|cloud infra|cloud & devops)\b/.test(q),
+    respond: () => `He works with **Microsoft Azure** (he manages the Azure middleware between CleanCloud POS, the apps and the WhatsApp bots), **AWS**, **Google Cloud Platform** and **Firebase**, and runs hosting on Hostinger and cPanel — including a hosting migration with domain transfers. He uses Git and Bitbucket for version control.`,
     suggestions: ['Cybersecurity', 'Programming', 'Technical skills', 'Current job'],
   },
 
   // Programming
   {
-    keywords: ['python', 'javascript', 'programming', 'coding', 'automation', 'django'],
-    match: q => /\b(python|javascript|django|html|css|programming|develop|script|automation|web dev|coding)\b/.test(q),
-    respond: () => `He codes in **Python** and **JavaScript** mainly. Python he uses for automation scripts and Django web apps, JavaScript for frontend work. He's comfortable with HTML and CSS too. It's practical applied coding — building internal tools, automating workflows, custom dashboards — rather than pure software engineering. Gets the job done without over-architecting.`,
+    keywords: ['python', 'javascript', 'programming', 'coding', 'automation', 'django', 'swift', 'kotlin', 'mobile app'],
+    match: q => /\b(python|javascript|django|html|css|swift|kotlin|ios|android|mobile apps?|browserstack|programming|develop|script|automation|web dev|coding)\b/.test(q),
+    respond: () => `He builds native mobile apps — **iOS (Swift)** and **Android (Kotlin, Java)** — and shipped two production customer apps single-handedly, testing on BrowserStack and fixing codebase issues himself before each release. He also works in **Python**, **Django**, **JavaScript**, HTML and CSS, plus Google Apps Script, webhooks and Stripe integration for automation and middleware work.`,
     suggestions: ['Cloud & DevOps', 'Database skills', 'Technical skills', 'All projects'],
   },
 
@@ -361,7 +361,7 @@ const INTENTS = [
   {
     keywords: ['database', 'sql', 'sql server', 't-sql', 'database skills'],
     match: q => /\b(sql|database|db|t-sql|sql server|backup|recovery|data management|database skills)\b/.test(q),
-    respond: () => `He manages databases with **SQL Server** — query writing, stored procedures, performance tuning, and backup/recovery. He's used SQL Server Profiler for diagnosing performance issues. His database work is mostly tied to ERP systems and operational data — keeping business-critical data clean, performant, and recoverable. He's built full disaster recovery plans for multi-location businesses.`,
+    respond: () => `He works with **SQL Server Management Studio** and **SQL Server Profiler**, plus data analysis. On the protection side he managed data backup and disaster recovery plans for business continuity across a multi-branch business.`,
     suggestions: ['ERP expertise', 'Programming', 'Cloud & DevOps', 'Previous job'],
   },
 
@@ -369,15 +369,15 @@ const INTENTS = [
   {
     keywords: ['digital marketing', 'marketing', 'seo', 'google ads', 'analytics', 'campaign'],
     match: q => /\b(marketing|seo|campaign|social media|google ads|analytics|digital marketing|engagement|clarity|appsflyer)\b/.test(q),
-    respond: () => `This is where Yasief stands out from most IT people — he genuinely runs digital marketing. **SEO** (including AI SEO), **Google Analytics**, **Google Ads**, social campaigns. At MFoods he co-led campaigns that grew online engagement by 35%. At Laundrybox he drives digital strategy alongside the marketing team. He uses **MS Clarity** for heatmaps, **Firebase** and **AppsFlyer** for app analytics. It's data-driven marketing, not just social posting.`,
+    respond: () => `He set up the Meta Ads, Google Ads and TikTok Ads accounts and Business Centres for both Laundrybox brands, configured Apple Search Ads and Google Ads app-install campaigns, and built automated reporting from AppsFlyer to Google Sheets, Porter Metrics and Looker Studio — plus daily reports on new-customer, conversion-rate and CSA metrics. He uses **Microsoft Clarity** for in-app behaviour and funnel tracking and **AppsFlyer** for attribution, and he coordinated SEO agency onboarding and Search Console and Analytics access. Earlier he played a key role in campaigns that grew online engagement by 35%.`,
     suggestions: ['CRM experience', 'Key achievements', 'Design & creative', 'Contact Yasief'],
   },
 
   // Design
   {
-    keywords: ['design', 'figma', 'photoshop', 'adobe', 'canva', 'design & creative'],
-    match: q => /\b(design|figma|photoshop|illustrator|adobe|canva|creative|graphic|video|premiere|after effects|visual design|design & creative)\b/.test(q),
-    respond: () => `He's comfortable across the full **Adobe Creative Suite** — Photoshop, Illustrator, After Effects, Premiere Pro — plus Figma and Canva. He uses these for campaign assets, brand materials, and UI mockups. It means he can close the loop on visual work without pulling in a designer every time. For a technical lead, that's a genuinely useful extra skill.`,
+    keywords: ['design', 'photoshop', 'adobe', 'higgsfield', 'ai video', 'design & creative'],
+    match: q => /\b(design|figma|photoshop|illustrator|adobe|canva|higgsfield|seedance|kling|ai video|creative|graphic|video|premiere|after effects|visual design|design & creative)\b/.test(q),
+    respond: () => `He works across **Adobe Photoshop, Illustrator, After Effects and Premiere**, and produces AI-generated promo videos, CTWA reel ads and per-service promos with **Higgsfield** (Seedance, Kling, GPT Image, FLUX) — from script and character sheets to prompt engineering, QC, colour grading and delivery for Meta, Google and TikTok.`,
     suggestions: ['Digital marketing', 'Technical skills', 'All projects', 'Contact Yasief'],
   },
 
@@ -385,7 +385,7 @@ const INTENTS = [
   {
     keywords: ['iot', 'iot systems', 'smart locker', 'cctv', 'yeastar', 'tracksolid', 'locker'],
     match: q => /\b(iot|iot systems|locker|smart locker|hardware|tracksolid|pabx|yeastar|cctv|smart system|firmware|iot infrastructure|iot network)\b/.test(q),
-    respond: () => `**IoT & Smart Systems** is a growing part of his expertise at Laundrybox. He manages:\n\n• **100+ Smart Lockers** — firmware updates, cloud sync, 24/7 uptime\n• **Locker Management Software** — custom backend, user app integration\n• **Hardware Tracking** — Tracksolid platform for device monitoring\n• **CCTV Infrastructure** — security cameras, remote monitoring\n• **IP Telephony** — Yeastar PABX system for customer support\n• **IoT Security** — encryption, access control, threat detection\n\nThis is cutting-edge work — most IT people don't have hands-on IoT experience. He's doing industrial-grade operational technology, not just office IT.`,
+    respond: () => `**IoT & Smart Systems** is a growing part of his expertise at Laundrybox. He manages:\n\n• **100+ Smart Lockers** — firmware updates, cloud sync, 24/7 uptime\n• **Locker Management Software** — custom backend, user app integration\n• **Hardware Tracking** — Tracksolid platform for device monitoring\n• **CCTV Infrastructure** — Hikvision PoE, 16-channel NVR, IP cameras\n• **IP Telephony** — Yeastar PBX integrated with Zoho CRM for call tracking\n• **IoT Security** — encryption, access control, threat detection\n\nThis is cutting-edge work — most IT people don't have hands-on IoT experience. He's doing industrial-grade operational technology, not just office IT.`,
     suggestions: ['Current job', 'Cybersecurity', 'Technical skills', 'Contact Yasief'],
   },
 
@@ -393,7 +393,7 @@ const INTENTS = [
   {
     keywords: ['leadership', 'team', 'management', 'training', 'soft skills'],
     match: q => /\b(leadership|manage|team|communicate|people skills|soft skills|train|mentoring|culture|cross.?functional|delegation|how does he lead)\b/.test(q),
-    respond: () => `**Leadership & Communication** — often overlooked technical strength:\n\n• **Training & Knowledge Transfer** — trained 50+ staff on Odoo ERP, created documentation, ran workshops\n• **Cross-Functional Work** — aligns IT with operations, marketing, finance teams\n• **Problem-Solving** — explains complex tech to non-technical stakeholders\n• **Ownership Culture** — takes full responsibility for infrastructure uptime and security\n• **Documentation** — maintains detailed runbooks, disaster recovery procedures\n• **Stakeholder Management** — manages executives, operations teams, and customers\n\nHe views IT leadership as a partnership between tech and business. That mindset is rare and valuable.`,
+    respond: () => `**Leadership & Communication:**\n\n• **Leadership** — led IT, sales and marketing operations across three brands with department heads; mentored team members; ran regular cross-department meetings\n• **Training** — trained 50+ employees on ERP systems (adoption +30%)\n• **Vendor management** — coordinates IDS Logic (middleware developer), marketing consultants, SEO agencies and the creative team; handles CleanCloud POS escalations\n• **Stakeholder management** — led AI SEO agency evaluation for the CEO; directed the exit and handover of the previous marketing agency, reclaiming all platform access\n• **Documentation** — detailed IT process and configuration records\n• **Process improvement** — streamlined IT for a 15% gain in overall efficiency`,
     suggestions: ['Current job', 'Key achievements', 'ERP expertise', 'Technical skills'],
   },
 
@@ -402,7 +402,7 @@ const INTENTS = [
     intentType: 'metrics',
     keywords: ['uptime', 'metrics', 'performance numbers', 'statistics', 'sla'],
     match: q => /\b(uptime|metric|performance number|stat|sla|reliability|how reliable|statistics|proven numbers|kpi)\b/.test(q),
-    respond: () => `**Documented Performance Metrics:**\n\n• **99.7% Uptime** — across all managed infrastructure (enterprise-grade)\n• **347 Support Tickets Closed** — average response time <2 hours\n• **Zero Critical Security Incidents** — across entire 7+ year career\n• **3 ERP Systems Deployed** — Odoo, Zoho, QuickBill (50+ users trained per system)\n• **+20% Lead Conversion** — through CRM optimization (MFoods)\n• **+35% Online Engagement** — through digital marketing strategy\n• **+15% Operational Efficiency** — through process optimization\n• **8+ Sites Managed** — across multiple countries and business models\n\nThese aren't buzzwords — all documented and verified through business operations.`,
+    respond: () => `**Measured results:**\n\n• **2 production apps** — built and launched single-handedly (iOS and Android)\n• **25% less downtime** — system upgrades across 10+ locations\n• **50+ employees trained** — on ERP systems, adoption up 30%\n• **+20% lead conversion** — new CRM system\n• **+35% online engagement** — digital marketing campaigns\n• **+15% overall efficiency** — streamlined IT\n• **7+ years** in IT`,
     suggestions: ['Key achievements', 'Current job', 'Technical skills', 'Contact Yasief'],
   },
 
@@ -426,7 +426,7 @@ const INTENTS = [
   {
     keywords: ['rates', 'consulting', 'pricing', 'how much', 'fees'],
     match: q => /\b(rate|price|cost|fee|hourly|consult|budget|how much|charge|pricing|affordable|rates)\b/.test(q),
-    respond: () => `He's available for **full-time roles** and **project-based consulting** in Dubai and beyond. For rates and terms:\n\n📧 Email him: **mohamedyasief@gmail.com**\n📱 Call/WhatsApp: **+971 50 359 3856**\n💼 LinkedIn: **linkedin.com/in/yasief**\n\nHe customizes his engagement model based on your needs — could be:\n• **Full-time IT Leadership**\n• **ERP Implementation Projects** (3-12 months)\n• **Digital Transformation Consulting**\n• **Fractional CTO / Tech Advisory**\n\nAvailable for immediate starts. Happy to discuss details on a call.`,
+    respond: () => `He's available for **full-time roles** and **project-based consulting** in Dubai and beyond. For rates and terms:\n\n📧 Email him: **mohamedyasief@gmail.com**\n📱 Call/WhatsApp: **+971 50 359 3856**\n💼 LinkedIn: **linkedin.com/in/yasief**\n\nHappy to discuss details on a call.`,
     suggestions: ['Contact Yasief', 'Is he available to hire?', 'Technical skills', 'Leave a message'],
   },
 
@@ -435,7 +435,7 @@ const INTENTS = [
     intentType: 'achievements',
     keywords: ['key achievements', 'achievements', 'accomplishments', 'results', 'impact'],
     match: q => /\b(key achievements|achievements|accomplish|result|outcome|impact|success|milestone|what did he|deliver|numbers)\b/.test(q),
-    respond: () => `The numbers that stand out from his career:\n\n• Built a **24/7 WhatsApp chatbot** from scratch at Laundrybox\n• Implemented the **Heat Seal garment tracking system**\n• **+20%** CRM lead conversion at MFoods\n• **+35%** online engagement through digital campaigns\n• **+15%** operational efficiency gain\n• **99%+** system uptime across all managed infrastructure\n• **Zero** critical security incidents, ever\n\nAll documented real-world outcomes.`,
+    respond: () => `The numbers that stand out from his career:\n\n• Built and launched **two production customer apps** (iOS and Android) single-handedly\n• Implemented the **Heat Seal garment tracking system**\n• **25%** less downtime across 10+ locations\n• **+30%** ERP adoption, 50+ employees trained\n• **+20%** CRM lead conversion\n• **+35%** online engagement\n• **+15%** overall efficiency`,
     suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Contact Yasief', 'Previous job'],
   },
 
@@ -443,7 +443,7 @@ const INTENTS = [
   {
     keywords: ['all projects', 'projects', 'portfolio', 'what has he built', 'key projects'],
     match: q => /\b(all projects|projects|portfolio|built|created|implement|launch|deploy|key projects|what has he (done|built)|worked on)\b/.test(q),
-    respond: () => `His key projects:\n\n**01 · 24/7 WhatsApp Chatbot** — built from scratch at Laundrybox for bookings and support\n**02 · Heat Seal Label System** — garment tracking that transformed Laundrybox operations\n**03 · End-to-End ERP Rollout** — Odoo across 3 brands, 50+ staff trained\n**04 · Enterprise Infrastructure Upgrade** — network re-architecture, cloud integration, 15% efficiency gain\n**05 · Cybersecurity Program** — layered security framework, zero breaches\n**06 · CRM & Marketing Overhaul** — +20% conversions, +35% engagement`,
+    respond: () => `His key projects:\n\n**01 · WhatsApp Ordering Chatbots** — flows managed in DoubleTick Bot Studio for customer ordering\n**02 · Heat Seal Label System** — garment tracking that transformed Laundrybox operations\n**03 · Multi-Site Infrastructure Upgrade** — 10+ locations, 25% less downtime\n**04 · Network Security & Backup** — firewalls, antivirus, encryption, DR\n**05 · ERP Integration** — 50+ trained, +30% adoption\n**06 · CRM & Digital Marketing** — +20% conversion, +35% engagement\n\nAlongside these he built and launched the **Laundrybox and Diva Laundry customer apps** (iOS and Android).`,
     suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Heat Seal label system', 'Key achievements'],
   },
 
@@ -451,7 +451,7 @@ const INTENTS = [
   {
     keywords: ['education', 'degree', 'college', 'university', 'studied', 'prist'],
     match: q => /\b(education|study|degree|college|university|graduate|academic|school|prist|studied)\b/.test(q),
-    respond: () => `He has a **Bachelor of Technology in Mechanical Engineering** from PRIST College of Engineering (2021–2024). A bit of a pivot from mechanical to IT — but honestly, that's what makes him interesting. His entire tech skillset was built through hands-on real-world experience, not a CS degree. He's deployed actual ERP systems, run production IoT networks, and built AI chatbots. That's worth more than most textbooks.`,
+    respond: () => `He has a **Bachelor of Technology in Mechanical Engineering** from PRIST College of Engineering, Chennai (2021–2024), after Higher Secondary Schooling at M.V.H.S.S Arumanoor, Kerala (2015, Kerala Board of Public Examination). A bit of a pivot from mechanical to IT — but honestly, that's what makes him interesting. His entire tech skillset was built through hands-on real-world experience, not a CS degree. He's integrated a real ERP system, launched two production apps, run production IoT networks and run live chatbot flows. That's worth more than most textbooks.`,
     suggestions: ['Previous job', 'Technical skills', 'Key achievements', 'Contact Yasief'],
   },
 
@@ -467,7 +467,7 @@ const INTENTS = [
   {
     keywords: ['where is he based?', 'dubai', 'uae', 'location', 'relocate'],
     match: q => /\b(where.*based|where.*located|dubai|uae|united arab emirates|based in|located in|relocate|kerala|bangalore|current location|where is he)\b/.test(q),
-    respond: () => `He's based in **Dubai, UAE**. Relocated there in May 2025 for the Laundrybox role. Before that he was in Kerala and Bangalore, India for about 4 years. He's available for roles in Dubai and open to discussing other arrangements.`,
+    respond: () => `He's based in **Dubai, UAE**. He has been IT Administrator at Laundrybox LLC there since May 2025. Before that he was in Kerala and Bangalore, India for about 4 years. He's available for roles in Dubai and open to discussing other arrangements.`,
     suggestions: ['Current job', 'Previous job', 'Contact Yasief', 'Is he available to hire?'],
   },
 
@@ -476,7 +476,7 @@ const INTENTS = [
     intentType: 'availability',
     keywords: ['available to hire', 'is he available', 'hiring', 'open to work', 'freelance'],
     match: q => /\b(available|hire|open to|opportunity|looking for|job hunting|full.?time|freelance|remote|contract|open to work|recruit|is he available|available to hire)\b/.test(q),
-    respond: () => `He's **open to work**. Available for full-time IT leadership and digital transformation roles in Dubai, ERP implementation projects, or digital strategy and marketing tech consulting. Immediate start is possible.\n\nBest way to reach him: **mohamedyasief@gmail.com** or **+971 50 359 3856**.`,
+    respond: () => `He's **open to work**. For roles in IT administration, systems and software, reach him directly: **mohamedyasief@gmail.com** or **+971 50 359 3856**.`,
     suggestions: ['Leave a message', 'Previous job', 'Technical skills', 'Key achievements'],
   },
 
@@ -503,7 +503,7 @@ const INTENTS = [
   {
     keywords: ['technical skills', 'skills', 'tech stack', 'all skills', 'expertise'],
     match: q => /\b(technical skills|skill|tech stack|tool|what can|capabilities|all skills|full skill|expertise)\b/.test(q),
-    respond: () => `He covers a wide range. The main areas:\n\n• **ERP** — Odoo, Zoho, QuickBill, Tally, Cleancloud\n• **CRM & Marketing** — Zoho CRM, Reelo, DoubleTick, Google Analytics, SEO\n• **Cloud & DevOps** — AWS, Azure, Git, cPanel\n• **Programming** — Python, JavaScript, Django, HTML/CSS\n• **Security** — Firewalls, VPN, endpoint protection, IoT security\n• **Databases** — SQL Server, T-SQL\n• **Design** — Adobe Suite, Figma, Canva\n\nHe's one of those IT people who can work across the full stack — from server room to Google Ads.`,
+    respond: () => `He covers a wide range. The main areas:\n\n• **IT Administration** — system administration, Google Workspace, L1/L2 support\n• **Infrastructure & Security** — servers, LAN, firewalls, antivirus, encryption, backup & DR, CCTV, IP PBX, IoT security\n• **Cloud & Hosting** — Azure, AWS, Google Cloud, Firebase, Hostinger, cPanel\n• **Software Development** — iOS (Swift), Android (Kotlin, Java), Python, Django, JavaScript, Git and Bitbucket\n• **ERP, POS & CRM** — Odoo, Zoho CRM, CleanCloud POS, QuickBill, Tally, PagarBook, Reelo, Bill Free Labs\n• **Marketing & Analytics** — Meta, Google and TikTok Ads, AppsFlyer, Clarity, Looker Studio, SEO\n• **AI & Creative** — Higgsfield, Adobe Photoshop, Illustrator, After Effects, Premiere\n\nHe's one of those IT people who can work across the full stack — from server room to Google Ads.`,
     suggestions: ['ERP expertise', 'Cloud & DevOps', 'Cybersecurity', 'Digital marketing'],
   },
 
@@ -536,7 +536,7 @@ const INTENTS = [
     respond: () => pick([
       `Ha! That's outside my wheelhouse. 😄 I'm specifically here to help with questions about **Yasief's career, skills, and projects**. What would you like to know about him?`,
       `Fun question, but I'm focused on Yasief's professional profile! Ask me about his **ERP expertise**, **current job**, **projects**, or **how to contact him**.`,
-      `That's not something I know about! But I'm great at answering questions about **Yasief's IT leadership journey**. What can I tell you about him?`,
+      `That's not something I know about! But I'm great at answering questions about **Yasief's IT career**. What can I tell you about him?`,
       `I think you've got the wrong AI for that! 😊 I'm here to help with questions about **Yasief's work experience and skills**. What else would you like to know?`,
     ]),
     suggestions: ['Who is Yasief?', 'Current job', 'Technical skills', 'Contact info'],
@@ -550,7 +550,7 @@ const INTENTS = [
       `I don't have that info, but I'm great at answering questions about Yasief's **experience**, **skills**, **projects**, **achievements**, or **how to contact** him. What would you like to know?`,
       `Good question, but that's outside my knowledge base! Try asking: What's his current job? What are his technical skills? What projects has he built? How can I contact him?`,
       `Not sure about that one! I can help with: **Who is Yasief?** · **His current role** · **ERP expertise** · **Key achievements** · **Contact details**. Pick one!`,
-      `That's a bit beyond what I know. But I can answer almost anything about Yasief's **career**, **tech skills**, **leadership experience**, or **availability**. Ask away!`,
+      `That's a bit beyond what I know. But I can answer almost anything about Yasief's **career**, **tech skills**, **projects**, or **availability**. Ask away!`,
     ]),
     suggestions: ['Who is Yasief?', 'Technical skills', 'Current job', 'Contact info'],
   },

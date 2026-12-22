@@ -48,6 +48,8 @@
   "telephone": "+971503593856",
   "knowsLanguage": ["English","Tamil","Malayalam","Arabic"],
   "sameAs": ["https://linkedin.com/in/yasief","https://github.com/yasief"],
+  "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "PRIST College of Engineering", "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" } }],
+  "hasCredential": [{ "@type": "EducationalOccupationalCredential", "name": "Junior Python Developer Certification", "credentialCategory": "certificate" }, { "@type": "EducationalOccupationalCredential", "name": "Digital Media and Office Tools Certification", "credentialCategory": "certificate" }],
   "knowsAbout": ["System Administration","IT Infrastructure","Network Security","Google Workspace","Microsoft Azure","AWS","Firebase","iOS Development","Android Development","Middleware Integration","ERP Systems","Odoo","Zoho CRM","Digital Marketing"]
 }
 </script>
@@ -278,6 +280,10 @@
   </div>
   <canvas id="heroNetCanvas" aria-hidden="true"></canvas>
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <!-- Phones: the band the particle name sits in takes touches (placed and handled in
+       heroNameAnimation.js); the hint under it shows until the name has been stirred once. -->
+  <div id="heroTouch" aria-hidden="true"></div>
+  <div id="heroHint" aria-hidden="true"><span><i></i>Touch and drag the name</span></div>
 
   <div class="h-ov"></div><div class="h-scan"></div>
 
@@ -299,6 +305,9 @@
     </div>
   </div>
 
+  <!-- The name as plain text, shown only when the particle name cannot be drawn -->
+  <p class="h-plain-name no-i18n">Mohamed<br>Yasief</p>
+
   <div class="h-badges">
     <div class="badge"><div class="bi bi1"><svg width="16" height="16" aria-hidden="true"><use href="#i-server"/></svg></div><div><div class="bn">IT Administration</div>Systems · Networks · Support</div></div>
     <div class="badge"><div class="bi bi2"><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg></div><div><div class="bn">Infrastructure & Security</div>Firewalls · Backup · DR</div></div>
@@ -309,20 +318,20 @@
   <div class="h-scroll"><div class="sc-line"></div>Scroll to explore</div>
   <div class="h-ticker">
     <div class="h-ticker-inner">
-      <div class="h-ticker-item"><span class="tk-key">UPTIME</span><span class="tk-sep">·</span><span class="tk-val">99.7%</span></div>
-      <div class="h-ticker-item"><span class="tk-key">TICKETS CLOSED</span><span class="tk-sep">·</span><span class="tk-val">347</span></div>
-      <div class="h-ticker-item"><span class="tk-key">ERP SYSTEMS</span><span class="tk-sep">·</span><span class="tk-val">3 DEPLOYED</span></div>
-      <div class="h-ticker-item"><span class="tk-key">SECURITY INCIDENTS</span><span class="tk-sep">·</span><span class="tk-val">0</span></div>
-      <div class="h-ticker-item"><span class="tk-key">RESPONSE TIME</span><span class="tk-sep">·</span><span class="tk-val">&lt;2H</span></div>
-      <div class="h-ticker-item"><span class="tk-key">SITES MANAGED</span><span class="tk-sep">·</span><span class="tk-val">8+</span></div>
+      <div class="h-ticker-item"><span class="tk-key">DOWNTIME CUT</span><span class="tk-sep">·</span><span class="tk-val">25%</span></div>
+      <div class="h-ticker-item"><span class="tk-key">STAFF TRAINED</span><span class="tk-sep">·</span><span class="tk-val">50+</span></div>
+      <div class="h-ticker-item"><span class="tk-key">APPS LAUNCHED</span><span class="tk-sep">·</span><span class="tk-val">2 LIVE</span></div>
+      <div class="h-ticker-item"><span class="tk-key">ERP ADOPTION</span><span class="tk-sep">·</span><span class="tk-val">+30%</span></div>
+      <div class="h-ticker-item"><span class="tk-key">IT SUPPORT</span><span class="tk-sep">·</span><span class="tk-val">L1 + L2</span></div>
+      <div class="h-ticker-item"><span class="tk-key">LOCATIONS</span><span class="tk-sep">·</span><span class="tk-val">10+</span></div>
       <div class="h-ticker-item"><span class="tk-key">LOCATION</span><span class="tk-sep">·</span><span class="tk-val">DUBAI, UAE</span></div>
       <div class="h-ticker-item"><span class="tk-key">STATUS</span><span class="tk-sep">·</span><span class="tk-live">● OPEN TO WORK</span></div>
-      <div class="h-ticker-item"><span class="tk-key">UPTIME</span><span class="tk-sep">·</span><span class="tk-val">99.7%</span></div>
-      <div class="h-ticker-item"><span class="tk-key">TICKETS CLOSED</span><span class="tk-sep">·</span><span class="tk-val">347</span></div>
-      <div class="h-ticker-item"><span class="tk-key">ERP SYSTEMS</span><span class="tk-sep">·</span><span class="tk-val">3 DEPLOYED</span></div>
-      <div class="h-ticker-item"><span class="tk-key">SECURITY INCIDENTS</span><span class="tk-sep">·</span><span class="tk-val">0</span></div>
-      <div class="h-ticker-item"><span class="tk-key">RESPONSE TIME</span><span class="tk-sep">·</span><span class="tk-val">&lt;2H</span></div>
-      <div class="h-ticker-item"><span class="tk-key">SITES MANAGED</span><span class="tk-sep">·</span><span class="tk-val">8+</span></div>
+      <div class="h-ticker-item"><span class="tk-key">DOWNTIME CUT</span><span class="tk-sep">·</span><span class="tk-val">25%</span></div>
+      <div class="h-ticker-item"><span class="tk-key">STAFF TRAINED</span><span class="tk-sep">·</span><span class="tk-val">50+</span></div>
+      <div class="h-ticker-item"><span class="tk-key">APPS LAUNCHED</span><span class="tk-sep">·</span><span class="tk-val">2 LIVE</span></div>
+      <div class="h-ticker-item"><span class="tk-key">ERP ADOPTION</span><span class="tk-sep">·</span><span class="tk-val">+30%</span></div>
+      <div class="h-ticker-item"><span class="tk-key">IT SUPPORT</span><span class="tk-sep">·</span><span class="tk-val">L1 + L2</span></div>
+      <div class="h-ticker-item"><span class="tk-key">LOCATIONS</span><span class="tk-sep">·</span><span class="tk-val">10+</span></div>
       <div class="h-ticker-item"><span class="tk-key">LOCATION</span><span class="tk-sep">·</span><span class="tk-val">DUBAI, UAE</span></div>
       <div class="h-ticker-item"><span class="tk-key">STATUS</span><span class="tk-sep">·</span><span class="tk-live">● OPEN TO WORK</span></div>
     </div>
@@ -385,7 +394,10 @@
                     <input id="championNameInput" class="champion-name-input" type="text" maxlength="20" placeholder="Your name…" aria-labelledby="nameInputLabel" autocomplete="off" spellcheck="false">
                     <button class="btn-nt" id="saveNameBtn" style="font-size: 0.8rem; padding: 0.6rem 1.5rem;">Save</button>
                 </div>
-                <button class="btn-nt" id="restartBtn" style="font-size: 0.9rem; padding: 0.8rem 2rem;">Again</button>
+                <div class="game-over-actions">
+                    <button class="btn-nt" id="restartBtn" style="font-size: 0.9rem; padding: 0.8rem 2rem;">Again</button>
+                    <button class="btn-nt btn-nt-quiet" id="gameCloseBtn" style="font-size: 0.9rem; padding: 0.8rem 2rem;">Exit</button>
+                </div>
             </div>
         </div>
     </div>
@@ -431,7 +443,7 @@
       </div>
       <div class="ex-tab" data-pane="mh" role="button" tabindex="0" aria-selected="false">
         <div class="et-badge"><div class="et-dot dp"></div><span style="color:var(--dim2);letter-spacing:.2em;font-size:.55rem;font-family:'JetBrains Mono',monospace">PREVIOUS</span></div>
-        <div class="et-co">The Muffin House Group</div>
+        <div class="et-co">Muffin House / Yumm Bites / Mfoods</div>
         <div class="et-rl">IT Administrator</div>
         <div class="et-pr">Feb 2021 → Mar 2025</div>
       </div>
@@ -451,14 +463,14 @@
           </div>
           <div class="cur-tag"><span style="width:5px;height:5px;border-radius:50%;background:var(--c4);animation:pulse 1.5s infinite;display:inline-block"></span>Live Role</div>
         </div>
-        <p class="ep-desc">Sole IT administrator for a multi-brand laundry and dry-cleaning business in Dubai — Laundrybox and Diva Laundry. I built and launched both customer apps single-handedly, and run the systems, integrations and marketing tech behind them.</p>
+        <p class="ep-desc">Sole IT administrator for a multi-brand laundry and dry-cleaning business in Dubai — Laundrybox and Diva Laundry. I built and launched both customer apps single-handedly, run the systems, integrations and marketing tech behind them, and coordinate vendors and agencies — from IDS Logic to SEO — including the AI SEO agency selection I led for the CEO.</p>
         <div class="resp-grid">
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-mobile"/></svg></div><div class="resp-txt"><strong>Mobile App Development</strong>Built and launched the Laundrybox app (iOS and Android) from scratch, then the Diva Laundry app from the same codebase — both live since 2026</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="resp-txt"><strong>App Analytics & Release</strong>AppsFlyer attribution, Microsoft Clarity funnels, BrowserStack testing, and app-install campaigns with deep links</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-plug"/></svg></div><div class="resp-txt"><strong>Middleware & Integrations</strong>Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots built in DoubleTick</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="resp-txt"><strong>Systems & Infrastructure</strong>Google Workspace and user security, Hikvision PoE CCTV, and a Yeastar PBX integrated with Zoho CRM</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg></div><div class="resp-txt"><strong>Hosting, Web & Marketing Ops</strong>Hostinger migration, both brands' WordPress sites, PPC landing pages, and Meta, Google and TikTok ad accounts</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="resp-txt"><strong>Reporting & AI Video</strong>Automated reporting from AppsFlyer to Google Sheets, Porter Metrics and Looker Studio; AI-generated promo videos</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-mobile"/></svg></div><div class="resp-txt"><strong>Mobile App Development</strong>Built and launched the Laundrybox app (iOS and Android) from scratch — live since August 2026 — then the Diva Laundry app from the same codebase, live since October 2026, with Stripe payments and tracking</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="resp-txt"><strong>App Analytics & Release</strong>AppsFlyer attribution, Microsoft Clarity funnels, BrowserStack testing and codebase fixes before each release, and app-install campaigns with deep links</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-plug"/></svg></div><div class="resp-txt"><strong>Middleware & Integrations</strong>Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots built in DoubleTick, plus POS escalations and B2B price lists</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="resp-txt"><strong>Systems & Infrastructure</strong>Google Workspace and user security, Hikvision PoE CCTV with a 16-channel NVR, and a Yeastar PBX integrated with Zoho CRM</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg></div><div class="resp-txt"><strong>Hosting, Web & Marketing Ops</strong>Hostinger migration and domain transfers, the laundrybox.com and divalaundry.com WordPress sites, PPC landing pages, and Meta, Google and TikTok ad accounts</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="resp-txt"><strong>Reporting & AI Video</strong>Automated reporting from AppsFlyer to Google Sheets, Porter Metrics and Looker Studio, DoubleTick leads via webhooks; Higgsfield promo videos and CTWA reel ads</div></div>
         </div>
         <div class="tech-row"><div class="tech-tag">iOS (Swift)</div><div class="tech-tag">Android (Kotlin)</div><div class="tech-tag">Microsoft Azure</div><div class="tech-tag">Google Workspace</div><div class="tech-tag">AppsFlyer</div><div class="tech-tag">Stripe</div><div class="tech-tag">CleanCloud POS</div><div class="tech-tag">WordPress</div></div>
       </div>
@@ -466,7 +478,7 @@
         <div class="ep-top">
           <div class="ep-logo lm">MH</div>
           <div class="ep-info">
-            <div class="ep-co">The Muffin House · Yumm Bites · MFoods</div>
+            <div class="ep-co">The Muffin House · Yumm Bites · Mfoods</div>
             <div class="ep-rl lm-rl">IT Administrator</div>
             <div class="ep-meta">
               <div class="ep-chip">Kerala & Bangalore, India</div>
@@ -475,16 +487,16 @@
             </div>
           </div>
         </div>
-        <p class="ep-desc">Managed end-to-end IT operations across three brands and multiple locations — from server infrastructure and network reliability to ERP deployment, digital marketing campaigns, and vendor management. A high-impact role demanding both technical depth and strategic leadership.</p>
+        <p class="ep-desc">IT operations for three food-service brands across 10+ locations in Kerala and Bangalore — servers, networks and security, ERP and CRM integration, POS and CCTV, and digital marketing. I led IT, sales and marketing operations with the department heads, mentored the team and ran regular cross-department meetings.</p>
         <div class="resp-grid">
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-server"/></svg></div><div class="resp-txt"><strong>Multi-Site Infrastructure</strong>Managed servers, networks, and hardware across multiple restaurant locations ensuring high performance and uptime</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-link"/></svg></div><div class="resp-txt"><strong>ERP Integration</strong>Led Odoo, QuickBill & Zoho ERP rollout across business units — data migration, training, go-live support</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg></div><div class="resp-txt"><strong>Security Protocols</strong>Implemented endpoint protection, firewall policies and data encryption across all systems</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-rocket"/></svg></div><div class="resp-txt"><strong>Digital Marketing</strong>Designed campaigns increasing online engagement by 35% and CRM lead conversion by 20%</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-disk"/></svg></div><div class="resp-txt"><strong>Backup & Disaster Recovery</strong>Built comprehensive data backup strategies and DR plans for business continuity</div></div>
-          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg></div><div class="resp-txt"><strong>Training & Vendor Mgmt</strong>Trained staff on new systems; coordinated IT vendors and procurement within budget</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-server"/></svg></div><div class="resp-txt"><strong>Multi-Site Infrastructure</strong>Managed servers, networks, hardware and user accounts across branches in Kerala and Bangalore; led system upgrades for 10+ locations, cutting downtime 25%</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-link"/></svg></div><div class="resp-txt"><strong>ERP Integration</strong>Managed a new ERP system's integration with finance and operations — data migration, 50+ employees trained, adoption up 30%</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg></div><div class="resp-txt"><strong>Security &amp; Backup</strong>Implemented and monitored firewalls, antivirus software and encryption; managed data backup and disaster recovery plans</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-rocket"/></svg></div><div class="resp-txt"><strong>Digital Marketing</strong>Key role in campaigns that raised online engagement 35%; a new CRM lifted lead conversion 20%</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-tool"/></svg></div><div class="resp-txt"><strong>Support, POS &amp; CCTV</strong>1st and 2nd level support for hardware, software and network issues; POS systems and business apps; CCTV for security compliance</div></div>
+          <div class="resp-item"><div class="resp-ic"><svg width="16" height="16" aria-hidden="true"><use href="#i-users"/></svg></div><div class="resp-txt"><strong>Training, Records &amp; Vendors</strong>Trained employees on new systems; kept IT process and configuration records; coordinated equipment, software and connectivity vendors within budget</div></div>
         </div>
-        <div class="tech-row"><div class="tech-tag">Odoo ERP</div><div class="tech-tag">QuickBill</div><div class="tech-tag">Zoho</div><div class="tech-tag">SQL Server</div><div class="tech-tag">Tally</div><div class="tech-tag">Reelo CRM</div><div class="tech-tag">Adobe Suite</div><div class="tech-tag">Python</div><div class="tech-tag">GitHub</div></div>
+        <div class="tech-row"><div class="tech-tag">Servers</div><div class="tech-tag">Firewalls</div><div class="tech-tag">ERP</div><div class="tech-tag">CRM</div><div class="tech-tag">POS</div><div class="tech-tag">CCTV</div><div class="tech-tag">Backup &amp; DR</div><div class="tech-tag">Data Migration</div><div class="tech-tag">Vendor Mgmt</div></div>
       </div>
     </div>
   </div>
@@ -498,7 +510,7 @@
     </div>
     <div class="dgrid">
       <div class="dt pr pr-d1">
-        <div class="dt-lbl dt-trig" data-modal="noc-modal" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="noc-modal" title="Open the live operations center"><svg width="13" height="13" aria-hidden="true"><use href="#i-server"/></svg> Server Status</div>
+        <div class="dt-lbl dt-trig" data-modal="noc-modal" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="noc-modal" title="Open the operations center demo"><svg width="13" height="13" aria-hidden="true"><use href="#i-server"/></svg> Server Status (demo)</div>
         <div class="srv-list">
           <div class="srv-row"><span class="srv-nm">PROD-01</span><div class="srv-bar"><div class="srv-fill sfg" style="width:94%"></div></div><span class="srv-st"><div class="sdot sd-ok"></div><span class="ok">94%</span></span></div>
           <div class="srv-row"><span class="srv-nm">DB-SERVER</span><div class="srv-bar"><div class="srv-fill sfc" style="width:87%"></div></div><span class="srv-st"><div class="sdot sd-ok"></div><span class="ok">87%</span></span></div>
@@ -512,51 +524,51 @@
         <div class="ncw" data-modal="arch-modal" title="View the full system architecture"><canvas id="netCanvas" aria-hidden="true"></canvas></div>
       </div>
       <div class="dt pr pr-d2">
-        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-uptime"/></svg> System Uptime</div>
+        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-uptime"/></svg> Downtime Reduced</div>
         <div class="big-met">
           <div class="bm-n c4"><span id="uptimeCount">0</span><span class="bm-u">%</span></div>
-          <div class="bm-l">Monthly Average</div>
-          <div class="bm-tr">↑ +0.3% vs last month</div>
+          <div class="bm-l">Across 10+ locations</div>
+          <div class="bm-tr">↓ via system upgrades</div>
         </div>
       </div>
       <div class="dt pr pr-d3">
-        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg> Tickets Resolved</div>
+        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg> Employees Trained</div>
         <div class="big-met">
           <div class="bm-n c1"><span id="incCount">0</span></div>
-          <div class="bm-l">Total Tickets Closed</div>
-          <div class="bm-tr">↑ 98% first-response rate</div>
+          <div class="bm-l">On ERP systems</div>
+          <div class="bm-tr">↑ 30% adoption rate</div>
         </div>
       </div>
       <div class="dt erp-tile pr pr-d1">
-        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-erp"/></svg> ERP & Software Expertise</div>
+        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-erp"/></svg> ERP, POS &amp; CRM</div>
         <div class="erp-grid">
-          <div class="erp-item"><div class="erp-nm">Odoo ERP</div><div class="erp-lv">Expert · 4+ yrs</div><div class="erp-bar"><div class="erp-fill" data-w="95"></div></div></div>
-          <div class="erp-item"><div class="erp-nm">Zoho Suite</div><div class="erp-lv">Advanced · 3 yrs</div><div class="erp-bar"><div class="erp-fill" data-w="82"></div></div></div>
-          <div class="erp-item"><div class="erp-nm">QuickBill</div><div class="erp-lv">Advanced</div><div class="erp-bar"><div class="erp-fill" data-w="80"></div></div></div>
-          <div class="erp-item"><div class="erp-nm">SQL Server</div><div class="erp-lv">Proficient</div><div class="erp-bar"><div class="erp-fill" data-w="88"></div></div></div>
-          <div class="erp-item"><div class="erp-nm">Tally</div><div class="erp-lv">Proficient</div><div class="erp-bar"><div class="erp-fill" data-w="75"></div></div></div>
-          <div class="erp-item"><div class="erp-nm">Reelo CRM</div><div class="erp-lv">Advanced</div><div class="erp-bar"><div class="erp-fill" data-w="78"></div></div></div>
+          <div class="erp-item"><div class="erp-nm">Odoo</div><div class="erp-lv">ERP</div><div class="erp-bar"><div class="erp-fill" data-w="100"></div></div></div>
+          <div class="erp-item"><div class="erp-nm">Zoho CRM</div><div class="erp-lv">CRM · call tracking</div><div class="erp-bar"><div class="erp-fill" data-w="100"></div></div></div>
+          <div class="erp-item"><div class="erp-nm">CleanCloud POS</div><div class="erp-lv">POS · middleware</div><div class="erp-bar"><div class="erp-fill" data-w="100"></div></div></div>
+          <div class="erp-item"><div class="erp-nm">QuickBill</div><div class="erp-lv">POS</div><div class="erp-bar"><div class="erp-fill" data-w="100"></div></div></div>
+          <div class="erp-item"><div class="erp-nm">Tally</div><div class="erp-lv">Accounts</div><div class="erp-bar"><div class="erp-fill" data-w="100"></div></div></div>
+          <div class="erp-item"><div class="erp-nm">Reelo</div><div class="erp-lv">CRM</div><div class="erp-bar"><div class="erp-fill" data-w="100"></div></div></div>
         </div>
       </div>
       <div class="dt pr pr-d2">
-        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-target"/></svg> Core Competency</div>
+        <div class="dt-lbl"><svg width="13" height="13" aria-hidden="true"><use href="#i-target"/></svg> Measured Impact</div>
         <div class="cw">
           <div class="ci">
-            <svg class="csvg" viewBox="0 0 60 60"><circle class="ctr" cx="30" cy="30" r="24"/><circle class="cfill cfc" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" data-offset="22.6" id="ring1"/></svg>
-            <div class="cpct" style="color:var(--c1)">85%</div><div class="clbl">Networks</div>
+            <svg class="csvg" viewBox="0 0 60 60"><circle class="ctr" cx="30" cy="30" r="24"/><circle class="cfill cfc" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" data-offset="113.1" id="ring1"/></svg>
+            <div class="cpct" style="color:var(--c1)">25%</div><div class="clbl">Downtime ↓</div>
           </div>
           <div class="ci">
-            <svg class="csvg" viewBox="0 0 60 60"><circle class="ctr" cx="30" cy="30" r="24"/><circle class="cfill cfo" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" data-offset="12.1" id="ring2"/></svg>
-            <div class="cpct" style="color:var(--c3)">92%</div><div class="clbl">ERP</div>
+            <svg class="csvg" viewBox="0 0 60 60"><circle class="ctr" cx="30" cy="30" r="24"/><circle class="cfill cfo" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" data-offset="105.6" id="ring2"/></svg>
+            <div class="cpct" style="color:var(--c3)">30%</div><div class="clbl">ERP Adoption ↑</div>
           </div>
           <div class="ci">
-            <svg class="csvg" viewBox="0 0 60 60"><circle class="ctr" cx="30" cy="30" r="24"/><circle class="cfill cfg" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" data-offset="30.2" id="ring3"/></svg>
-            <div class="cpct" style="color:var(--c4)">80%</div><div class="clbl">Security</div>
+            <svg class="csvg" viewBox="0 0 60 60"><circle class="ctr" cx="30" cy="30" r="24"/><circle class="cfill cfg" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" data-offset="128.2" id="ring3"/></svg>
+            <div class="cpct" style="color:var(--c4)">15%</div><div class="clbl">Efficiency ↑</div>
           </div>
         </div>
       </div>
       <div class="dt pr pr-d3">
-        <div class="dt-lbl dt-trig" data-modal="gh-modal" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gh-modal" title="See live GitHub activity"><svg width="13" height="13" aria-hidden="true"><use href="#i-list"/></svg> Activity Log</div>
+        <div class="dt-lbl dt-trig" data-modal="gh-modal" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="gh-modal" title="See live GitHub activity"><svg width="13" height="13" aria-hidden="true"><use href="#i-list"/></svg> Activity Log (demo)</div>
         <div class="log-w" id="logWrap"></div>
       </div>
     </div>
@@ -574,22 +586,22 @@
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">IT Administration</div></div>
         <div class="sk-bar"><div class="skf skf-c" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">System Administration</div><div class="sk-tg">Google Workspace</div><div class="sk-tg">User Accounts</div><div class="sk-tg">L1/L2 Support</div><div class="sk-tg">Troubleshooting</div><div class="sk-tg">Data Migration</div></div>
+        <div class="sk-tags2"><div class="sk-tg">System Administration</div><div class="sk-tg">IT Operations</div><div class="sk-tg">Network Administration</div><div class="sk-tg">Google Workspace</div><div class="sk-tg">User Accounts</div><div class="sk-tg">L1/L2 Support</div><div class="sk-tg">Troubleshooting</div><div class="sk-tg">Data Migration</div><div class="sk-tg">IT Documentation</div></div>
       </div>
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">Infrastructure & Security</div></div>
         <div class="sk-bar"><div class="skf skf-c" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">Servers & LAN</div><div class="sk-tg">Firewalls</div><div class="sk-tg">Antivirus</div><div class="sk-tg">Encryption</div><div class="sk-tg">Backup & DR</div><div class="sk-tg">CCTV (Hikvision)</div><div class="sk-tg">IP PBX (Yeastar)</div></div>
+        <div class="sk-tags2"><div class="sk-tg">Servers &amp; LAN</div><div class="sk-tg">Network Security</div><div class="sk-tg">Firewalls</div><div class="sk-tg">Antivirus</div><div class="sk-tg">Encryption</div><div class="sk-tg">Backup &amp; DR</div><div class="sk-tg">Business Continuity</div><div class="sk-tg">CCTV (Hikvision)</div><div class="sk-tg">IP PBX &amp; VoIP (Yeastar)</div><div class="sk-tg">POS Systems</div></div>
       </div>
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">Cloud & Hosting</div></div>
         <div class="sk-bar"><div class="skf skf-c" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">Microsoft Azure</div><div class="sk-tg">AWS</div><div class="sk-tg">Google Cloud</div><div class="sk-tg">Firebase</div><div class="sk-tg">Hostinger</div><div class="sk-tg">cPanel</div></div>
+        <div class="sk-tags2"><div class="sk-tg">Microsoft Azure</div><div class="sk-tg">AWS</div><div class="sk-tg">Google Cloud</div><div class="sk-tg">Firebase</div><div class="sk-tg">Hostinger</div><div class="sk-tg">cPanel</div><div class="sk-tg">Hosting Migration</div><div class="sk-tg">Domain Management</div></div>
       </div>
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">Software Development</div></div>
         <div class="sk-bar"><div class="skf skf-c" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">iOS (Swift)</div><div class="sk-tg">Android (Kotlin, Java)</div><div class="sk-tg">Python</div><div class="sk-tg">Django</div><div class="sk-tg">JavaScript</div><div class="sk-tg">Git</div><div class="sk-tg">Stripe</div><div class="sk-tg">SQL Server</div></div>
+        <div class="sk-tags2"><div class="sk-tg">iOS (Swift)</div><div class="sk-tg">Android (Kotlin, Java)</div><div class="sk-tg">Python</div><div class="sk-tg">Django</div><div class="sk-tg">JavaScript</div><div class="sk-tg">HTML &amp; CSS</div><div class="sk-tg">WordPress</div><div class="sk-tg">Git &amp; Bitbucket</div><div class="sk-tg">BrowserStack</div><div class="sk-tg">Webhooks</div><div class="sk-tg">Stripe</div><div class="sk-tg">SQL Server (SSMS, Profiler)</div></div>
       </div>
     </div>
     <div class="sk-col pr pr-d2">
@@ -597,22 +609,22 @@
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">ERP, POS & CRM</div></div>
         <div class="sk-bar"><div class="skf skf-o" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">Odoo</div><div class="sk-tg">Zoho CRM</div><div class="sk-tg">CleanCloud POS</div><div class="sk-tg">QuickBill</div><div class="sk-tg">Tally</div><div class="sk-tg">Reelo</div></div>
+        <div class="sk-tags2"><div class="sk-tg">Odoo</div><div class="sk-tg">Zoho CRM</div><div class="sk-tg">CleanCloud POS</div><div class="sk-tg">QuickBill</div><div class="sk-tg">Tally</div><div class="sk-tg">PagarBook</div><div class="sk-tg">Reelo</div><div class="sk-tg">Bill Free Labs</div></div>
       </div>
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">Digital Marketing & Analytics</div></div>
         <div class="sk-bar"><div class="skf skf-o" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">Meta Ads</div><div class="sk-tg">Google Ads</div><div class="sk-tg">TikTok Ads</div><div class="sk-tg">Apple Search Ads</div><div class="sk-tg">AppsFlyer</div><div class="sk-tg">Microsoft Clarity</div><div class="sk-tg">Looker Studio</div><div class="sk-tg">SEO</div></div>
+        <div class="sk-tags2"><div class="sk-tg">Meta Ads</div><div class="sk-tg">Google Ads</div><div class="sk-tg">TikTok Ads</div><div class="sk-tg">Apple Search Ads</div><div class="sk-tg">AppsFlyer</div><div class="sk-tg">Microsoft Clarity</div><div class="sk-tg">Google Analytics</div><div class="sk-tg">Search Console</div><div class="sk-tg">Looker Studio</div><div class="sk-tg">Porter Metrics</div><div class="sk-tg">DoubleTick</div><div class="sk-tg">SEO</div></div>
       </div>
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">AI & Creative Tools</div></div>
         <div class="sk-bar"><div class="skf skf-o" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">Higgsfield</div><div class="sk-tg">Prompt Engineering</div><div class="sk-tg">AI Video</div><div class="sk-tg">Photoshop</div><div class="sk-tg">Illustrator</div><div class="sk-tg">After Effects</div><div class="sk-tg">Premiere</div></div>
+        <div class="sk-tags2"><div class="sk-tg">Higgsfield (Seedance, Kling, GPT Image, FLUX)</div><div class="sk-tg">Prompt Engineering</div><div class="sk-tg">AI Video</div><div class="sk-tg">Photoshop</div><div class="sk-tg">Illustrator</div><div class="sk-tg">After Effects</div><div class="sk-tg">Premiere</div></div>
       </div>
       <div class="sk-item">
         <div class="sk-top"><div class="sk-nm">Productivity</div></div>
         <div class="sk-bar"><div class="skf skf-o" data-w="100"></div></div>
-        <div class="sk-tags2"><div class="sk-tg">Microsoft Office</div><div class="sk-tg">Microsoft Teams</div><div class="sk-tg">Zoom</div><div class="sk-tg">Google Meet</div></div>
+        <div class="sk-tags2"><div class="sk-tg">Microsoft Office (Word, Excel, PowerPoint, Outlook)</div><div class="sk-tg">Microsoft Teams</div><div class="sk-tg">Zoom</div><div class="sk-tg">Google Meet</div><div class="sk-tg">Zigjo</div></div>
       </div>
     </div>
     <div class="sk-col pr pr-d3">
@@ -624,7 +636,7 @@
           <div class="sp">Vendor Management</div>
           <div class="sp">Process Improvement</div>
           <div class="sp">Time Management</div>
-          <div class="sp">Adaptability</div>
+          <div class="sp">Communication</div>
           <div class="sp">Data Analysis</div>
           <div class="sp">Technical Support</div>
           <div class="sp">User Training</div>
@@ -637,6 +649,13 @@
           <div class="sp">Tamil <span style="color:var(--dim2)">(Native)</span></div>
           <div class="sp">Malayalam <span style="color:var(--c1)">(Fluent)</span></div>
           <div class="sp">Arabic <span style="color:var(--dim2)">(Basic)</span></div>
+        </div>
+      </div>
+      <div class="sk-ct" style="margin-top: 2rem;">Certifications</div>
+      <div class="soft-s" style="padding:0;">
+        <div class="soft-grid">
+          <div class="sp">Junior Python Developer</div>
+          <div class="sp">Digital Media &amp; Office Tools</div>
         </div>
       </div>
     </div>
@@ -652,11 +671,11 @@
   <div class="pj-grid">
     <div class="pj-c pr pr-d1">
       <div class="pc-n">01</div>
-      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">24/7 coverage · faster replies</span></div>
+      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">Ordering on WhatsApp</span></div>
       <div class="pc-cat">Automation</div>
-      <div class="pc-nm">24/7 WhatsApp Chatbot</div>
-      <div class="pc-ds">Built from scratch at Laundrybox — no template. Designed the conversation flows around real customer behaviour so it handles bookings and support around the clock (100+ daily interactions), significantly cutting response times. Built on DoubleTick with Meta Flow automation.</div>
-      <div class="pc-tgs"><div class="pc-tg">DoubleTick</div><div class="pc-tg">Meta Flow</div><div class="pc-tg">Automation</div></div>
+      <div class="pc-nm">WhatsApp Ordering Chatbots</div>
+      <div class="pc-ds">Managed the WhatsApp chatbot flows for customer ordering at Laundrybox in DoubleTick Bot Studio, plus the Azure middleware that connects the ordering bots and both apps to CleanCloud POS. DoubleTick leads flow via webhooks into Google Sheets for daily reporting.</div>
+      <div class="pc-tgs"><div class="pc-tg">DoubleTick</div><div class="pc-tg">Bot Studio</div><div class="pc-tg">Webhooks</div></div>
     </div>
     <div class="pj-c pr pr-d2">
       <div class="pc-n">02</div>
@@ -668,35 +687,35 @@
     </div>
     <div class="pj-c pr pr-d3">
       <div class="pc-n">03</div>
-      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">15% efficiency gain</span></div>
+      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">25% less downtime</span></div>
       <div class="pc-cat">Infrastructure</div>
-      <div class="pc-nm">Enterprise Infrastructure Upgrade</div>
-      <div class="pc-ds">Spearheaded a comprehensive overhaul of IT infrastructure across multiple locations — re-architecting network topology, upgrading server hardware, and integrating cloud services to improve scalability and reduce cost of ownership.</div>
-      <div class="pc-tgs"><div class="pc-tg">AWS</div><div class="pc-tg">Networking</div><div class="pc-tg">Server Admin</div></div>
+      <div class="pc-nm">Multi-Site Infrastructure Upgrade</div>
+      <div class="pc-ds">Led system upgrades for 10+ locations across Kerala and Bangalore, reducing downtime by 25% — upgrading the IT infrastructure to integrated services to improve scalability and reduce costs, and optimising network speed and reliability.</div>
+      <div class="pc-tgs"><div class="pc-tg">System Upgrades</div><div class="pc-tg">Networking</div><div class="pc-tg">Servers</div></div>
     </div>
     <div class="pj-c pr pr-d2">
       <div class="pc-n">04</div>
-      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">Zero critical breaches</span></div>
+      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">Data &amp; systems protected</span></div>
       <div class="pc-cat">Security</div>
-      <div class="pc-nm">Cybersecurity Enhancement Program</div>
-      <div class="pc-ds">Deployed a layered security framework — implementing endpoint protection, firewall rules, VPN configuration, and encryption policies. Conducted staff awareness training and established incident response procedures.</div>
-      <div class="pc-tgs"><div class="pc-tg">Firewall</div><div class="pc-tg">VPN</div><div class="pc-tg">Encryption</div></div>
+      <div class="pc-nm">Network Security &amp; Backup</div>
+      <div class="pc-ds">Implemented and monitored security protocols across multi-branch operations — firewalls, antivirus software and encryption — to protect data and systems from cyber threats, and managed data backup and disaster recovery plans for business continuity.</div>
+      <div class="pc-tgs"><div class="pc-tg">Firewall</div><div class="pc-tg">Antivirus</div><div class="pc-tg">Encryption</div></div>
     </div>
     <div class="pj-c pr pr-d3">
       <div class="pc-n">05</div>
-      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">3 brands unified</span></div>
+      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">50+ trained · +30% adoption</span></div>
       <div class="pc-cat">ERP</div>
-      <div class="pc-nm">End-to-End ERP Integration</div>
-      <div class="pc-ds">Led the full lifecycle Odoo ERP rollout across multiple brands — scoping requirements, managing data migration, building custom modules, training 50+ employees, and post-go-live hypercare. Delivered ahead of schedule.</div>
-      <div class="pc-tgs"><div class="pc-tg">Odoo</div><div class="pc-tg">SQL</div><div class="pc-tg">Migration</div></div>
+      <div class="pc-nm">ERP Integration</div>
+      <div class="pc-ds">Managed the integration of a new ERP system with the finance and operations teams, including data migration, then trained 50+ employees on ERP systems — improving adoption rates by 30% — and kept detailed IT process and configuration records.</div>
+      <div class="pc-tgs"><div class="pc-tg">ERP</div><div class="pc-tg">Data Migration</div><div class="pc-tg">Training</div></div>
     </div>
     <div class="pj-c pr pr-d4">
       <div class="pc-n">06</div>
-      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">+20% conv · +35% reach</span></div>
+      <div class="pc-outcome"><span class="pc-oc-label">Outcome</span><span class="pc-oc-val">+20% conv · +35% engagement</span></div>
       <div class="pc-cat">Marketing & CRM</div>
-      <div class="pc-nm">CRM & Digital Marketing Overhaul</div>
-      <div class="pc-ds">Implemented Reelo CRM for structured lead tracking and designed a suite of digital campaigns across social and email channels. Built analytics dashboards to measure ROI and continuously optimise campaign performance.</div>
-      <div class="pc-tgs"><div class="pc-tg">Reelo CRM</div><div class="pc-tg">Adobe</div><div class="pc-tg">Analytics</div></div>
+      <div class="pc-nm">CRM &amp; Digital Marketing</div>
+      <div class="pc-ds">Implemented a new CRM system that improved lead tracking and conversion rates by 20%, and played a key role in digital marketing campaigns that increased online engagement by 35%.</div>
+      <div class="pc-tgs"><div class="pc-tg">CRM</div><div class="pc-tg">Lead Tracking</div><div class="pc-tg">Campaigns</div></div>
     </div>
   </div>
 </div>
@@ -709,10 +728,10 @@
     <a href="mailto:mohamedyasief@gmail.com" class="ac-cta">Discuss a Project →</a>
   </div>
   <div class="ac-r pr pr-d2">
-    <div class="ac-item"><div class="ac-num anc"><span class="cn" data-n="20">0</span>%</div><div class="ac-txt"><strong>CRM Lead Conversion Uplift</strong><p>Implemented a structured CRM system that improved lead tracking workflows and directly increased conversion rates by 20% across sales teams.</p></div></div>
-    <div class="ac-item"><div class="ac-num ano"><span class="cn" data-n="35">0</span>%</div><div class="ac-txt"><strong>Online Engagement Increase</strong><p>Designed and executed targeted digital marketing campaigns that grew audience engagement by 35% across social and email platforms.</p></div></div>
-    <div class="ac-item"><div class="ac-num ang"><span class="cn" data-n="15">0</span>%</div><div class="ac-txt"><strong>IT Process Efficiency Gain</strong><p>Streamlined core IT operations, workflows, and vendor management, yielding a 15% improvement in departmental efficiency.</p></div></div>
-    <div class="ac-item"><div class="ac-num anp"><span class="cn" data-n="99">0</span>%</div><div class="ac-txt"><strong>System Uptime Maintained</strong><p>Consistently maintained 99%+ uptime across all managed infrastructure including ERP systems, networks, and IoT locker fleets.</p></div></div>
+    <div class="ac-item"><div class="ac-num anc"><span class="cn" data-n="20">0</span>%</div><div class="ac-txt"><strong>CRM Lead Conversion Uplift</strong><p>Implemented a new CRM system that improved lead tracking and raised conversion rates by 20%.</p></div></div>
+    <div class="ac-item"><div class="ac-num ano"><span class="cn" data-n="35">0</span>%</div><div class="ac-txt"><strong>Online Engagement Increase</strong><p>Played a key role in digital marketing campaigns that increased online engagement by 35% across the three brands.</p></div></div>
+    <div class="ac-item"><div class="ac-num ang"><span class="cn" data-n="15">0</span>%</div><div class="ac-txt"><strong>IT Process Efficiency Gain</strong><p>Streamlined IT and implemented process improvements, yielding a 15% increase in overall efficiency.</p></div></div>
+    <div class="ac-item"><div class="ac-num anp"><span class="cn" data-n="25">0</span>%</div><div class="ac-txt"><strong>Downtime Reduced</strong><p>Led system upgrades for 10+ locations, reducing downtime by 25% while optimising network speed and reliability.</p></div></div>
   </div>
 </div>
 
@@ -760,19 +779,23 @@
 
     <section class="story-sec">
       <h3>The pivot</h3>
-      <p>Bachelor of Technology in <strong>Mechanical Engineering</strong> — PRIST College of Engineering (2021–2024). The jump from mechanical to IT wasn't the obvious path, and that's the point: every part of my technical skillset was built the hard way — deploying real ERP systems, running production IoT networks, and shipping automation — not from a CS syllabus. Learning velocity over credentials.</p>
+      <p>Bachelor of Technology in <strong>Mechanical Engineering</strong> — PRIST College of Engineering, Chennai (2021–2024). The jump from mechanical to IT wasn't the obvious path, and that's the point: every part of my technical skillset was built the hard way — integrating a real ERP system, launching two production apps, running production IoT networks, and shipping automation — not from a CS syllabus. Learning velocity over credentials.</p>
     </section>
 
     <section class="story-sec">
       <h3>The journey</h3>
       <ol class="story-timeline">
         <li>
+          <div class="stl-when">2015 · Kerala, India</div>
+          <div class="stl-what"><strong>Higher Secondary Schooling</strong> — M.V.H.S.S Arumanoor, Kerala Board of Public Examination.</div>
+        </li>
+        <li>
           <div class="stl-when">2021 – 2024 · India</div>
-          <div class="stl-what"><strong>B.Tech, Mechanical Engineering</strong> — PRIST College of Engineering. Studied mechanical while teaching myself IT hands-on.</div>
+          <div class="stl-what"><strong>B.Tech, Mechanical Engineering</strong> — PRIST College of Engineering, Chennai. Studied mechanical while teaching myself IT hands-on.</div>
         </li>
         <li>
           <div class="stl-when">Feb 2021 – Mar 2025 · Kerala &amp; Bangalore, India</div>
-          <div class="stl-what"><strong>IT Administrator — The Muffin House · Yumm Bites · MFoods.</strong> Ran IT for three F&amp;B brands: Odoo ERP rollout (50+ staff trained), Reelo CRM (+20% lead conversion), a from-scratch cybersecurity framework (zero breaches), and digital campaigns (+35% engagement) at 99%+ uptime.</div>
+          <div class="stl-what"><strong>IT Administrator — The Muffin House · Yumm Bites · Mfoods.</strong> Ran IT for three food-service brands across 10+ locations: system upgrades (25% less downtime), a new ERP integration (50+ employees trained, +30% adoption), a new CRM (+20% lead conversion), network security, and digital campaigns (+35% engagement).</div>
         </li>
         <li>
           <div class="stl-when">May 2025 – Present · Dubai, UAE</div>
@@ -793,15 +816,15 @@
     </section>
 
     <section class="story-sec">
-      <h3>Not your average office IT</h3>
+      <h3>Day-to-day IT, and beyond</h3>
       <div class="story-vs">
         <div class="vs-col vs-them">
-          <div class="vs-hd">Typical office IT</div>
+          <div class="vs-hd">Day-to-day IT</div>
           <ul><li>Helpdesk &amp; password resets</li><li>Printers &amp; desktop support</li><li>Active Directory upkeep</li><li>Break/fix, reactive</li></ul>
         </div>
         <div class="vs-col vs-me">
-          <div class="vs-hd">My scope</div>
-          <ul><li>IoT device fleets across buildings</li><li>Full ERP lifecycle: deploy → train → optimise</li><li>Security framework built from scratch (0 breaches)</li><li>Automation &amp; custom chatbots — proactive</li><li>Digital marketing &amp; CRM that moved revenue (+20% / +35%)</li></ul>
+          <div class="vs-hd">Plus what I build</div>
+          <ul><li>IoT device fleets across buildings</li><li>ERP integration: data migration → training → +30% adoption</li><li>Firewalls, antivirus, encryption, backup &amp; DR</li><li>Middleware, webhooks &amp; reporting automation</li><li>CRM &amp; digital marketing (+20% conversion / +35% engagement)</li></ul>
         </div>
       </div>
     </section>
@@ -837,7 +860,7 @@
         <text class="ab-tier" x="40" y="40">EDGE · DEVICES</text>
         <rect class="ab-box ab-node" data-node="lockers" tabindex="0" role="button" aria-label="Smart Lockers details" x="40" y="52" width="220" height="72" rx="10"/><text class="ab-lbl" x="56" y="82">Smart Lockers</text><text class="ab-sub" x="56" y="104">100+ · firmware · 24/7 sync</text>
         <rect class="ab-box ab-node" data-node="cctv" tabindex="0" role="button" aria-label="CCTV details" x="300" y="52" width="200" height="72" rx="10"/><text class="ab-lbl" x="316" y="82">CCTV</text><text class="ab-sub" x="316" y="104">cameras · remote monitor</text>
-        <rect class="ab-box ab-node" data-node="pabx" tabindex="0" role="button" aria-label="Yeastar PABX details" x="540" y="52" width="240" height="72" rx="10"/><text class="ab-lbl" x="556" y="82">Yeastar PABX</text><text class="ab-sub" x="556" y="104">IP telephony · support</text>
+        <rect class="ab-box ab-node" data-node="pabx" tabindex="0" role="button" aria-label="Yeastar PBX details" x="540" y="52" width="240" height="72" rx="10"/><text class="ab-lbl" x="556" y="82">Yeastar PBX</text><text class="ab-sub" x="556" y="104">Zoho CRM · call tracking</text>
         <!-- CONNECTIVITY -->
         <text class="ab-tier" x="40" y="164">CONNECTIVITY</text>
         <rect class="ab-box ab-node" data-node="gateway" tabindex="0" role="button" aria-label="IoT Gateway details" x="40" y="176" width="350" height="72" rx="10"/><text class="ab-lbl" x="56" y="206">IoT Gateway</text><text class="ab-sub" x="56" y="228">secure device connectivity</text>
@@ -848,9 +871,9 @@
         <rect class="ab-box ab-cloud ab-node" data-node="cloud" tabindex="0" role="button" aria-label="Cloud platform details" x="460" y="300" width="320" height="72" rx="10"/><text class="ab-lbl" x="476" y="330">AWS · Azure · Firebase</text><text class="ab-sub" x="476" y="352">compute · storage · realtime DB</text>
         <!-- INTERFACES -->
         <text class="ab-tier" x="40" y="412">CUSTOMER INTERFACES</text>
-        <rect class="ab-box ab-node" data-node="app" tabindex="0" role="button" aria-label="Customer App details" x="40" y="424" width="220" height="72" rx="10"/><text class="ab-lbl" x="56" y="454">Customer App</text><text class="ab-sub" x="56" y="476">bookings · payments</text>
-        <rect class="ab-box ab-node" data-node="whatsapp" tabindex="0" role="button" aria-label="WhatsApp Bot details" x="300" y="424" width="240" height="72" rx="10"/><text class="ab-lbl" x="316" y="454">WhatsApp Bot</text><text class="ab-sub" x="316" y="476">DoubleTick + Meta Flow</text>
-        <rect class="ab-box ab-node" data-node="quickbill" tabindex="0" role="button" aria-label="QuickBill details" x="580" y="424" width="200" height="72" rx="10"/><text class="ab-lbl" x="596" y="454">QuickBill</text><text class="ab-sub" x="596" y="476">billing · ERP</text>
+        <rect class="ab-box ab-node" data-node="app" tabindex="0" role="button" aria-label="Customer Apps details" x="40" y="424" width="220" height="72" rx="10"/><text class="ab-lbl" x="56" y="454">Customer Apps</text><text class="ab-sub" x="56" y="476">iOS + Android · Stripe</text>
+        <rect class="ab-box ab-node" data-node="whatsapp" tabindex="0" role="button" aria-label="WhatsApp Bots details" x="300" y="424" width="240" height="72" rx="10"/><text class="ab-lbl" x="316" y="454">WhatsApp Bots</text><text class="ab-sub" x="316" y="476">DoubleTick Bot Studio</text>
+        <rect class="ab-box ab-node" data-node="cleancloud" tabindex="0" role="button" aria-label="CleanCloud POS details" x="580" y="424" width="200" height="72" rx="10"/><text class="ab-lbl" x="596" y="454">CleanCloud POS</text><text class="ab-sub" x="596" y="476">orders · B2B price lists</text>
         <!-- flow arrows (central spine) -->
         <path class="ab-arr" d="M410,124 L410,174" marker-end="url(#ab-ah)"/>
         <path class="ab-arr" d="M410,248 L410,298" marker-end="url(#ab-ah)"/>
@@ -921,7 +944,7 @@
       </div>
       <div class="calc-out">
         <div class="calc-cell"><div class="n c3" id="cd-lost">—</div><div class="l">revenue lost / year at current uptime</div></div>
-        <div class="calc-cell"><div class="n c4" id="cd-saved">—</div><div class="l">saved / year at my delivered 99.7%</div></div>
+        <div class="calc-cell"><div class="n c4" id="cd-saved">—</div><div class="l">saved / year at a 99.7% target</div></div>
       </div>
       <p class="calc-note">Illustrative: assumes revenue scales with availability. Real impact varies by business.</p>
     </section>
@@ -958,20 +981,20 @@
         <div class="faq-a">I'm an IT Administrator, System Administrator and Software Engineer based in Dubai. In practice I keep business systems running end-to-end — infrastructure, networks, security and user support — and build what the business needs on top of them: two customer apps for iOS and Android, integrations between systems, and automated reporting.</div>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">Which ERP platforms do you specialise in?</summary>
-        <div class="faq-a">Primarily Odoo and Zoho — configuration, module setup, workflow automation, third-party integrations and ongoing administration. My focus is making ERP actually reduce manual work rather than add to it.</div>
+        <summary class="faq-q">Which ERP, POS and CRM platforms have you worked with?</summary>
+        <div class="faq-a">Odoo, Zoho CRM, CleanCloud POS, QuickBill, Tally, PagarBook, Reelo and Bill Free Labs. I managed the integration of a new ERP system with finance and operations, including data migration, and trained 50+ employees — lifting adoption by 30%.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What's your cloud &amp; infrastructure background?</summary>
-        <div class="faq-a">AWS, network administration, and IoT device fleets across hybrid on-prem/cloud setups — plus the monitoring and uptime engineering that keeps them reliable. Network topology, provisioning and incident response are day-to-day work for me.</div>
+        <div class="faq-a">Microsoft Azure, AWS, Google Cloud Platform and Firebase, plus Hostinger and cPanel hosting, hosting migration and domain management. On site: servers, LAN configuration, firewalls, Hikvision CCTV, a Yeastar IP PBX and IoT device fleets across multi-branch operations.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">How do you approach cybersecurity?</summary>
-        <div class="faq-a">Defensive-first and practical: least-privilege access, timely patching, tested backups and disaster recovery, monitoring, and user awareness. The goal is resilience — systems that keep running and recover fast when something goes wrong.</div>
+        <div class="faq-a">Practical and layered: firewalls, antivirus software and encryption, implemented and monitored; org-wide Google Workspace security and user accounts; and data backup and disaster recovery plans for business continuity. The goal is resilience — systems that keep running and recover fast when something goes wrong.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What results have you delivered?</summary>
-        <div class="faq-a">99.7% uptime across the environments I run, meaningful reductions in manual effort through ERP automation, and consolidated IT operations across multiple brands under one smart-tech umbrella.</div>
+        <div class="faq-a">Two production customer apps built and launched single-handedly; downtime cut 25% across 10+ locations; ERP adoption up 30% with 50+ employees trained; CRM lead conversion up 20%, online engagement up 35% and a 15% gain in overall efficiency.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">What languages do you speak?</summary>
@@ -979,7 +1002,7 @@
       </details>
       <details class="faq-item">
         <summary class="faq-q">What makes you different from other IT admins?</summary>
-        <div class="faq-a">I pair hands-on systems administration with real ERP depth and marketing/analytics literacy — so I connect IT to business outcomes, not just keep the lights on. I'm as comfortable in a server console as I am mapping a workflow to what the business actually needs.</div>
+        <div class="faq-a">I pair hands-on systems administration with real software delivery (two production apps for iOS and Android) and marketing/analytics literacy — so I connect IT to business outcomes, not just keep the lights on. I'm as comfortable in a server console as I am mapping a workflow to what the business actually needs.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">How do I get your résumé or start a conversation?</summary>
@@ -1062,7 +1085,7 @@
     <button class="modal-close" type="button" aria-label="Close">&#10005;</button>
     <div class="modal-eyebrow">// Live demo · simulated telemetry</div>
     <h2 id="noc-modal-title" class="modal-title">Network Operations Center</h2>
-    <p class="arch-intro">A live-updating view of the monitoring I run day-to-day — service health, latency and incident flow. Figures here are simulated for demonstration.</p>
+    <p class="arch-intro">A live-updating demo of service monitoring — service health, latency and incident flow. Figures here are simulated for demonstration.</p>
     <div class="noc-grid">
       <div class="noc-services" id="noc-services"></div>
       <div class="noc-side">
@@ -1190,13 +1213,13 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "What exactly do you do?", "acceptedAnswer": { "@type": "Answer", "text": "I'm an IT Administrator, System Administrator and Software Engineer based in Dubai. In practice I keep business systems running end-to-end — infrastructure, networks, security and user support — and build what the business needs on top of them: two customer apps for iOS and Android, integrations between systems, and automated reporting." } },
-    { "@type": "Question", "name": "Which ERP platforms do you specialise in?", "acceptedAnswer": { "@type": "Answer", "text": "Primarily Odoo and Zoho — configuration, module setup, workflow automation, third-party integrations and ongoing administration. My focus is making ERP actually reduce manual work rather than add to it." } },
-    { "@type": "Question", "name": "What's your cloud and infrastructure background?", "acceptedAnswer": { "@type": "Answer", "text": "AWS, network administration, and IoT device fleets across hybrid on-prem/cloud setups — plus the monitoring and uptime engineering that keeps them reliable. Network topology, provisioning and incident response are day-to-day work for me." } },
-    { "@type": "Question", "name": "How do you approach cybersecurity?", "acceptedAnswer": { "@type": "Answer", "text": "Defensive-first and practical: least-privilege access, timely patching, tested backups and disaster recovery, monitoring, and user awareness. The goal is resilience — systems that keep running and recover fast when something goes wrong." } },
-    { "@type": "Question", "name": "What results have you delivered?", "acceptedAnswer": { "@type": "Answer", "text": "99.7% uptime across the environments I run, meaningful reductions in manual effort through ERP automation, and consolidated IT operations across multiple brands under one smart-tech umbrella." } },
+    { "@type": "Question", "name": "Which ERP, POS and CRM platforms have you worked with?", "acceptedAnswer": { "@type": "Answer", "text": "Odoo, Zoho CRM, CleanCloud POS, QuickBill, Tally, PagarBook, Reelo and Bill Free Labs. I managed the integration of a new ERP system with finance and operations, including data migration, and trained 50+ employees — lifting adoption by 30%." } },
+    { "@type": "Question", "name": "What's your cloud & infrastructure background?", "acceptedAnswer": { "@type": "Answer", "text": "Microsoft Azure, AWS, Google Cloud Platform and Firebase, plus Hostinger and cPanel hosting, hosting migration and domain management. On site: servers, LAN configuration, firewalls, Hikvision CCTV, a Yeastar IP PBX and IoT device fleets across multi-branch operations." } },
+    { "@type": "Question", "name": "How do you approach cybersecurity?", "acceptedAnswer": { "@type": "Answer", "text": "Practical and layered: firewalls, antivirus software and encryption, implemented and monitored; org-wide Google Workspace security and user accounts; and data backup and disaster recovery plans for business continuity. The goal is resilience — systems that keep running and recover fast when something goes wrong." } },
+    { "@type": "Question", "name": "What results have you delivered?", "acceptedAnswer": { "@type": "Answer", "text": "Two production customer apps built and launched single-handedly; downtime cut 25% across 10+ locations; ERP adoption up 30% with 50+ employees trained; CRM lead conversion up 20%, online engagement up 35% and a 15% gain in overall efficiency." } },
     { "@type": "Question", "name": "What languages do you speak?", "acceptedAnswer": { "@type": "Answer", "text": "English, Tamil, Malayalam and Arabic — useful across Dubai's multinational teams and vendor relationships." } },
-    { "@type": "Question", "name": "What makes you different from other IT admins?", "acceptedAnswer": { "@type": "Answer", "text": "I pair hands-on systems administration with real ERP depth and marketing/analytics literacy — so I connect IT to business outcomes, not just keep the lights on." } },
-    { "@type": "Question", "name": "How do I get your résumé or start a conversation?", "acceptedAnswer": { "@type": "Answer", "text": "The résumé is a click away (the download button, or the Résumé shortcut if you've installed this as an app), and the fastest path is email or LinkedIn on the Contact section. For specifics like availability, work authorisation and notice period, just reach out." } }
+    { "@type": "Question", "name": "What makes you different from other IT admins?", "acceptedAnswer": { "@type": "Answer", "text": "I pair hands-on systems administration with real software delivery (two production apps for iOS and Android) and marketing/analytics literacy — so I connect IT to business outcomes, not just keep the lights on. I'm as comfortable in a server console as I am mapping a workflow to what the business actually needs." } },
+    { "@type": "Question", "name": "How do I get your résumé or start a conversation?", "acceptedAnswer": { "@type": "Answer", "text": "The résumé is a click away (the download button, or the “Résumé” shortcut if you've installed this as an app), and the fastest path is email or LinkedIn on the Contact section. For specifics like availability, work authorisation and notice period, just reach out — I'm happy to share directly." } }
   ]
 }
 </script>

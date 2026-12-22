@@ -239,6 +239,14 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 #p0{background:var(--bg);}
 #heroNetCanvas{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;}
 #heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+/* Phone-only helpers for the particle name (see the phone layout below) */
+#heroTouch,#heroHint{display:none;}
+/* The name as plain text, in the particle name's place, when the particles cannot be drawn
+   (no WebGL, or the browser took the drawing context away): heroNameAnimation.js sets the class. */
+.h-plain-name{display:none;position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);z-index:1;margin:0;pointer-events:none;white-space:nowrap;
+  font-family:'Outfit',sans-serif;font-weight:400;font-size:9.6vw;line-height:1.04;text-transform:uppercase;color:var(--c1);text-shadow:0 0 30px rgba(var(--c1-rgb),.4);}
+#p0.hero-no-particles .h-plain-name{display:block;}
+#p0.hero-no-particles #heroCanvas{visibility:hidden!important;}
 .h-ov{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(var(--ov),0),rgba(var(--ov),.75)); pointer-events:none;}
 .h-scan{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 4px);pointer-events:none;}
 .hc {
@@ -296,6 +304,7 @@ body[data-theme='daylight'] #p-threejs #webgl-canvas {
 @keyframes scP{0%,100%{width:60px}50%{width:90px}}
 @keyframes sR{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 @keyframes fI{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes hintSwipe{0%,100%{transform:translateX(-.28rem);opacity:.5}50%{transform:translateX(.28rem);opacity:1}}
 
 /* ═══ P1 ABOUT ═══ */
 #p1{background:var(--s1);display:grid;grid-template-columns:1fr 1fr;}
@@ -865,6 +874,10 @@ body.game-fs #theme-toggle,
     transition: all 0.3s ease;
 }
 .btn-nt:hover { color: var(--bg); background: var(--c1); }
+/* Score screen: play again, or leave the game (and full screen) */
+.game-over-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.btn-nt-quiet { border-color: rgba(var(--c1-rgb), .4); color: var(--w); }
+.btn-nt-quiet:hover { color: var(--bg); background: var(--dim); }
 .final-score { font-family: 'JetBrains Mono', monospace; font-size: 4rem; font-weight: 800; color: var(--c1); }
 .high-score { font-size: 1.2rem; color: var(--c4); }
 .hidden { display: none !important; }
@@ -1854,9 +1867,21 @@ body[data-theme='daylight'] #p0 .h-ov{
   .badge .bn{font-size:.8rem;}
   .badge:hover,.dt:hover{transform:none!important;}
   .bi{width:30px;height:30px;flex-shrink:0;}
-  /* If the particle name cannot render (no WebGL float textures), close the gap */
-  #p0.hero-no-particles{justify-content:center!important;gap:1.2rem!important;}
-  #p0.hero-no-particles .h-badges{margin-top:0!important;}
+  /* The name's touch band and its one-time hint (heroNameAnimation.js sets top and height).
+     pan-y: a sideways drag is the name's; an up/down flick still scrolls the page. */
+  #heroTouch{display:block;position:absolute;left:0;right:0;top:0;height:0;z-index:2;touch-action:pan-y;
+    -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  #heroHint{display:flex;justify-content:center;position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none;
+    opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease;}
+  #heroHint.on{opacity:1;transform:none;}
+  #heroHint span{display:inline-flex;align-items:center;gap:.55rem;padding:.36rem .8rem;border-radius:999px;
+    font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+    background:rgba(var(--ov),.55);border:1px solid rgba(var(--c1-rgb),.2);}
+  #heroHint i{width:.42rem;height:.42rem;border-radius:50%;background:var(--c1);box-shadow:0 0 8px rgba(var(--c1-rgb),.8);animation:hintSwipe 1.8s ease-in-out infinite;}
+  body.ar #heroHint span{letter-spacing:0;font-size:.72rem;}
+  #p0.hero-no-particles #heroTouch,#p0.hero-no-particles #heroHint{display:none;}
+  /* Without the particles the name is plain text in the same spot, under the card */
+  .h-plain-name{position:relative;left:auto;top:auto;transform:none;z-index:2;margin:1.5rem 0 0;font-size:min(18.4vw,7rem);line-height:1.08;}
 
   /* ── Shared section rhythm ── */
   .ex-hd,.sk-hd,#p4 .sk-hd,.pj-hd{padding:2.9rem var(--mx) 1rem;flex-direction:column;align-items:flex-start;gap:.35rem;flex-shrink:0;}

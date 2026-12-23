@@ -1141,7 +1141,7 @@
     });
     vids.forEach(function (v) {
       if (v === best) {
-        if (doc.hidden || (FUN.calm.on && !v.__funManual)) { if (!v.paused) v.pause(); return; }
+        if (doc.hidden) { if (!v.paused) v.pause(); return; }   /* clips play in calm mode too: he wants them always on */
         if (v.paused && !v.__funStopped) arrive(v);
       } else if (v.__funArriving && now - v.__funArriving < 2000) {
         /* a tap just sent the page here: it is still scrolling into view, so let it play on */
@@ -1203,7 +1203,7 @@
     play: safePlay,
     /* Called inside the tap that sends the page to this clip, so the browser lets it play with sound. */
     arrive: function (video) {
-      if (!video || held || FUN.calm.on || vids.indexOf(video) === -1) return;
+      if (!video || held || vids.indexOf(video) === -1) return;
       touched = true;
       vids.forEach(function (v) { if (v !== video) { if (!v.paused) v.pause(); v.muted = true; } });
       video.__funStopped = false;

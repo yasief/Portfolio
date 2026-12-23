@@ -20,7 +20,7 @@
     site: {
       name: 'Press Enter',
       tagline: 'Same guy. Same karak. 12 crazy worlds.',
-      url: 'https://yasief.github.io/Portfolio/Instagram/',
+      url: 'https://mohamedyasief.com/Instagram/',
       instagram: 'yasief_yc',
       portfolio: '../'
     },

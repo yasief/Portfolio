@@ -1,0 +1,5 @@
+# Short links for the fun page. Redirects here are case-sensitive, so /Instagram/ itself never loops.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/fun/?$ /Instagram/
+  RedirectMatch 301 ^/instagram(/.*)?$ /Instagram$1
+</IfModule>

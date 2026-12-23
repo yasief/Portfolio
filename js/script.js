@@ -1468,7 +1468,7 @@ window.toast=toast;
   function saveVCard(){
     const v=['BEGIN:VCARD','VERSION:3.0','N:;Mohamed Yasief;;;','FN:Mohamed Yasief','NICKNAME:Yasief',
       'TITLE:IT Administrator | System Administrator | Software Engineer','TEL;TYPE=CELL:+971503593856',
-      'EMAIL:mohamedyasief@gmail.com','URL:https://yasief.github.io/Portfolio/',
+      'EMAIL:mohamedyasief@gmail.com','URL:https://mohamedyasief.com/',
       'URL:https://linkedin.com/in/yasief','ADR;TYPE=WORK:;;Dubai;;;;UAE','END:VCARD'].join('\r\n');
     const blob=new Blob([v],{type:'text/vcard'});
     const url=URL.createObjectURL(blob);
@@ -2092,7 +2092,7 @@ function onModalToggle(id,onOpen,onClose){
     {nm:'Lint',log:['eslint . --max-warnings 0','0 problems']},
     {nm:'Test',log:['running 42 unit tests','42 passed, 0 failed']},
     {nm:'Build',log:['minify + fingerprint assets','bundle 1.2 MB gzipped']},
-    {nm:'Deploy',log:['publishing to GitHub Pages','live → yasief.github.io']}
+    {nm:'Deploy',log:['deploying to Hostinger','live → mohamedyasief.com']}
   ];
   const stagesEl=document.getElementById('cicd-stages');
   const logEl=document.getElementById('cicd-log');

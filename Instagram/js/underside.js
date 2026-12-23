@@ -4,7 +4,7 @@
                     background: assets/video/me-wave.mp4 holds the picture in its top half and a
                     black-and-white cut-out mask in its bottom half, and a small WebGL canvas puts
                     the two together (this works in every browser, iPhones included). It plays,
-                    looping, while the card is on screen. In calm mode, without WebGL, or before the
+                    looping, while the card is on screen (calm mode too). Without WebGL, or before the
                     clip is ready, the still picture under it shows instead. */
 (function () {
   'use strict';
@@ -96,7 +96,7 @@
       if (!ready) { ready = true; box.classList.add('is-live'); }
       if (running()) raf = requestAnimationFrame(draw);
     }
-    function running() { return inView && !broken && !FUN.calm.on && !doc.hidden; }
+    function running() { return inView && !broken && !doc.hidden; }   /* runs in calm mode too */
     function go() {
       if (!running()) { stop(); return; }
       if (!video && !setup()) { broken = true; return; }

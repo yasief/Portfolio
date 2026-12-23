@@ -6,6 +6,7 @@
      FUN.util        small helpers (qs, qsa, el, clamp, trapFocus, lockScroll ...)
      FUN.store       localStorage that never throws (private mode and file:// can refuse it)
      FUN.bus         on / off / emit
+     FUN.welcome     is the "Tap to start" card still up? (welcome.js) and: run this once it has gone
      FUN.toast       a short line (above the dock, or along the top on phones); FUN.announce for screen readers only
      FUN.calm        reduced motion (follows the device setting)
      FUN.setUniverse re-inks the background with one universe's colours
@@ -24,7 +25,9 @@
      'seen'      {id, count, total}       'complete'  {}
      'video'     the <video> now playing, or null            'sound'  {on, video}
      'layer'     name while a layer is open, null when it closes
-     'reveal'    id of a stop that was just un-hidden (universe 13) */
+     'reveal'    id of a stop that was just un-hidden (universe 13)
+     'welcome'   the visitor tapped the "Tap to start" card: the page is theirs now
+     'gesture'   sent from inside every real tap, click and key press (true when it is a click) */
 (function () {
   'use strict';
   var FUN = (window.FUN = window.FUN || {});
@@ -196,6 +199,19 @@
       (listeners[name] || []).slice().forEach(function (fn) {
         try { fn(data); } catch (err) { if (window.console) console.error(err); }
       });
+    }
+  };
+
+  /* ---------- the "Tap to start" card (welcome.js) ----------
+     index.html puts the class on <html> before the first paint, and welcome.js takes it off when the
+     visitor taps the card. Until then the page is covered: nothing counts as the visitor moving it,
+     and whatever is meant to be seen (the hello line, a clip) waits. */
+  FUN.welcome = {
+    open: function () { return root.classList.contains('is-welcome'); },
+    /* run fn once the card has gone; at once when it is not there */
+    after: function (fn) {
+      if (!FUN.welcome.open()) { fn(); return; }
+      var off = FUN.bus.on('welcome', function () { off(); fn(); });
     }
   };
 
@@ -930,11 +946,13 @@
          not a scroll, and so is Space on a button: a quick second press must still know that a scroll
          of ours is moving. A finger that moves is a scroll wherever it started. */
       function within(e, sel) { var t = e.target; return !!(t && t.closest && t.closest(sel)); }
-      window.addEventListener('wheel', function () { touched = true; unlock(); }, { passive: true });
-      window.addEventListener('touchstart', function (e) { if (within(e, '#dock')) return; touched = true; unlock(); }, { passive: true });
-      window.addEventListener('touchmove', function () { touched = true; unlock(); }, { passive: true });
+      /* None of it counts under the "Tap to start" card: the page cannot move there. */
+      var covered = FUN.welcome.open;
+      window.addEventListener('wheel', function () { if (covered()) return; touched = true; unlock(); }, { passive: true });
+      window.addEventListener('touchstart', function (e) { if (covered() || within(e, '#dock')) return; touched = true; unlock(); }, { passive: true });
+      window.addEventListener('touchmove', function () { if (covered()) return; touched = true; unlock(); }, { passive: true });
       window.addEventListener('keydown', function (e) {
-        if (!/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) return;
+        if (covered() || !/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) return;
         if (e.key === ' ' && within(e, 'button, input, select, textarea, [role="button"], [role="switch"]')) return;
         touched = true; unlock();
       }, true);
@@ -948,22 +966,21 @@
       collect();
       var u = FUN.route.current(), copy = FUN.data.copy;
       var before = FUN.store.get('visited', false);
+      var carded = FUN.welcome.open();                    // the "Tap to start" card is up: the hello line waits for it to go
       if (u) {
         if (u.secret) FUN.nav.reveal(u.id);
+        var again = function () { if (!touched && !FUN.layer.isOpen()) FUN.nav.go(u.id, { instant: true, by: 'link' }); };
         FUN.nav.go(u.id, { instant: true, by: 'link' });
-        if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
-          doc.fonts.ready.then(function () { if (!touched && !FUN.layer.isOpen()) FUN.nav.go(u.id, { instant: true, by: 'link' }); });
-        }
+        if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(again);
         /* when loading ends the browser makes its own jump to the element with that id: put ours back */
-        if (doc.readyState !== 'complete') {
-          window.addEventListener('load', function () {
-            setTimeout(function () { if (!touched && !FUN.layer.isOpen()) FUN.nav.go(u.id, { instant: true, by: 'link' }); }, 0);
-          });
-        }
-        setTimeout(function () { if (!FUN.layer.isOpen()) FUN.toast(FUN.fmt(before && copy.arrivedBack ? copy.arrivedBack : copy.arrived, { n: u.n })); }, 600);
+        if (doc.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(again, 0); });
+        FUN.welcome.after(function () {
+          if (carded) again();                            // a desktop's scroll bar comes back with the page, and things move a few pixels
+          setTimeout(function () { if (!FUN.layer.isOpen()) FUN.toast(FUN.fmt(before && copy.arrivedBack ? copy.arrivedBack : copy.arrived, { n: u.n })); }, 600);
+        });
       } else {
         setCurrent(Math.max(0, measure()), { instant: true, by: 'load', force: true, keepHash: true });
-        if (before) setTimeout(function () { if (!FUN.layer.isOpen()) FUN.toast(copy.welcomeBack); }, 900);
+        if (before) FUN.welcome.after(function () { setTimeout(function () { if (!FUN.layer.isOpen()) FUN.toast(copy.welcomeBack); }, carded ? 700 : 900); });
       }
       FUN.store.set('visited', true);
     },
@@ -1107,6 +1124,8 @@
        - some phones (Low Power Mode, data saver) will not start a clip by themselves at all.
          That clip shows "Tap to play", and the next tap anywhere starts it.
      So the page always tries with sound first and carries on silent when the browser says no.
+     The "Tap to start" card (welcome.js) is there to make that first tap happen before anything
+     plays: the clips wait under it, and the tap that closes it frees every one of them.
      Each time a clip becomes the one on screen it starts again from the beginning. The mute key
      lasts for this visit only: a saved "sound off" would silence every later visit. */
   var vids = [], ratios = typeof WeakMap === 'function' ? new WeakMap() : null, io = null, held = null;
@@ -1121,7 +1140,7 @@
   function tell(v, on, blocked) { FUN.bus.emit('sound', { on: !!on, video: v || null, blocked: !!blocked }); }
   /* the browser will not give this clip its sound yet: it carries on silent and asks for a tap */
   function silence(v) {
-    v.__funFree = false;                                  // the next tap frees it again
+    v.__funFree = 0;                                      // the next tap frees it again
     v.muted = true;
     tell(v, false, true);
   }
@@ -1203,18 +1222,22 @@
     var ua = navigator.userActivation;
     return !ua || ua.isActive;
   }
-  /* a clip that was touched inside a tap may play with sound from then on (what an iPhone asks for) */
-  function freeClip(v) {
-    if (v.__funFree || !v.paused) return;                 // a playing clip is looked after by wake()
-    v.__funFree = true;
+  /* a clip that was touched inside a tap may play with sound from then on (what an iPhone asks for).
+     __funFree: 0 not yet, 1 touched at a finger lifting or a key press, 2 touched at a click. A click
+     is the surest tap there is, so a clip first touched at one of the others is touched once more
+     at the first click. */
+  function freeClip(v, sure) {
+    var level = sure ? 2 : 1;
+    if (!v.paused || (v.__funFree || 0) >= level) return; // a playing clip is looked after by wake()
+    v.__funFree = level;
     if (!v.muted) return;
     try { v.muted = false; v.muted = true; } catch (e) { /* fine */ }
   }
-  function freeAll() {
+  function freeAll(sure) {
     tapped = true;
-    touched = true;                                       // the visitor has taken over (FUN.nav.arrive)
-    vids.forEach(freeClip);
-    FUN.bus.emit('gesture');                              // the see-through clips take the same chance (underside.js)
+    if (!FUN.welcome.open()) touched = true;              // the visitor has taken over (FUN.nav.arrive); the tap on the start card is not that
+    vids.forEach(function (v) { freeClip(v, sure); });
+    FUN.bus.emit('gesture', !!sure);                      // the see-through clips take the same chance (underside.js)
   }
   /* the clip on screen gets its sound, or starts if the browser had refused to start it */
   function wake() {
@@ -1225,13 +1248,13 @@
     if (v.paused) {
       v.__funStuck = false;
       v.__funTries = 0;
-      v.__funFree = true;
+      v.__funFree = 2;
       v.muted = !on;
       safePlay(v);
       tell(v, on);
     } else if (v.muted && on) {
       v.__funTries = 0;
-      v.__funFree = true;
+      v.__funFree = 2;
       v.muted = false;
       tell(v, true);
     }
@@ -1258,12 +1281,24 @@
     freeAll();
     if (!onControl(e)) wake();                            // a key, a link or the clip itself acts in its own click, which comes next
   }, { capture: true, passive: true });
+  /* does this key press do its own work, which then gives the sound? Enter is the Next key (the next
+     clip gets the sound), Space presses the key or clip that has focus, and M is the mute key while
+     the clip on screen has focus (media.js). Any other key wakes the clip on screen, also while a
+     key has focus: after the start card the Next key has it. */
+  function ownKey(e) {
+    var k = e.key, t = e.target;
+    if (k === 'Enter') return true;
+    if (k === ' ' || k === 'Spacebar') return onControl(e);
+    if (k !== 'm' && k !== 'M') return false;
+    var v = FUN.media.best, f = v && v.closest ? v.closest('.frame') : null;
+    return !!(f && t && f.contains(t));
+  }
   doc.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || !real(e)) return;
     freeAll();
-    if (e.key !== 'Enter' && !onControl(e)) wake();       // Enter is the Next key: the next clip gets the sound
+    if (!ownKey(e)) wake();
   }, true);
-  doc.addEventListener('click', function (e) { if (e.isTrusted !== false) freeAll(); }, true);
+  doc.addEventListener('click', function (e) { if (e.isTrusted !== false) freeAll(true); }, true);
   /* after the click has done its own work (the mute key, a pause, the Next key): if a clip is still
      on screen and silent, this click gives it its sound too */
   doc.addEventListener('click', function (e) { if (e.isTrusted !== false) wake(); });
@@ -1307,7 +1342,7 @@
       vids.forEach(function (v) { if (v !== video) letGo(v); });
       video.__funStopped = false;
       video.__funArriving = Date.now();
-      video.__funFree = true;
+      video.__funFree = 2;
       arrive(video);
       setTimeout(pick, 2100);                             // once it has had time to arrive, the usual rule decides again
     },
@@ -1324,7 +1359,7 @@
       video.__funWant = true;
       video.__funStuck = false;
       video.__funTries = 0;
-      video.__funFree = true;
+      video.__funFree = 2;
       video.muted = FUN.state.soundWanted === false;
       safePlay(video);
     },
@@ -1336,7 +1371,7 @@
       vids.forEach(function (v) { if (v !== video) v.muted = true; });
       if (video) {
         video.muted = !on;
-        if (on) { video.__funFree = true; video.__funTries = 0; }
+        if (on) { video.__funFree = 2; video.__funTries = 0; }
         if (video.paused && !video.__funStopped) { video.__funWant = true; video.__funStuck = false; safePlay(video); }
       }
       tell(video, on);

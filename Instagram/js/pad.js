@@ -143,7 +143,7 @@
         if (timers[id] || FUN.progress.has(id)) return;
         timers[id] = setTimeout(function () {
           timers[id] = 0;
-          if (FUN.layer.isOpen() || doc.hidden) { arm(id); return; }      // covered or in the background: not seen yet
+          if (FUN.layer.isOpen() || doc.hidden || FUN.welcome.open()) { arm(id); return; }      // covered or in the background: not seen yet
           FUN.progress.mark(id);
           if (io && frames[id]) io.unobserve(frames[id]);
         }, SEE_MS);

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var FUN = window.FUN, doc = document;
-  var ORDER = ['hero', 'dock', 'media', 'pad', 'underside', 'trailer', 'launch'];
+  var ORDER = ['hero', 'dock', 'media', 'pad', 'underside', 'trailer', 'launch', 'welcome'];
 
   function boot() {
     FUN.hydrate();

@@ -35,6 +35,7 @@
       });
     });
     setTimeout(measure, 1400);                             // after they have slapped down
+    FUN.bus.on('welcome', function () { setTimeout(measure, 1400); });   // they slap down again once the "Tap to start" card goes
     window.addEventListener('resize', util.debounce(measure, 200), { passive: true });
     hero.addEventListener('pointermove', move, { passive: true });
     hero.addEventListener('pointerleave', reset, { passive: true });

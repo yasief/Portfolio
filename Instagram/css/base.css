@@ -580,6 +580,79 @@ html.is-calm *:not(.calm-ok), html.is-calm *:not(.calm-ok)::before, html.is-calm
 }
 
 @media print {
-  .bg, .dock, .toasts, .skip { display: none !important; }
+  .bg, .dock, .toasts, .skip, .welcome { display: none !important; }
+  html.is-welcome { overflow: visible; }
 }
+
+/* ---------- the "Tap to start" card (welcome.js) ----------
+   The first thing on every visit, there from the first paint (index.html puts is-welcome on <html>).
+   Browsers keep a page silent until the visitor taps it: this card is that tap. Until then the page
+   behind cannot scroll and is covered whole, in its own colours. */
+html.is-welcome { overflow: hidden; }
+.welcome {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;     /* spelled out: an old iPhone does not know "inset" */
+  z-index: 95;                              /* above everything: toasts (70), the skip link (90) */
+  display: grid;
+  place-items: center;
+  padding: calc(24px + var(--safe-t)) 24px calc(24px + var(--safe-b));
+  background:
+    radial-gradient(120% 90% at 15% 0%, var(--g0), transparent 62%),
+    radial-gradient(90% 70% at 100% 100%, var(--g2), transparent 58%),
+    var(--g1);
+  cursor: pointer;                          /* a tap anywhere on it counts, on iPhones too */
+  touch-action: pinch-zoom;                 /* a finger cannot drag the page behind it */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s linear;
+}
+/* while it fades it still takes taps: the second tap of a double tap must not land on the page behind */
+.welcome.is-leaving { opacity: 0; }
+.welcome:focus { outline: none; }
+html:not(.is-welcome) .welcome:not(.is-leaving) { display: none; }
+.welcome__card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 380px);
+  padding: 30px 24px 28px;
+  border-radius: 28px;
+  background: var(--milk);
+  text-align: center;
+  box-shadow: 0 0 0 1px rgba(21, 18, 15, 0.08), 0 30px 60px -24px rgba(60, 24, 8, 0.6);
+  animation: welcome-in 0.5s var(--ease-pop) both;
+}
+@keyframes welcome-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
+.welcome__face { width: 112px; height: 112px; border-radius: 50%; pointer-events: none; }   /* not to be dragged or long-pressed */
+.welcome__title { margin-top: 4px; font: 850 clamp(1.75rem, 8vw, 2.25rem)/1 var(--display); font-stretch: 105%; }
+.welcome__sub { color: var(--brew); font-weight: 600; text-wrap: balance; }   /* two even lines, never one word left over */
+.welcome__go { width: 100%; height: 64px; margin-top: 10px; animation: dock-pulse 1.4s var(--ease-out) 0.8s infinite; }
+.welcome__go .key__top { gap: 12px; }
+.welcome__go .key__legend { font-size: 1.375rem; }
+html.is-calm .welcome__card, html.is-calm .welcome__go { animation: none; }
+/* a phone on its side: the card lies down too (his face on the left), so the button is never cut off */
+@media (max-height: 520px) {
+  .welcome { padding: calc(12px + var(--safe-t)) 20px calc(12px + var(--safe-b)); }
+  .welcome__card {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    gap: 6px 20px;
+    width: min(100%, 540px);
+    padding: 18px 22px;
+    text-align: left;
+  }
+  .welcome__face { grid-row: 1 / span 3; width: 96px; height: 96px; }
+  .welcome__title { margin-top: 0; font-size: clamp(1.375rem, 4.6vw, 1.75rem); }
+  .welcome__go { height: 52px; margin-top: 6px; }
+}
+@media (max-height: 520px) and (max-width: 480px) {
+  .welcome__face { width: 64px; height: 64px; }
+  .welcome__card { gap: 4px 14px; padding: 14px 16px; }
+}
+/* what plays once when the page opens (the hero's stickers landing, the Next key's pulse) waits
+   for the card to go, so the visitor sees it */
+html.is-welcome .hero__st, html.is-welcome .dock__enter, html.is-welcome .dock__enter::after { animation: none; }
 

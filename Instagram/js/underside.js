@@ -27,7 +27,7 @@
   }
   function startWave(box) {
     var src = box.getAttribute('data-wave');
-    var canvas = null, gl = null, tex = null, video = null, inView = false, ready = false, raf = 0, broken = false, freed = false, covered = false;
+    var canvas = null, gl = null, tex = null, video = null, inView = false, ready = false, raf = 0, broken = false, freed = 0, covered = false;
 
     /* the source clip: made when the box first comes near the screen, or at the visitor's first tap */
     function makeVideo() {
@@ -102,7 +102,8 @@
       if (!ready) { ready = true; box.classList.add('is-live'); }
       if (running()) raf = requestAnimationFrame(draw);
     }
-    function running() { return inView && !broken && !doc.hidden && !covered; }   /* runs in calm mode too; rests under a full-screen layer */
+    /* runs in calm mode too; rests under a full-screen layer and under the "Tap to start" card */
+    function running() { return inView && !broken && !doc.hidden && !covered && !(FUN.welcome && FUN.welcome.open()); }
     function go() {
       if (!running()) { stop(); return; }
       if (!gl && !setup()) { broken = true; return; }
@@ -126,16 +127,19 @@
     }
     FUN.bus.on('calm', go);
     FUN.bus.on('layer', function (name) { covered = !!name; if (covered) stop(); else go(); });
+    FUN.bus.on('welcome', function () { go(); });   /* the start card has gone (this is still inside its tap) */
     doc.addEventListener('visibilitychange', go);
     /* A phone that will not start a clip by itself (Low Power Mode, data saver) lets one play once it
        was touched inside a real tap. core.js sends "gesture" from inside every tap, click and key
        press: the clip is made and touched then, even while the card is still further down the page,
-       so it can start by itself when the page gets there. */
-    FUN.bus.on('gesture', function () {
+       so it can start by itself when the page gets there. A click is the surest tap, so a clip first
+       touched at a finger lifting or a key press is touched once more at the first click. */
+    FUN.bus.on('gesture', function (sure) {
       if (broken) return;
       makeVideo();
-      if (!freed && video.paused) { try { video.muted = false; video.muted = true; } catch (e) { /* fine */ } }
-      freed = true;
+      var level = sure ? 2 : 1;
+      if (freed < level && video.paused) { try { video.muted = false; video.muted = true; } catch (e) { /* fine */ } }
+      if (freed < level) freed = level;
       if (video.paused && running()) go();
     });
   }

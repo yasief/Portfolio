@@ -225,11 +225,11 @@ const AR = {
   'WhatsApp Ordering Chatbots': 'روبوتات الطلب عبر واتساب',
   'Managed the WhatsApp chatbot flows for customer ordering at Laundrybox in DoubleTick Bot Studio, plus the Azure middleware that connects the ordering bots and both apps to CleanCloud POS. DoubleTick leads flow via webhooks into Google Sheets for daily reporting.':
     'أدرتُ مسارات روبوتات واتساب لطلبات العملاء في Laundrybox عبر DoubleTick Bot Studio، إضافةً إلى النظام الوسيط على Azure الذي يربط روبوتات الطلب والتطبيقين بـ CleanCloud POS. وتنتقل بيانات العملاء المحتملين من DoubleTick عبر webhooks إلى Google Sheets لإعداد التقارير اليومية.',
-  'Order accuracy transformed': 'نقلة في دقة الطلبات',
-  'IoT & Ops': 'إنترنت الأشياء والتشغيل',
-  'Heat Seal Garment Tracking': 'تتبّع الملابس بملصقات حرارية',
-  'Solved a real operational problem at Laundrybox — garments getting mixed up or lost. Every item now gets a heat-seal label tracked through every stage: wash, dry, fold, delivery. A cross-functional rollout across operations, customer service, and IT that transformed accuracy.':
-    'حلَّ مشكلة تشغيلية حقيقية في Laundrybox — اختلاط الملابس أو ضياعها. أصبحت كل قطعة تحمل ملصقًا حراريًا يُتتبع عبر كل مرحلة: الغسل والتجفيف والطي والتسليم. تطبيق شامل شمل التشغيل وخدمة العملاء وتقنية المعلومات، وأحدث نقلة في الدقة.',
+  '2 apps live · iOS + Android': 'تطبيقان يعملان · iOS و Android',
+  'Mobile Apps': 'تطبيقات الهاتف',
+  'Laundrybox & Diva Laundry Apps': 'تطبيقا Laundrybox و Diva Laundry',
+  'Built and launched the Laundrybox customer app for iOS and Android from scratch, live since August 2026, then the Diva Laundry app from the same codebase, live since October 2026. Both take Stripe payments and track orders, connect to CleanCloud POS through the Azure middleware, and are tested on BrowserStack before every release.':
+    'بنيتُ تطبيق Laundrybox للعملاء على iOS و Android من الصفر وأطلقته، ويعمل منذ أغسطس ٢٠٢٦، ثم تطبيق Diva Laundry من الشيفرة نفسها، ويعمل منذ أكتوبر ٢٠٢٦. يقبل التطبيقان الدفع عبر Stripe ويتتبعان الطلبات، ويرتبطان بـ CleanCloud POS عبر النظام الوسيط على Azure، ويُختبران على BrowserStack قبل كل إصدار.',
   'Process Design': 'تصميم العمليات',
   'Tracking': 'التتبّع',
   '25% less downtime': 'توقف أقل بنسبة ٢٥٪',

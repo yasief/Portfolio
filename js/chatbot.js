@@ -306,14 +306,14 @@ const INTENTS = [
     keywords: ['whatsapp chatbot', 'chatbot', 'bot', 'doubletick', 'whatsapp bot'],
     match: q => /\b(chatbot|whatsapp (bot|chatbot|chat)|bot|doubletick|messaging bot|ai bot|24.?7 bot)\b/.test(q),
     respond: () => `At Laundrybox Yasief manages the **WhatsApp chatbot flows for customer ordering**, built in DoubleTick Bot Studio. Behind them he manages the Azure middleware that connects the ordering bots and both customer apps to CleanCloud POS, and he tracks DoubleTick leads via webhooks into Google Sheets for daily reporting.`,
-    suggestions: ['Heat Seal label system', 'All projects', 'Current job', 'Key achievements'],
+    suggestions: ['Customer apps', 'All projects', 'Current job', 'Key achievements'],
   },
 
-  // Heat Seal
+  // Customer apps
   {
-    keywords: ['heat seal', 'heat seal label system', 'garment tracking', 'label system', 'garment label'],
-    match: q => /\b(heat seal|garment track|label system|garment label|heat seal label)\b/.test(q),
-    respond: () => `The Heat Seal Label System is something Yasief implemented at Laundrybox to solve a real operational problem — garments getting mixed up or lost in the process. Every item that comes in now gets a heat seal label, and it's tracked through every stage: wash, dry, fold, delivery. It transformed accuracy and completely changed how departments communicate about orders. It was a cross-functional rollout involving operations, customer service, and IT — the kind of project that looks simple but requires careful coordination to actually work.`,
+    keywords: ['customer apps', 'laundrybox app', 'diva laundry app', 'both apps', 'app store', 'play store'],
+    match: q => /\b(customer apps?|laundrybox app|diva (laundry )?app|both apps|two apps|the apps?|app store|play store)\b/.test(q),
+    respond: () => `Yasief built and launched both customer apps single-handedly, for **iOS and Android**:\n\n• **Laundrybox app** — built from scratch, live since August 2026\n• **Diva Laundry app** — built from the same codebase, live since October 2026\n\nBoth take **Stripe** payments and track orders, connect to CleanCloud POS through the Azure middleware he manages, and are tested on BrowserStack before every release.`,
     suggestions: ['WhatsApp chatbot', 'All projects', 'Current job', 'Contact Yasief'],
   },
 
@@ -435,7 +435,7 @@ const INTENTS = [
     intentType: 'achievements',
     keywords: ['key achievements', 'achievements', 'accomplishments', 'results', 'impact'],
     match: q => /\b(key achievements|achievements|accomplish|result|outcome|impact|success|milestone|what did he|deliver|numbers)\b/.test(q),
-    respond: () => `The numbers that stand out from his career:\n\n• Built and launched **two production customer apps** (iOS and Android) single-handedly\n• Implemented the **Heat Seal garment tracking system**\n• **25%** less downtime across 10+ locations\n• **+30%** ERP adoption, 50+ employees trained\n• **+20%** CRM lead conversion\n• **+35%** online engagement\n• **+15%** overall efficiency`,
+    respond: () => `The numbers that stand out from his career:\n\n• Built and launched **two production customer apps** (iOS and Android) single-handedly\n• **25%** less downtime across 10+ locations\n• **+30%** ERP adoption, 50+ employees trained\n• **+20%** CRM lead conversion\n• **+35%** online engagement\n• **+15%** overall efficiency`,
     suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Contact Yasief', 'Previous job'],
   },
 
@@ -443,8 +443,8 @@ const INTENTS = [
   {
     keywords: ['all projects', 'projects', 'portfolio', 'what has he built', 'key projects'],
     match: q => /\b(all projects|projects|portfolio|built|created|implement|launch|deploy|key projects|what has he (done|built)|worked on)\b/.test(q),
-    respond: () => `His key projects:\n\n**01 · WhatsApp Ordering Chatbots** — flows managed in DoubleTick Bot Studio for customer ordering\n**02 · Heat Seal Label System** — garment tracking that transformed Laundrybox operations\n**03 · Multi-Site Infrastructure Upgrade** — 10+ locations, 25% less downtime\n**04 · Network Security & Backup** — firewalls, antivirus, encryption, DR\n**05 · ERP Integration** — 50+ trained, +30% adoption\n**06 · CRM & Digital Marketing** — +20% conversion, +35% engagement\n\nAlongside these he built and launched the **Laundrybox and Diva Laundry customer apps** (iOS and Android).`,
-    suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Heat Seal label system', 'Key achievements'],
+    respond: () => `His key projects:\n\n**01 · WhatsApp Ordering Chatbots** — flows managed in DoubleTick Bot Studio for customer ordering\n**02 · Laundrybox & Diva Laundry Apps** — iOS and Android, built single-handedly, live since August and October 2026\n**03 · Multi-Site Infrastructure Upgrade** — 10+ locations, 25% less downtime\n**04 · Network Security & Backup** — firewalls, antivirus, encryption, DR\n**05 · ERP Integration** — 50+ trained, +30% adoption\n**06 · CRM & Digital Marketing** — +20% conversion, +35% engagement`,
+    suggestions: ['WhatsApp chatbot', 'ERP expertise', 'Customer apps', 'Key achievements'],
   },
 
   // Education

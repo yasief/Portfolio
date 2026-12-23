@@ -3,7 +3,8 @@
      playing      core.js (FUN.media) plays the clip on screen, looping, from the start each time it
                   arrives, with sound once the visitor has tapped anything on the page.
      sound key    one small round key at each clip's lower right: sound on or off for every clip.
-                  While the browser still holds sound back it reads "Tap for sound".
+     tap for sound  while a clip plays silent (browsers allow no sound before the visitor's first
+                  tap), a big "Tap for sound" button sits in its middle; any tap on the page works.
      tap          a tap or click on the clip pauses it; another plays it again. A big play sign
                   shows while it is paused. Space or Enter does the same when the clip has focus.
      resting      the background stops drawing while a clip covers 70% of the screen, and on a phone
@@ -51,7 +52,10 @@
         flag(it.frame, 'is-playing', playing);
         flag(it.frame, 'is-sound', sound);
         flag(it.frame, 'is-paused', !playing && !!it.started);
-        flag(it.snd, 'is-ask', waiting && playing);
+        /* a big "Tap for sound" button in the middle of the clip while it plays silent but the
+           visitor has not turned sound off (browsers keep every page silent until its first tap) */
+        flag(it.frame, 'is-silent', playing && !sound && FUN.state.soundWanted !== false);
+        flag(it.snd, 'is-ask', false);
         setText(it.sndText, waiting ? copy.soundTap : sound ? copy.soundOff : copy.soundOn);
       }
       function renderAll() { items.forEach(render); }
@@ -91,6 +95,11 @@
           title ? util.el('span', { class: 'sr-only', text: ': ' + title }) : null
         ]);
         var sign = util.el('span', { class: 'frame__playsign', 'aria-hidden': 'true', html: ICON_PLAY });
+        var tap = util.el('button', { class: 'frame__soundtap', type: 'button' }, [
+          util.el('span', { class: 'frame__soundtap-icon', html: ICON_ON }),
+          util.el('span', { text: copy.soundTap }),
+          title ? util.el('span', { class: 'sr-only', text: ': ' + title }) : null
+        ]);
         var it = { video: video, frame: frame, universe: u, snd: snd, sndText: sndText, started: false };
 
         snd.addEventListener('click', function () { toggleSound(video); });
@@ -101,12 +110,19 @@
           togglePlay(video);
         });
         sign.addEventListener('click', function () { togglePlay(video); });
+        tap.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (FUN.layer.isOpen()) return;
+          if (video.paused) FUN.media.start(video);
+          FUN.media.setSound(video, true);
+        });
         ['play', 'playing', 'pause', 'ended', 'emptied', 'volumechange'].forEach(function (type) {
           video.addEventListener(type, function () { if (type === 'playing') it.started = true; render(it); syncLeak(); });
         });
 
         frame.classList.add('frame--video');
         frame.appendChild(sign);
+        frame.appendChild(tap);
         frame.appendChild(snd);
         items.push(it);
         if (posterIo) posterIo.observe(video); else givePoster(video);

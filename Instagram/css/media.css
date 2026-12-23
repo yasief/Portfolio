@@ -65,6 +65,35 @@ html.is-calm .snd.is-ask { animation: none; }
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
 }
 .frame.is-paused .frame__playsign { display: grid; }
+/* ---------- playing silent: a big "Tap for sound" button in the middle ---------- */
+.frame__soundtap {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 800 1.125rem/1 var(--text, inherit);
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 10px 26px -8px rgba(16, 13, 11, 0.6), 0 0 0 3px rgba(255, 255, 255, 0.45);
+  animation: soundtap 1.6s ease-in-out infinite;
+  touch-action: manipulation;
+}
+.frame__soundtap-icon { display: grid; color: #D9381E; }
+.frame__soundtap .snd__icon { display: block !important; width: 24px; height: 24px; }
+.frame.is-silent .frame__soundtap { display: inline-flex; }
+@keyframes soundtap { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 45% { transform: translate(-50%, -50%) scale(1.06); } }
+html.is-calm .frame__soundtap { animation: none; }
+.frame__soundtap:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .frame--video video:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--milk), 0 0 0 10px var(--saffron); }
 
 @media (min-width: 900px) {

@@ -1,0 +1,110 @@
+/* dock.css
+   The bar at the bottom of the screen: [All] [Next 3/12], and on wide screens one more button,
+   Play all 12. The hint bubble sits above Next. Its height is --dock-h and the room it takes is
+   --dock-total (both in base.css); it never moves. */
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--dock-gap) + var(--safe-b));
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+  width: min(100% - 20px, 440px);
+  height: var(--dock-h);
+  padding: 6px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(21, 18, 15, 0.08), 0 18px 36px -14px rgba(40, 16, 6, 0.55);
+  transform: translateX(-50%);
+}
+.dock > .key, .dock > .keycap { width: 100%; height: 100%; }
+.dock .keycap { --r: 18px; background: #F4EEE4; box-shadow: none; }
+.dock .keycap:hover { transform: none; background: #ECE3D5; box-shadow: none; }
+.dock .keycap__top { min-height: 0; padding: 0 6px; font-size: 1rem; }
+.dock__run { display: none; }
+
+/* [All]: four little squares above the word */
+.dock__pad .keycap__top { flex-direction: column; gap: 3px; }
+.dock__grid { flex: none; }
+.dock__lbl { font-size: 0.8125rem; font-weight: 750; line-height: 1; }
+
+/* Next */
+.dock__enter .key__legend { font-size: 1.3125rem; }
+.key__count {
+  padding: 5px 8px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: var(--fs-small);
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.dock__enter::after {                       /* a soft ring that pulses once when the page opens */
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--saffron);
+  border-radius: 22px;
+  opacity: 0;
+  pointer-events: none;
+  animation: dock-halo 1s var(--ease-out) 1.15s 1 both;
+}
+.dock__enter { animation: dock-pulse 0.7s var(--ease-out) 1.15s 1 both; }
+@keyframes dock-pulse { 0% { transform: scale(1); } 30% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes dock-halo {
+  0% { opacity: 0; transform: scale(0.97); }
+  25% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(1.08, 1.4); }
+}
+
+/* the hint above the key */
+.dock__hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 13px);
+  padding: 8px 14px 7px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--milk);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.2s linear, transform 0.25s var(--ease-out);
+}
+.dock__hint::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 100%;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+.dock.no-hint .dock__hint { opacity: 0; transform: translateX(-50%) translateY(6px); }
+
+/* very narrow phones (320 px): a slimmer All, so Next and its count stay on one line */
+@media (max-width: 349px) {
+  .dock { grid-template-columns: 56px minmax(0, 1fr); gap: 6px; }
+  .dock__enter .key__top { gap: 6px; padding: 0 8px; }
+  .dock__enter .key__legend { font-size: 1.125rem; }
+}
+
+@media (min-width: 900px) {
+  .dock {
+    grid-template-columns: 84px minmax(0, 1fr) 190px;
+    gap: 8px;
+    width: min(100% - 40px, 640px);
+    padding: 7px;
+    border-radius: 26px;
+  }
+  .dock__run { display: block; }
+  .dock .keycap__top { font-size: 1.0625rem; }
+  .dock__lbl { font-size: 0.875rem; }
+  .dock__enter .key__legend { font-size: 1.5rem; }
+}

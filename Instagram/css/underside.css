@@ -1,0 +1,101 @@
+/* underside.css
+   "About me": one cream card. He sits on its top edge with his legs hanging over it, sipping
+   karak and waving (underside.js draws the clip; the still picture shows until it plays).
+   Then a few friendly lines and the Follow button.
+   "See you soon": the last two big buttons, stacked on phones, one row on wide screens. */
+
+/* ---------- the card ---------- */
+.underside { position: relative; }
+.underside__plate {
+  --me-h: 244px;                                /* his height; 62% of it is above the card's edge */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: min(100% - 24px, 640px);
+  margin: calc(var(--me-h) * 0.62 - 14px) auto 0;   /* 8 px between the heading and his head */
+  padding: 24px 18px 26px;
+}
+/* the clip's box: a little wider than him, so the waving hand has room on the right */
+.underside__me {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--me-h) * -0.6030);             /* the underside of his thighs rests on the card's top edge (row 346 of 562) */
+  right: calc(8px - var(--me-h) * 0.0436);
+  height: calc(var(--me-h) * 0.9794);
+  aspect-ratio: 316 / 562;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* a soft shadow on the card where he sits, so he rests on it instead of floating */
+.underside__me::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  width: 70%;
+  top: 59.5%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 16, 6, 0.45), rgba(40, 16, 6, 0) 100%);
+  z-index: -1;
+}
+.underside__still, .underside__wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: drop-shadow(0 5px 5px rgba(40, 16, 6, 0.28));
+  -webkit-user-drag: none;
+}
+.underside__wave { opacity: 0; }
+[data-wave].is-live .underside__wave { opacity: 1; }
+[data-wave].is-live .underside__still { visibility: hidden; }
+
+/* the strip beside his legs: the big hello */
+.underside__head {
+  display: grid;
+  align-content: start;
+  min-height: calc(var(--me-h) * 0.38 - 16px);
+  padding-right: calc(var(--me-h) * 0.5 + 6px);
+}
+.hello__hi {
+  font: 850 clamp(1.625rem, 7.4vw, 2.5rem)/1 var(--display);
+  font-stretch: 105%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hello__text { font-size: var(--fs-body); font-weight: 520; line-height: 1.45; }
+.hello__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+/* ---------- See you soon: two big buttons ---------- */
+.bottom-row__keys {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: min(100% - 24px, 760px);
+  margin: 0 auto;
+  padding-bottom: 18px;
+}
+.bottom-row__keys > li { display: flex; min-width: 0; }
+.widekey { display: flex; flex: 1; width: 100%; min-width: 0; }
+.widekey .keycap__top {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 20px;
+  font-size: clamp(1.125rem, 5vw, 1.375rem);
+  text-align: left;
+}
+.widekey__icon { flex: none; }
+.widekey--follow { background: var(--ink); color: #fff; }
+.widekey--follow:hover { box-shadow: 0 14px 26px -12px rgba(21, 18, 15, 0.7); }
+a.widekey:not([href]) { opacity: 0.78; }
+
+@media (min-width: 900px) {
+  .underside__plate { --me-h: 340px; gap: 16px; padding: 32px 30px 34px; }
+  .underside__me { right: calc(18px - var(--me-h) * 0.0436); }
+  .bottom-row__keys { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding-bottom: 28px; }
+  .widekey .keycap__top { min-height: 92px; font-size: 1.375rem; }
+}

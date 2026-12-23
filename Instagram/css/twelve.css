@@ -1,0 +1,253 @@
+/* twelve.css
+   The twelve universes. Each is an ordinary article in normal scroll: the picture or video at full
+   size, then a printed helpdesk ticket (a stub with the number, a tear line, the ticket itself).
+   Phones: the picture runs edge to edge and the ticket overlaps its foot.
+   Wide screens: two columns that swap sides, the picture 76vh tall, a giant numeral behind the ticket. */
+
+.twelve { position: relative; }
+
+.uni { position: relative; margin: 0 0 clamp(64px, 18vw, 110px); }
+
+/* ---------- the picture frame: a fixed-shape box, so nothing shifts while it loads ---------- */
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--ph, #6b5a4c);
+}
+.frame--9x16 {
+  aspect-ratio: 9 / 16;
+  max-height: calc(100vh - var(--dock-total));
+  max-height: calc(100svh - var(--dock-total));
+}
+.frame__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--fx, 50%) var(--fy, 50%);
+}
+/* a phone on its side keeps only a band of a 9:16 clip. In 03 his head rises to about 12% of the picture
+   as he moves (data.js top, 19, is the poster's), so that clip is framed head-first there. headIn() keeps
+   reading the inline --fy (46%) on purpose, so a stop never scrolls into this frame. */
+@media (max-height: 500px) and (orientation: landscape) {
+  [data-u="u03"] .frame__media { object-position: 50% 12%; }
+}
+
+/* ---------- the ticket ---------- */
+.ticket {
+  position: relative;
+  z-index: 2;
+  margin: -34px 12px 0;
+}
+.ticket__num { display: none; }
+.ticket__sticker {
+  position: absolute;
+  z-index: 3;
+  right: -2px;
+  top: -66px;                           /* high enough to clear the TICKET 01 OF 12 line */
+  width: 104px;
+  height: 104px;
+  transform: rotate(9deg);
+}
+.ticket__stub {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 18px 9px;
+  border-radius: var(--r-plate) var(--r-plate) 11px 11px;
+}
+.ticket__big {
+  color: var(--n, var(--karak));
+  font: 900 3.5rem/0.74 var(--display);
+  font-stretch: 150%;
+  letter-spacing: -0.03em;
+}
+.ticket__meta {
+  padding-bottom: 1px;
+  color: var(--brew);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ticket__body {
+  margin-top: -1px;
+  padding: 16px 18px 20px;
+  border-top: 2px dashed rgba(90, 46, 20, 0.42);
+  border-radius: 11px 11px var(--r-plate) var(--r-plate);
+}
+.ticket__title {
+  font: 800 var(--fs-title)/0.96 var(--display);
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ticket__line {
+  margin-top: 12px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ticket .stamp { display: block; width: fit-content; margin: 20px 6px 6px auto; }
+.ticket .stamp--open { margin-top: 28px; }   /* it tilts 7deg, not 4: to go wholly under a phone's dock while the Resolution line stays in view, its high corner needs 8 px more room so the line above it stays in view */
+.ticket__more:empty, .ticket__more:has(> [hidden]) { display: none; }
+.ticket__more { margin-top: 6px; }
+.ticket__post { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+
+/* very narrow universes: phones under 350 px, and phones on their side, where the 600-899 rule below
+   keeps a universe 320 px wide. A smaller sticker, clear of the ticket line and of the clip's keys */
+@media (max-width: 349px), (min-width: 600px) and (max-width: 899px) and (max-height: 620px) {
+  .ticket__sticker { width: 80px; height: 80px; }
+}
+
+/* 600-899 wide (tablets upright, a laptop at 200% zoom, phones on their side): the phone layout, but
+   never so wide that the picture and its ticket stub stop fitting above the dock, and never narrower
+   than the narrowest phone (320 px) */
+@media (min-width: 600px) and (max-width: 899px) {
+  .uni {
+    max-width: max(320px, (100vh - var(--dock-total) - 110px) * 0.8);
+    max-width: max(320px, (100svh - var(--dock-total) - 110px) * 0.8);
+    margin-inline: auto;
+    /* the ticket title goes with the column, not the screen: at the 320 px floor it is the 320 px phone's
+       28 px. vh, not svh: a custom property has no fallback, and at the floor the two agree */
+    --fs-title: clamp(1.75rem, min(6.2vw, max(320px, (100vh - var(--dock-total) - 110px) * 0.8) * 0.0875), 3.5rem);
+  }
+}
+
+/* ---------- arrival: the ticket slides up and the stamp lands. Only once scripts are running. ---------- */
+html.is-ready:not(.is-calm) .uni:not(.is-in) .ticket { opacity: 0; transform: translateY(30px); }
+html.is-ready:not(.is-calm) .uni:not(.is-in) .stamp { opacity: 0; transform: rotate(-14deg) scale(1.8); }
+html.is-ready .uni .ticket { transition: opacity 0.35s linear, transform 0.5s var(--ease-out); }
+html.is-ready .uni.is-in .stamp { transition: opacity 0.1s linear 0.42s, transform 0.2s var(--ease-pop) 0.42s; }
+
+/* ---------- the end card ---------- */
+.endcard {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(100% - 24px, 520px);
+  margin: 0 auto;
+  padding: 0 22px 26px;
+  text-align: center;
+}
+.endcard__me { position: relative; width: auto; height: 190px; aspect-ratio: 368 / 568; margin-top: -64px; }   /* a looping clip of him sipping and raising his cup (underside.js) */
+.endcard__me .underside__still, .endcard__me .underside__wave { filter: drop-shadow(0 6px 6px rgba(40, 16, 6, 0.25)); }
+.endcard__title {
+  font: 900 clamp(2rem, 9vw, 3.25rem)/0.92 var(--display);
+  font-stretch: 130%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.endcard__line { font-weight: 560; }
+.endcard__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+/* once the handle is set, the card's Follow reads "Follow" below 620 px wide (as the top bar's does below
+   420), so the three buttons keep to one row on a small phone on its side; the full words stay for screen
+   readers (core.js writes both, base.css hides them the same way) */
+@media (max-width: 619px) {
+  .endcard .follow__short { display: inline; }
+  .endcard .follow__long {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- wide screens ---------- */
+@media (min-width: 900px) {
+  .twelve { padding-bottom: 2vh; }
+  .uni {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(40px, 7vw, 120px);
+    max-width: 1320px;
+    margin: 0 auto clamp(110px, 22vh, 220px);
+    padding: 0 var(--gutter);
+  }
+  .uni .frame {
+    justify-self: end;
+    width: min(60.8vh, 50vw - clamp(20px, 3.5vw, 60px) - var(--gutter));   /* 76vh tall, but never past the screen's gutter */
+    height: auto;
+    max-height: none;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px rgba(21, 18, 15, 0.28), 0 10px 0 -2px rgba(21, 18, 15, 0.22), 0 44px 60px -28px rgba(40, 16, 6, 0.7);
+  }
+  .uni--flip .frame { order: 2; justify-self: start; }
+  .uni .frame--9x16 { width: min(42.75vh, 50vw - clamp(20px, 3.5vw, 60px) - var(--gutter)); }
+
+  .ticket { width: min(100%, 440px); margin: 0; justify-self: start; }
+  .uni--flip .ticket { justify-self: end; }
+  .ticket__num {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: -0.05em;
+    bottom: calc(100% - 0.2em);
+    color: var(--n, var(--karak));
+    font: 900 clamp(4.5rem, 15vw, 13.5rem)/0.74 var(--display);
+    font-stretch: 150%;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .ticket__big { display: none; }
+  .ticket__stub { padding: 14px 22px 10px; }
+  .ticket__body { padding: 20px 22px 24px; }
+  .ticket__sticker { width: 164px; height: 164px; right: -74px; top: -70px; }
+  .ticket .stamp--open { margin-top: 20px; }   /* the dock is narrower than the ticket here and never hides a stamp: the extra room would only lift the ticket and its numeral */
+
+  .endcard { width: min(100% - 24px, 600px); margin-top: 6vh; padding: 0 40px 34px; }   /* all three buttons on one row */
+  .endcard__me { height: 250px; margin-top: -86px; }
+}
+
+/* narrow wide screens (small laptops, tablets on their side): the ticket fills its column, so the
+   sticker tucks in instead of hanging off the edge of the screen */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ticket__sticker { width: 132px; height: 132px; right: -30px; top: -78px; }
+}
+
+/* short wide screens (laptops with browser bars): the numeral and sticker rise above the ticket, so the
+   numeral is sized by height too, the ticket sits at the picture's foot, and the room above is part
+   of the universe, so a stop centres all of it */
+@media (min-width: 900px) and (max-height: 800px) {
+  .uni { padding-top: calc(min(15vw, 17vh) * 0.5); }
+  .ticket { align-self: end; }
+  .ticket__num { font-size: min(15vw, 17vh); }
+}
+/* shorter still: the sticker shrinks with the height, so it stays inside the room above the ticket */
+@media (min-width: 900px) and (max-height: 640px) {
+  .ticket__sticker { width: 17vh; height: 17vh; top: -6.5vh; right: -5vh; }
+}
+
+/* short phones held upright (a small phone with its browser bars): a smaller picture on the end card,
+   so the card, his head and all three buttons fit above the dock */
+@media (max-width: 599px) and (max-height: 600px) {
+  .endcard { gap: 8px; }
+  .endcard__me { height: 130px; margin-top: -44px; }
+}
+
+/* short screens on their side, and wide windows 620 px tall or less: a smaller end card, so it fits
+   above the dock with his head and all three buttons on one row */
+@media (max-height: 500px) and (orientation: landscape), (min-width: 900px) and (max-height: 620px) {
+  .endcard { width: min(100% - 24px, 600px); gap: 6px; padding-bottom: 14px; }
+  .endcard__me { height: 104px; margin-top: -24px; }
+  .endcard__title { font-size: 1.75rem; }
+}
+
+/* big screens: the picture is tall here, so the ticket grows to keep up with it */
+@media (min-width: 1600px) and (min-height: 900px) {
+  .uni { max-width: 1440px; }
+  .ticket { width: min(100%, 500px); --fs-small: 0.875rem; --fs-data: 1.0625rem; --fs-body: 1.25rem; }
+  .ticket .stamp { font-size: 1rem; }
+  .ticket__stub { padding: 16px 26px 11px; }
+  .ticket__body { padding: 24px 26px 28px; }
+}

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yasief | 12 fun worlds</title>
+<meta name="description" content="Hi, I'm Yasief. Same guy, same karak, 12 crazy worlds. Tap Next to jump in.">
+<meta name="theme-color" content="#FFF4E0">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yasief.github.io/Portfolio/Instagram/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yasief">
+<meta property="og:title" content="Hi, I'm Yasief. 12 crazy worlds, one cup of karak.">
+<meta property="og:description" content="Same guy. Same karak. 12 crazy worlds. Tap Next to jump in.">
+<meta property="og:url" content="https://yasief.github.io/Portfolio/Instagram/">
+<meta property="og:image" content="https://yasief.github.io/Portfolio/Instagram/assets/share/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A man in a black jacket sits on a giant red Enter key, holding a paper cup of karak.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.ico?v=4" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/icons/favicon-32.png?v=4" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon-48.png?v=4" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/icons/icon-192.png?v=4" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=4">
+<link rel="preload" href="assets/fonts/anybody-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/recursive-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/me-stand-800.webp" imagesrcset="assets/img/me-stand-800.webp 268w, assets/img/me-stand-1600.webp 536w" imagesizes="(min-width: 900px) 27vh, 16vh" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/hero.css?v=3">
+<link rel="stylesheet" href="css/dock.css?v=3">
+<link rel="stylesheet" href="css/twelve.css?v=3">
+<link rel="stylesheet" href="css/media.css?v=3">
+<link rel="stylesheet" href="css/pad.css?v=3">
+<link rel="stylesheet" href="css/underside.css?v=3">
+<link rel="stylesheet" href="css/trailer.css?v=3">
+<link rel="stylesheet" href="css/launch.css?v=3">
+<script>
+/* Runs before the first paint: marks that scripts work, and turns calm mode on early (when the device asks for less motion) so nothing jumps. */
+(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-calm');}catch(e){}})();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-enter" viewBox="0 0 54 40"><path d="M48 5v16a6 6 0 0 1-6 6H8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 15 7 27l12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#twelve">Skip to the 12 worlds</a>
+<div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas></div>
+
+<header class="top">
+  <a class="top__name" href="#top"><img class="top__face" src="assets/icons/favicon-48.png" width="28" height="28" alt="">Yasief</a>
+  <a class="chip top__follow" data-follow data-follow-short href="https://www.instagram.com/yasief_yc/" target="_blank" rel="noopener">Follow @yasief_yc</a>
+</header>
+
+<!-- [dock] The bar at the bottom: All and Next (and Play all on wide screens). Fixed to the bottom of the screen; needs scripts. -->
+<nav class="dock js-only" id="dock" aria-label="Page buttons">
+  <p class="dock__hint" id="dock-hint" aria-hidden="true">Tap here to start!</p>
+  <a class="keycap dock__pad" href="#pad" aria-label="See all 12"><span class="keycap__top"><svg class="dock__grid" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="1" y="1" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="11.5" y="1" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="1" y="11.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="11.5" y="11.5" width="7.5" height="7.5" rx="2" fill="currentColor"/></svg><span class="dock__lbl" aria-hidden="true">All</span></span></a>
+  <button class="key dock__enter" id="enter" type="button" aria-label="Next" aria-describedby="enter-help">
+    <span class="key__skirt"></span>
+    <span class="key__top">
+      <span class="key__legend">Next</span>
+      <span class="key__count" id="enter-count" aria-hidden="true" hidden>1/12</span>
+      <svg class="key__arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M10.5 4.5 16 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </button>
+  <button class="keycap dock__run" type="button" data-run><span class="keycap__top"><svg width="16" height="18" viewBox="0 0 18 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.4.5 17 9.1a1 1 0 0 1 0 1.8L2.4 19.5A1.6 1.6 0 0 1 0 18.1V1.9A1.6 1.6 0 0 1 2.4.5Z"/></svg>Play all 12</span></button>
+  <p class="sr-only" id="enter-help" hidden>Shows the next one. Shift and Enter goes back. Hold it down for a little game.</p>
+</nav>
+<!-- [/dock] -->
+
+<main id="main">
+
+  <!-- [hero] -->
+  <section class="hero" id="top" data-stop="hero" aria-labelledby="hero-title">
+    <div class="hero__words">
+      <h1 class="hero__title" id="hero-title"><span>Hi! I'm</span> <span>Yasief.</span></h1>
+      <p class="hero__sub"><span>Same guy. Same karak. 12 crazy worlds.</span></p>
+      <p class="hero__actions js-only"><button class="keycap hero__run" type="button" data-run><span class="keycap__top">Play all 12</span></button></p>
+    </div>
+    <div class="hero__cast">
+      <div class="hero__stickers" aria-hidden="true">
+          <a class="hero__link" href="#01" tabindex="-1"><img class="sticker hero__st hero__st--camel" src="assets/img/st-camel-256.webp" srcset="assets/img/st-camel-256.webp 208w, assets/img/st-camel-512.webp 416w" sizes="(min-width: 900px) 130px, 50px" width="208" height="256" alt="" decoding="async" style="--i:0"></a>
+          <a class="hero__link" href="#02" tabindex="-1"><img class="sticker hero__st hero__st--helmet" src="assets/img/st-helmet-256.webp" srcset="assets/img/st-helmet-256.webp 240w, assets/img/st-helmet-512.webp 480w" sizes="(min-width: 900px) 130px, 50px" width="240" height="256" alt="" decoding="async" style="--i:1"></a>
+          <a class="hero__link" href="#03" tabindex="-1"><img class="sticker hero__st hero__st--penguin" src="assets/img/st-penguin-256.webp" srcset="assets/img/st-penguin-256.webp 166w, assets/img/st-penguin-512.webp 331w" sizes="(min-width: 900px) 130px, 50px" width="166" height="256" alt="" decoding="async" style="--i:2"></a>
+          <a class="hero__link" href="#04" tabindex="-1"><img class="sticker hero__st hero__st--key" src="assets/img/st-key-256.webp" srcset="assets/img/st-key-256.webp 249w, assets/img/st-key-512.webp 497w" sizes="(min-width: 900px) 130px, 50px" width="249" height="256" alt="" decoding="async" style="--i:3"></a>
+          <a class="hero__link" href="#05" tabindex="-1"><img class="sticker hero__st hero__st--falcon" src="assets/img/st-falcon-256.webp" srcset="assets/img/st-falcon-256.webp 256w, assets/img/st-falcon-512.webp 512w" sizes="(min-width: 900px) 130px, 50px" width="256" height="229" alt="" decoding="async" style="--i:4"></a>
+          <a class="hero__link" href="#06" tabindex="-1"><img class="sticker hero__st hero__st--turtle" src="assets/img/st-turtle-256.webp" srcset="assets/img/st-turtle-256.webp 256w, assets/img/st-turtle-512.webp 512w" sizes="(min-width: 900px) 130px, 50px" width="256" height="178" alt="" decoding="async" style="--i:5"></a>
+          <a class="hero__link" href="#07" tabindex="-1"><img class="sticker hero__st hero__st--robot" src="assets/img/st-robot-256.webp" srcset="assets/img/st-robot-256.webp 224w, assets/img/st-robot-512.webp 449w" sizes="(min-width: 900px) 130px, 50px" width="224" height="256" alt="" decoding="async" style="--i:6"></a>
+          <a class="hero__link" href="#08" tabindex="-1"><img class="sticker hero__st hero__st--knight" src="assets/img/st-knight-256.webp" srcset="assets/img/st-knight-256.webp 184w, assets/img/st-knight-512.webp 368w" sizes="(min-width: 900px) 130px, 50px" width="184" height="256" alt="" decoding="async" style="--i:7"></a>
+          <a class="hero__link" href="#09" tabindex="-1"><img class="sticker hero__st hero__st--trex" src="assets/img/st-trex-256.webp" srcset="assets/img/st-trex-256.webp 256w, assets/img/st-trex-512.webp 512w" sizes="(min-width: 900px) 130px, 50px" width="256" height="249" alt="" decoding="async" style="--i:8"></a>
+          <a class="hero__link" href="#10" tabindex="-1"><img class="sticker hero__st hero__st--cup" src="assets/img/st-cup-256.webp" srcset="assets/img/st-cup-256.webp 157w, assets/img/st-cup-512.webp 314w" sizes="(min-width: 900px) 130px, 50px" width="157" height="256" alt="" decoding="async" style="--i:9"></a>
+          <a class="hero__link" href="#11" tabindex="-1"><img class="sticker hero__st hero__st--printer" src="assets/img/st-printer-256.webp" srcset="assets/img/st-printer-256.webp 256w, assets/img/st-printer-512.webp 512w" sizes="(min-width: 900px) 130px, 50px" width="256" height="213" alt="" decoding="async" style="--i:10"></a>
+          <a class="hero__link" href="#12" tabindex="-1"><img class="sticker hero__st hero__st--cat" src="assets/img/st-cat-256.webp" srcset="assets/img/st-cat-256.webp 166w, assets/img/st-cat-512.webp 332w" sizes="(min-width: 900px) 130px, 50px" width="166" height="256" alt="" decoding="async" style="--i:11"></a>
+      </div>
+      <img class="hero__me" src="assets/img/me-stand-800.webp" srcset="assets/img/me-stand-800.webp 268w, assets/img/me-stand-1600.webp 536w" sizes="(min-width: 900px) 27vh, 16vh" width="268" height="800" alt="Yasief standing with his hands in his pockets: dark wavy hair, full beard, black glasses, black bomber jacket, black trousers, black boots. He looks completely unbothered." fetchpriority="high" decoding="async">
+    </div>
+  </section>
+  <!-- [/hero] -->
+
+  <!-- [twelve] -->
+  <section class="twelve" id="twelve" aria-labelledby="twelve-title">
+    <header class="section-head">
+      <h2 class="section-title" id="twelve-title"><span>12 Worlds</span></h2>
+      <p class="section-sub">Tap Next to jump from one world to the next.</p>
+    </header>
+
+      <article class="uni uni--photo" id="01" data-u="u01" data-stop="u01" aria-labelledby="u01-title" style="--n:#A8421C">
+        <figure class="frame frame--4x5" style="--ph:#936648;--fx:46%;--fy:40%">
+          <img class="frame__media" src="assets/img/u01-remote-work-720.webp" srcset="assets/img/u01-remote-work-360.webp 360w, assets/img/u01-remote-work-720.webp 720w, assets/img/u01-remote-work-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief, dressed in black, types at an old beige computer on a wooden desk in the middle of red sand dunes while a camel leans in to read his monitor." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">01</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-camel-256.webp" srcset="assets/img/st-camel-256.webp 208w, assets/img/st-camel-512.webp 416w" sizes="(min-width: 900px) 170px, 50px" width="208" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">01</span><span class="ticket__meta">01 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u01-title">Remote Work</h3>
+            <p class="ticket__line" data-res>Working from the desert today. The camel keeps reading my screen.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="01" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--video uni--flip" id="02" data-u="u02" data-stop="u02" aria-labelledby="u02-title" style="--n:#2E3350">
+        <figure class="frame frame--9x16" style="--ph:#504f4c;--fx:55%;--fy:42%">
+          <video class="frame__media" data-video data-poster="assets/img/u02-moon-karak-720.webp" preload="none" muted loop playsinline controls width="720" height="1280" aria-label="Video: Karak on the Moon" aria-describedby="u02-desc">
+            <source src="assets/video/u02-moon-karak.mp4" type="video/mp4">
+          </video>
+          <noscript><a class="frame__media frame__still" href="assets/video/u02-moon-karak.mp4"><img src="assets/img/u02-moon-karak-720.webp" width="720" height="1280" alt=""><span class="btn btn--milk frame__play">Play the clip<span class="sr-only">: Karak on the Moon</span></span></a></noscript>
+          <figcaption class="sr-only" id="u02-desc">Video, 8 seconds, no speech. On the moon, with Earth in the black sky, Yasief sits on a white plastic chair in a glass fishbowl helmet. He lifts his paper cup of karak to sip, it clinks against the glass of his helmet, and he looks into the camera. It plays on a loop.</figcaption>
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">02</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-helmet-256.webp" srcset="assets/img/st-helmet-256.webp 240w, assets/img/st-helmet-512.webp 480w" sizes="(min-width: 900px) 170px, 50px" width="240" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">02</span><span class="ticket__meta">02 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u02-title">Karak on the Moon</h3>
+            <p class="ticket__line" data-res>Took my karak to the moon. Forgot the helmet has no hole.</p>
+            <p class="stamp stamp--ack">Still trying</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="02" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--video" id="03" data-u="u03" data-stop="u03" aria-labelledby="u03-title" style="--n:#1E3E6C">
+        <figure class="frame frame--9x16" style="--ph:#49535b;--fx:50%;--fy:46%">
+          <video class="frame__media" data-video data-poster="assets/img/u03-cooling-upgrade-720.webp" preload="none" muted loop playsinline controls width="720" height="1280" aria-label="Video: Cooling Upgrade" aria-describedby="u03-desc">
+            <source src="assets/video/u03-cooling-upgrade.mp4" type="video/mp4">
+          </video>
+          <noscript><a class="frame__media frame__still" href="assets/video/u03-cooling-upgrade.mp4"><img src="assets/img/u03-cooling-upgrade-720.webp" width="720" height="1280" alt=""><span class="btn btn--milk frame__play">Play the clip<span class="sr-only">: Cooling Upgrade</span></span></a></noscript>
+          <figcaption class="sr-only" id="u03-desc">Video, 6 seconds, no speech. Yasief types on a laptop in a frosty server aisle while a little group of emperor penguins stands by his legs, bobbing and looking around. It plays on a loop.</figcaption>
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">03</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-penguin-256.webp" srcset="assets/img/st-penguin-256.webp 166w, assets/img/st-penguin-512.webp 331w" sizes="(min-width: 900px) 170px, 50px" width="166" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">03</span><span class="ticket__meta">03 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u03-title">Cooling Upgrade</h3>
+            <p class="ticket__line" data-res>The server room got so cold, penguins moved in.</p>
+            <p class="stamp stamp--ack">Still going</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="03" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo uni--flip" id="04" data-u="u04" data-stop="u04" aria-labelledby="u04-title" style="--n:#35302C">
+        <figure class="frame frame--4x5" style="--ph:#5f5954;--fx:52%;--fy:55%">
+          <img class="frame__media" src="assets/img/u04-small-fix-720.webp" srcset="assets/img/u04-small-fix-360.webp 360w, assets/img/u04-small-fix-720.webp 720w, assets/img/u04-small-fix-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="A thumb-sized Yasief sits on the Enter key of a giant black keyboard holding a tiny paper cup." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">04</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-key-256.webp" srcset="assets/img/st-key-256.webp 249w, assets/img/st-key-512.webp 497w" sizes="(min-width: 900px) 170px, 50px" width="249" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">04</span><span class="ticket__meta">04 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u04-title">Small Fix</h3>
+            <p class="ticket__line" data-res>Tiny me, giant keyboard. Still fixed it.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="04" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo" id="05" data-u="u05" data-stop="u05" aria-labelledby="u05-title" style="--n:#9A5216">
+        <figure class="frame frame--4x5" style="--ph:#a89b8e;--fx:55%;--fy:42%">
+          <img class="frame__media" src="assets/img/u05-skip-traffic-720.webp" srcset="assets/img/u05-skip-traffic-360.webp 360w, assets/img/u05-skip-traffic-720.webp 720w, assets/img/u05-skip-traffic-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief rides on the back of a giant falcon above the clouds, towers poking through below, a leather bag over his shoulder." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">05</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-falcon-256.webp" srcset="assets/img/st-falcon-256.webp 256w, assets/img/st-falcon-512.webp 512w" sizes="(min-width: 900px) 170px, 50px" width="256" height="229" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">05</span><span class="ticket__meta">05 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u05-title">Skip the Traffic</h3>
+            <p class="ticket__line" data-res>Late for work? Not with a falcon.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="05" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--video uni--flip" id="06" data-u="u06" data-stop="u06" aria-labelledby="u06-title" style="--n:#0D4D61">
+        <figure class="frame frame--9x16" style="--ph:#4f787d;--fx:55%;--fy:50%">
+          <video class="frame__media" data-video data-poster="assets/img/u06-deep-work-720.webp" preload="none" muted loop playsinline controls width="720" height="1280" aria-label="Video: Deep Work" aria-describedby="u06-desc">
+            <source src="assets/video/u06-deep-work.mp4" type="video/mp4">
+          </video>
+          <noscript><a class="frame__media frame__still" href="assets/video/u06-deep-work.mp4"><img src="assets/img/u06-deep-work-720.webp" width="720" height="1280" alt=""><span class="btn btn--milk frame__play">Play the clip<span class="sr-only">: Deep Work</span></span></a></noscript>
+          <figcaption class="sr-only" id="u06-desc">Video, 6 seconds, no speech. Yasief types on a laptop at a wooden desk on the seabed. A sea turtle floats beside him, reading over his shoulder, while he keeps typing. It plays on a loop.</figcaption>
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">06</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-turtle-256.webp" srcset="assets/img/st-turtle-256.webp 256w, assets/img/st-turtle-512.webp 512w" sizes="(min-width: 900px) 170px, 50px" width="256" height="178" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">06</span><span class="ticket__meta">06 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u06-title">Deep Work</h3>
+            <p class="ticket__line" data-res>Coding under the sea. The turtle found two bugs.</p>
+            <p class="stamp stamp--ack">Still going</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="06" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo" id="07" data-u="u07" data-stop="u07" aria-labelledby="u07-title" style="--n:#5A1317">
+        <figure class="frame frame--4x5" style="--ph:#482c22;--fx:50%;--fy:50%">
+          <img class="frame__media" src="assets/img/u07-team-meeting-720.webp" srcset="assets/img/u07-team-meeting-360.webp 360w, assets/img/u07-team-meeting-720.webp 720w, assets/img/u07-team-meeting-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief pours karak from a steel flask into a paper cup held by a dented old robot, both sitting on red cushions in a tent majlis." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">07</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-robot-256.webp" srcset="assets/img/st-robot-256.webp 224w, assets/img/st-robot-512.webp 449w" sizes="(min-width: 900px) 170px, 50px" width="224" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">07</span><span class="ticket__meta">07 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u07-title">Team Meeting</h3>
+            <p class="ticket__line" data-res>Meeting with a robot. It still wanted karak.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="07" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo uni--flip" id="08" data-u="u08" data-stop="u08" aria-labelledby="u08-title" style="--n:#2E5DCC">
+        <figure class="frame frame--4x5" style="--ph:#5e5248;--fx:45%;--fy:48%">
+          <img class="frame__media" src="assets/img/u08-have-you-tried-720.webp" srcset="assets/img/u08-have-you-tried-360.webp 360w, assets/img/u08-have-you-tried-720.webp 720w, assets/img/u08-have-you-tried-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief kneels in a stone castle hall plugging a blue network cable into the back of a seated knight&#x27;s helmet, a laptop open on the floor." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">08</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-knight-256.webp" srcset="assets/img/st-knight-256.webp 184w, assets/img/st-knight-512.webp 368w" sizes="(min-width: 900px) 170px, 50px" width="184" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">08</span><span class="ticket__meta">08 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u08-title">Have You Tried...</h3>
+            <p class="ticket__line" data-res>Have you tried plugging it in? Works on knights too.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="08" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo" id="09" data-u="u09" data-stop="u09" aria-labelledby="u09-title" style="--n:#1E4C2A">
+        <figure class="frame frame--4x5" style="--ph:#5b5b49;--fx:52%;--fy:42%">
+          <img class="frame__media" src="assets/img/u09-new-intern-720.webp" srcset="assets/img/u09-new-intern-360.webp 360w, assets/img/u09-new-intern-720.webp 720w, assets/img/u09-new-intern-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="A phone selfie of Yasief in a jungle, calm, while a T-rex roars right behind his shoulder." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">09</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-trex-256.webp" srcset="assets/img/st-trex-256.webp 256w, assets/img/st-trex-512.webp 512w" sizes="(min-width: 900px) 170px, 50px" width="256" height="249" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">09</span><span class="ticket__meta">09 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u09-title">New Intern</h3>
+            <p class="ticket__line" data-res>Meet the new intern. Big teeth, tiny arms.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="09" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo uni--flip" id="10" data-u="u10" data-stop="u10" aria-labelledby="u10-title" style="--n:#1A2450">
+        <figure class="frame frame--4x5" style="--ph:#574638;--fx:52%;--fy:50%">
+          <img class="frame__media" src="assets/img/u10-self-care-720.webp" srcset="assets/img/u10-self-care-360.webp 360w, assets/img/u10-self-care-720.webp 720w, assets/img/u10-self-care-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief relaxes with his eyes closed in a giant paper cup of karak used as a hot tub on a city rooftop at night, boots and a towel beside it." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">10</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-cup-256.webp" srcset="assets/img/st-cup-256.webp 157w, assets/img/st-cup-512.webp 314w" sizes="(min-width: 900px) 170px, 50px" width="157" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">10</span><span class="ticket__meta">10 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u10-title">Self Care</h3>
+            <p class="ticket__line" data-res>A hot tub full of karak. Please do not disturb.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="10" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--video" id="11" data-u="u11" data-stop="u11" aria-labelledby="u11-title" style="--n:#58291A">
+        <figure class="frame frame--9x16" style="--ph:#5d4738;--fx:50%;--fy:50%">
+          <video class="frame__media" data-video data-poster="assets/img/u11-paper-jam-720.webp" preload="none" muted loop playsinline controls width="720" height="1280" aria-label="Video: Paper Jam in D Minor" aria-describedby="u11-desc">
+            <source src="assets/video/u11-paper-jam.mp4" type="video/mp4">
+          </video>
+          <noscript><a class="frame__media frame__still" href="assets/video/u11-paper-jam.mp4"><img src="assets/img/u11-paper-jam-720.webp" width="720" height="1280" alt=""><span class="btn btn--milk frame__play">Play the clip<span class="sr-only">: Paper Jam in D Minor</span></span></a></noscript>
+          <figcaption class="sr-only" id="u11-desc">Video, 6 seconds, no speech. In an empty concert hall, Yasief conducts an orchestra of office printers sitting on chairs, baton in hand, while sheets of paper fly through the air. It plays on a loop.</figcaption>
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">11</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-printer-256.webp" srcset="assets/img/st-printer-256.webp 256w, assets/img/st-printer-512.webp 512w" sizes="(min-width: 900px) 170px, 50px" width="256" height="213" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">11</span><span class="ticket__meta">11 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u11-title">Paper Jam in D Minor</h3>
+            <p class="ticket__line" data-res>I came to fix the printers. Now they're an orchestra.</p>
+            <p class="stamp stamp--ack">Still going</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="11" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="uni uni--photo uni--flip" id="12" data-u="u12" data-stop="u12" aria-labelledby="u12-title" style="--n:#4C545F">
+        <figure class="frame frame--4x5" style="--ph:#80807c;--fx:55%;--fy:48%">
+          <img class="frame__media" src="assets/img/u12-tough-crowd-720.webp" srcset="assets/img/u12-tough-crowd-360.webp 360w, assets/img/u12-tough-crowd-720.webp 720w, assets/img/u12-tough-crowd-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief presents a bar chart made of orange fish to a boardroom table of unimpressed cats." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">12</span>
+          <img class="sticker ticket__sticker" src="assets/img/st-cat-256.webp" srcset="assets/img/st-cat-256.webp 166w, assets/img/st-cat-512.webp 332w" sizes="(min-width: 900px) 170px, 50px" width="166" height="256" alt="" loading="lazy" decoding="async">
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">12</span><span class="ticket__meta">12 of 12</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u12-title">Tough Crowd</h3>
+            <p class="ticket__line" data-res>Showed my chart to the cats. Nobody clapped.</p>
+            <p class="stamp">Fixed it!</p>
+            <p class="ticket__more"><a class="ticket__post" data-post="12" hidden>See the post</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="endcard plate" id="end" data-stop="end" aria-labelledby="end-title">
+        <div class="endcard__me" data-wave="assets/video/me-cheers.mp4" data-overhang><img class="underside__still" src="assets/img/me-cheers-still.webp" width="736" height="1136" alt="" loading="lazy" decoding="async"></div>
+        <h3 class="endcard__title" id="end-title">That's all 12!</h3>
+        <p class="endcard__line" data-end-line>More fun on my Instagram.</p>
+        <p class="endcard__actions"><a class="btn" data-follow href="https://www.instagram.com/yasief_yc/" target="_blank" rel="noopener">Follow @yasief_yc</a> <button class="btn btn--milk js-only" type="button" data-run>Watch all 12 again</button> <button class="btn btn--milk js-only" type="button" data-launch>Play a little game</button></p>
+      </article>
+  </section>
+  <!-- [/twelve] -->
+
+  <!-- [pad] -->
+  <section class="pad" id="pad" aria-labelledby="pad-title">
+    <header class="section-head">
+      <h2 class="section-title" id="pad-title"><span>All 12</span></h2>
+      <p class="section-sub">Tap any picture to jump there.<span class="js-only"> The ones you have seen get a tea stain.</span></p>
+    </header>
+    <div class="pad__board plate" data-stop="pad">
+      <ol class="pad__grid">
+        <li>
+          <a class="cap" href="#01" data-cap="u01">
+            <img class="cap__img" src="assets/img/u01-remote-work-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">01</span>
+            <img class="sticker cap__sticker" src="assets/img/st-camel-256.webp" width="208" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 1: </span>Remote Work<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#02" data-cap="u02">
+            <img class="cap__img" src="assets/img/u02-moon-karak-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">02</span>
+            <span class="cap__live">Live</span>
+            <img class="sticker cap__sticker" src="assets/img/st-helmet-256.webp" width="240" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 2: </span>Karak on the Moon<span class="sr-only">, video</span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#03" data-cap="u03">
+            <img class="cap__img" src="assets/img/u03-cooling-upgrade-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">03</span>
+            <span class="cap__live">Live</span>
+            <img class="sticker cap__sticker" src="assets/img/st-penguin-256.webp" width="166" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 3: </span>Cooling Upgrade<span class="sr-only">, video</span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#04" data-cap="u04">
+            <img class="cap__img" src="assets/img/u04-small-fix-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">04</span>
+            <img class="sticker cap__sticker" src="assets/img/st-key-256.webp" width="249" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 4: </span>Small Fix<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#05" data-cap="u05">
+            <img class="cap__img" src="assets/img/u05-skip-traffic-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">05</span>
+            <img class="sticker cap__sticker" src="assets/img/st-falcon-256.webp" width="256" height="229" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 5: </span>Skip the Traffic<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#06" data-cap="u06">
+            <img class="cap__img" src="assets/img/u06-deep-work-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">06</span>
+            <span class="cap__live">Live</span>
+            <img class="sticker cap__sticker" src="assets/img/st-turtle-256.webp" width="256" height="178" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 6: </span>Deep Work<span class="sr-only">, video</span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#07" data-cap="u07">
+            <img class="cap__img" src="assets/img/u07-team-meeting-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">07</span>
+            <img class="sticker cap__sticker" src="assets/img/st-robot-256.webp" width="224" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 7: </span>Team Meeting<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#08" data-cap="u08">
+            <img class="cap__img" src="assets/img/u08-have-you-tried-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">08</span>
+            <img class="sticker cap__sticker" src="assets/img/st-knight-256.webp" width="184" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 8: </span>Have You Tried...<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#09" data-cap="u09">
+            <img class="cap__img" src="assets/img/u09-new-intern-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">09</span>
+            <img class="sticker cap__sticker" src="assets/img/st-trex-256.webp" width="256" height="249" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 9: </span>New Intern<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#10" data-cap="u10">
+            <img class="cap__img" src="assets/img/u10-self-care-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">10</span>
+            <img class="sticker cap__sticker" src="assets/img/st-cup-256.webp" width="157" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 10: </span>Self Care<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#11" data-cap="u11">
+            <img class="cap__img" src="assets/img/u11-paper-jam-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">11</span>
+            <span class="cap__live">Live</span>
+            <img class="sticker cap__sticker" src="assets/img/st-printer-256.webp" width="256" height="213" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 11: </span>Paper Jam in D Minor<span class="sr-only">, video</span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="cap" href="#12" data-cap="u12">
+            <img class="cap__img" src="assets/img/u12-tough-crowd-pad.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
+            <span class="cap__num" aria-hidden="true">12</span>
+            <img class="sticker cap__sticker" src="assets/img/st-cat-256.webp" width="166" height="256" alt="" loading="lazy" decoding="async">
+            <span class="cap__name"><span class="sr-only">Number 12: </span>Tough Crowd<span class="sr-only"></span></span>
+            <span class="cap__stain" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ol>
+      <div class="pad__row js-only">
+        <button class="keycap pad__esc" id="key-esc" type="button" aria-controls="13"><span class="keycap__top">Secret 13th</span></button>
+        <button class="keycap pad__run" type="button" data-run><span class="keycap__top">Play all 12</span></button>
+      </div>
+    </div>
+
+      <article class="uni uni--photo uni--secret" id="13" data-u="u13" data-stop="u13" aria-labelledby="u13-title" style="--n:#6B6A5C" hidden>
+        <figure class="frame frame--4x5" style="--ph:#857e6f;--fx:50%;--fy:48%">
+          <img class="frame__media" src="assets/img/u13-actual-office-720.webp" srcset="assets/img/u13-actual-office-360.webp 360w, assets/img/u13-actual-office-720.webp 720w, assets/img/u13-actual-office-1440.webp 1440w" sizes="(min-width: 900px) 61vh, (min-width: 600px) and (max-height: 584px) 320px, (min-width: 600px) and (max-aspect-ratio: 2/3) 100vw, (min-width: 600px) calc(80vh - 147px), 240px" width="720" height="900" alt="Yasief stands in an ordinary beige cubicle office under strip lights, clutching his paper cup, looking uneasy for the first time." loading="lazy" decoding="async">
+        </figure>
+        <div class="ticket">
+          <span class="ticket__num" aria-hidden="true">13</span>
+          <p class="ticket__stub plate"><span class="ticket__big" aria-hidden="true">13</span><span class="ticket__meta">13 of 12?!</span></p>
+          <div class="ticket__body plate">
+            <h3 class="ticket__title" id="u13-title">An Actual Office</h3>
+            <p class="ticket__line" data-res>My scariest world yet: a normal office.</p>
+            <p class="stamp stamp--open">Help!</p>
+          </div>
+        </div>
+      </article>
+  </section>
+  <!-- [/pad] -->
+
+  <!-- [underside] -->
+  <section class="underside" id="underside" aria-labelledby="underside-title">
+    <header class="section-head">
+      <h2 class="section-title" id="underside-title"><span>About me</span></h2>
+    </header>
+    <div class="underside__plate plate" data-stop="underside">
+      <div class="underside__me" data-wave="assets/video/me-wave.mp4" data-overhang>
+        <img class="underside__still" src="assets/img/me-wave-still.webp" width="474" height="844" alt="Yasief sits on the edge of this card with a cup of karak and waves hello." loading="lazy" decoding="async">
+      </div>
+      <div class="underside__head">
+        <p class="hello__hi">Hi, I'm Yasief!</p>
+      </div>
+      <p class="hello__text">I work in IT in Dubai. I fix computers, drink way too much karak, and love dropping myself into silly worlds.</p>
+      <p class="hello__text">New ones land on my Instagram. Come say hi!</p>
+      <p class="hello__actions"><a class="btn" data-follow href="https://www.instagram.com/yasief_yc/" target="_blank" rel="noopener">Follow @yasief_yc</a></p>
+    </div>
+  </section>
+  <!-- [/underside] -->
+
+  <!-- [bottom-row] -->
+  <section class="bottom-row" id="bottom-row" aria-labelledby="bottom-title">
+    <header class="section-head">
+      <h2 class="section-title" id="bottom-title"><span>See you soon</span></h2>
+    </header>
+    <ul class="bottom-row__keys" data-stop="bottom">
+      <li><a class="keycap widekey widekey--follow" data-follow href="https://www.instagram.com/yasief_yc/" target="_blank" rel="noopener"><span class="keycap__top"><svg class="widekey__icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span data-follow-label>Follow @yasief_yc</span></span></a></li>
+      <li><a class="keycap widekey" href="../"><span class="keycap__top"><svg class="widekey__icon" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5Zm5-3h6V7.5H9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>My work website</span></span></a></li>
+    </ul>
+  </section>
+  <!-- [/bottom-row] -->
+
+</main>
+
+<footer class="foot">
+  <p>Made in Dubai, powered by karak.</p>
+  <noscript><p>Scripts are off, so the Next button is resting. Everything else is here: just scroll.</p></noscript>
+</footer>
+
+<div class="toasts" id="toasts" aria-hidden="true"></div>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+<script defer src="js/data.js?v=3"></script>
+<script defer src="js/core.js?v=3"></script>
+<script defer src="js/gradient.js?v=3"></script>
+<script defer src="js/hero.js?v=3"></script>
+<script defer src="js/dock.js?v=3"></script>
+<script defer src="js/media.js?v=3"></script>
+<script defer src="js/pad.js?v=3"></script>
+<script defer src="js/underside.js?v=3"></script>
+<script defer src="js/trailer.js?v=3"></script>
+<script defer src="js/launch.js?v=3"></script>
+<script defer src="js/main.js?v=3"></script>
+</body>
+</html>

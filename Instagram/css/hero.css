@@ -1,0 +1,189 @@
+/* hero.css
+   The first screen: "PRESS / ENTER." in two ultra-wide lines, him standing in front, and twelve
+   stickers slapped on the wall round his shoulders. The red key itself lives in the dock (dock.css). */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--top-h) + var(--safe-t)) 0 calc(var(--dock-total) + 58px);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.hero__words {
+  position: relative;
+  z-index: 2;                               /* above the stickers, behind him: the words stay readable */
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 4px var(--gutter) 0;
+  text-align: center;
+}
+.hero__title {
+  font: 900 clamp(3.25rem, 16vw, 14rem)/0.84 var(--display);
+  font-stretch: 150%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__title > span { display: block; }
+.hero__sub > span {
+  display: inline-block;
+  padding: 7px 14px 6px;
+  border-radius: 999px;
+  background: var(--milk);
+  font-weight: 650;
+  line-height: 1.2;
+  box-shadow: 0 0 0 1px rgba(21, 18, 15, 0.12), 0 3px 0 rgba(90, 46, 20, 0.26);
+}
+.hero__actions { display: none; }          /* on phones "Run all twelve" lives on the Pad */
+
+/* the cast: him in the middle, stickers on the wall behind */
+.hero__cast {
+  position: relative;
+  align-self: end;
+  width: 100%;
+  height: min(46vh, 118vw);
+  height: min(46svh, 118vw);
+  margin-top: 14px;
+}
+.hero__cast::after {                        /* a soft shadow under his boots */
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -9px;
+  width: min(48%, 240px); height: 22px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(40, 16, 6, 0.38), rgba(40, 16, 6, 0));
+}
+.hero__me {
+  position: absolute;
+  left: 50%; bottom: 0;
+  z-index: 3;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 7px rgba(40, 16, 6, 0.26));
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.hero__stickers { position: absolute; inset: 0; z-index: 1; }
+.hero__st {
+  --w: 66px;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--w);
+  margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+  transform: rotate(var(--r, 0deg));
+  translate: var(--lx, 0px) var(--ly, 0px);
+  transition: translate 0.3s var(--ease-out);
+  animation: hero-slap 0.34s var(--ease-out) both;
+  animation-delay: calc(0.3s + var(--i) * 50ms);
+}
+@keyframes hero-slap {
+  0%   { opacity: 0; transform: rotate(calc(var(--r, 0deg) - 16deg)) scale(1.9); }
+  62%  { opacity: 1; transform: rotate(calc(var(--r, 0deg) + 2deg)) scale(0.93); }
+  100% { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1); }
+}
+
+/* where each sticker lands on a phone: two columns each side of him, staggered like bricks */
+.hero__st--camel   { --x: 11%; --y: 17%; --r: -9deg; --w: 72px; }
+.hero__st--helmet  { --x: 72%; --y: 6%;  --r: 7deg;  --w: 62px; }
+.hero__st--penguin { --x: 28%; --y: 4%;  --r: 6deg;  --w: 64px; }
+.hero__st--key     { --x: 89%; --y: 20%; --r: 12deg; --w: 62px; }
+.hero__st--falcon  { --x: 12%; --y: 50%; --r: 5deg;  --w: 76px; }
+.hero__st--turtle  { --x: 88%; --y: 52%; --r: -8deg; --w: 74px; }
+.hero__st--robot   { --x: 29%; --y: 36%; --r: -6deg; --w: 62px; }
+.hero__st--knight  { --x: 71%; --y: 38%; --r: 9deg;  --w: 62px; }
+.hero__st--trex    { --x: 28%; --y: 70%; --r: 10deg; --w: 68px; }
+.hero__st--cup     { --x: 72%; --y: 71%; --r: -5deg; --w: 60px; }
+.hero__st--printer { --x: 11%; --y: 84%; --r: -11deg; --w: 70px; }
+.hero__st--cat     { --x: 89%; --y: 85%; --r: 8deg;  --w: 64px; }
+/* touch screens: each sticker is a link to its universe (with a mouse they lean away, so there they
+   stay decoration that clicks fall through) */
+@media (hover: none) { .hero__st { pointer-events: auto; } }
+
+/* short screens (an in-app browser with its own bars): keep everything on one screen */
+@media (max-height: 640px) and (max-width: 899px) {
+  .hero__title { font-size: clamp(2.75rem, 14vw, 4rem); }
+  .hero__cast { height: min(42vh, 100vw); height: min(42svh, 100vw); }
+}
+/* 600-899 px wide and taller than 500 (half-screen windows, a laptop at 150-175% zoom): stacked, the words
+   take most of the screen, so the hero is one screen tall and he gets the room they leave, standing above
+   the hint and the dock instead of sinking under them */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 501px) {
+  .hero { height: 100vh; height: 100svh; }
+  .hero__cast { height: min(46vh, 118vw, 100% - 14px); height: min(46svh, 118vw, 100% - 14px); }
+}
+/* short and wide but under 900 (a phone on its side, a laptop at 200% zoom): stacked, he would sink
+   under the dock, so the words go left and he stands right, sized to the room above the dock */
+@media (max-width: 899px) and (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .hero__words { align-self: center; padding: 0; }
+  .hero__cast {
+    height: calc(100vh - var(--top-h) - var(--dock-total) - 76px);
+    height: calc(100svh - var(--top-h) - var(--dock-total) - 76px);
+    margin: 0;
+  }
+}
+
+/* ---------- wide screens: the headline on the left, him on the right in front of its tail ---------- */
+@media (min-width: 900px) {
+  .hero {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    align-items: end;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: calc(var(--top-h) + 8px) var(--gutter) calc(var(--dock-total) + 34px);
+  }
+  .hero__words {
+    align-self: center;
+    justify-items: start;
+    gap: 22px;
+    padding: 0;
+    text-align: left;
+  }
+  .hero__title { font-size: clamp(4.5rem, 9.9vw, 10.375rem); }   /* stops where .hero stops growing (1680px) */
+  .hero__sub > span { padding: 10px 20px 9px; font-size: 1.25rem; }
+  .hero__actions { display: block; }
+  .hero__cast {
+    height: min(78vh, 62vw, 860px);
+    height: min(78svh, 62vw, 860px);
+    margin: 0;
+  }
+  .hero__cast::after { width: min(44%, 340px); height: 34px; bottom: -14px; }
+
+  .hero__st { --w: 132px; left: min(var(--x), 100% + var(--gutter) - var(--w) * 0.6); }   /* never past the screen's edge, cast at 62vw or not */
+  .hero__st--camel   { --x: 17%; --y: 15%; --r: -9deg; --w: 150px; }
+  .hero__st--helmet  { --x: 74%; --y: 7%;  --r: 7deg;  --w: 126px; }
+  .hero__st--penguin { --x: 33%; --y: 3%;  --r: 6deg;  --w: 124px; }
+  .hero__st--key     { --x: 92%; --y: 24%; --r: 12deg; --w: 124px; }
+  .hero__st--falcon  { --x: 15%; --y: 62%; --r: 5deg;  --w: 156px; }
+  .hero__st--turtle  { --x: 92%; --y: 55%; --r: -8deg; --w: 156px; }
+  .hero__st--robot   { --x: 29%; --y: 36%; --r: -6deg; --w: 124px; }
+  .hero__st--knight  { --x: 73%; --y: 38%; --r: 9deg;  --w: 126px; }
+  .hero__st--trex    { --x: 29%; --y: 79%; --r: 10deg; --w: 138px; }
+  .hero__st--cup     { --x: 75%; --y: 72%; --r: -5deg; --w: 118px; }
+  .hero__st--printer { --x: 9%;  --y: 90%; --r: -11deg; --w: 142px; }
+  .hero__st--cat     { --x: 91%; --y: 87%; --r: 8deg;  --w: 128px; }
+}
+/* short wide screens: he and the stickers at his feet stay above the dock and its hint */
+@media (min-width: 900px) and (max-height: 800px) {
+  .hero__cast {
+    height: min(78vh, 62vw, 100vh - var(--top-h) - var(--dock-total) - 56px);
+    height: min(78svh, 62vw, 100svh - var(--top-h) - var(--dock-total) - 56px);
+  }
+}

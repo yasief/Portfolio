@@ -1,0 +1,251 @@
+/* trailer.css: "Run all twelve". A full-screen layer built by js/trailer.js.
+   Twelve stills as hard cuts, a strip of ticks, a number cut like a sticker, a title plate,
+   then an end card over a contact sheet of all twelve. */
+
+.trailer {
+  --cut: 750ms;                              /* how long one still stays; the script sets it per run */
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg, var(--karak));       /* shows only if a picture is late or missing */
+}
+
+/* ---------- the stills: stacked, one showing ---------- */
+.trailer__stage { position: absolute; inset: 0; }
+.trailer__shot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  opacity: 0;
+  pointer-events: none;
+}
+.trailer__shot.is-prev { z-index: 1; opacity: 1; }      /* stays underneath the new one for one cut */
+.trailer__shot.is-on { z-index: 2; opacity: 1; }
+.trailer__shot.is-missing { visibility: hidden; }
+/* calm mode: the new still fades in over the last one. Opacity only. */
+.trailer--calm .trailer__shot.is-on { transition: opacity 0.5s linear; }
+
+/* ---------- top: twelve ticks, then Pause and the step arrows ---------- */
+.trailer__bar {
+  position: absolute;
+  z-index: 4;
+  top: calc(10px + var(--safe-t));
+  left: 12px;
+  right: 12px;
+  display: grid;
+  gap: 12px;
+  pointer-events: none;
+}
+.trailer__ticks { display: flex; gap: 4px; }
+.trailer__tick {
+  flex: 1 1 0;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(21, 18, 15, 0.62);
+  box-shadow: 0 0 0 1px rgba(255, 244, 224, 0.7);
+}
+.trailer__tick-fill {
+  display: block;
+  height: 100%;
+  background: var(--milk);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.trailer__tick.is-done .trailer__tick-fill { transform: none; }
+.trailer__tick.is-now .trailer__tick-fill { animation: trailer-fill var(--cut) linear both; }
+.trailer.is-paused .trailer__tick.is-now .trailer__tick-fill { animation: none; transform: none; }
+@keyframes trailer-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.trailer__ctl {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding-right: 104px;                      /* Close sits at the right end of this row */
+  pointer-events: auto;
+}
+.trailer.is-running .trailer__ctl { display: flex; }
+.trailer__pause { min-width: 5.5rem; padding: 0 16px; }
+.trailer__kbd {
+  padding: 4px 6px 3px;
+  border-radius: 5px;
+  color: var(--brew);
+  box-shadow: 0 0 0 1px rgba(90, 46, 20, 0.45), 0 2px 0 rgba(90, 46, 20, 0.3);
+}
+.trailer__step { width: 48px; padding: 0; }
+.trailer__step[aria-disabled="true"] { color: rgba(21, 18, 15, 0.42); }
+.trailer .layer__close { top: calc(28px + var(--safe-t)); }
+@media (hover: none), (pointer: coarse) {
+  .trailer__kbd { display: none; }
+  .trailer__pause { min-width: 5rem; }
+}
+
+/* ---------- lower corner: the number, cut like a sticker, and the title on its plate ---------- */
+.trailer__card {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: calc(14px + var(--safe-b));
+  display: none;
+  justify-items: start;
+  pointer-events: none;
+}
+.trailer.is-running .trailer__card { display: grid; }
+.trailer__num {
+  position: relative;
+  z-index: 0;
+  margin: 0 0 -0.1em 0.04em;
+  color: var(--n, var(--karak));
+  font: 900 clamp(5.5rem, 35vw, 10rem)/0.74 var(--display);
+  font-stretch: 150%;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.trailer__num-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  color: var(--milk);
+  -webkit-text-stroke: 0.12em var(--milk);
+  filter: drop-shadow(0 0.03em 0 rgba(21, 18, 15, 0.42)) drop-shadow(0 0.07em 0.08em rgba(21, 18, 15, 0.3));
+}
+.trailer__num-face { position: relative; }
+.trailer__plate {
+  z-index: 1;
+  max-width: 100%;
+  padding: 13px 18px 12px;
+}
+.trailer__title {
+  margin: 0;
+  font: 800 clamp(1.5rem, 6.6vw, 2.75rem)/0.96 var(--display);
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ---------- pressed early: one line while the pictures arrive ---------- */
+.trailer__wait {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  place-items: center;
+  padding: 96px 20px calc(24px + var(--safe-b));
+}
+.trailer.is-waiting .trailer__wait { display: grid; }
+.trailer__wait-line {
+  max-width: 21rem;
+  margin: 0;
+  padding: 20px 22px;
+  font-weight: 620;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- the end: every still at once, as a contact sheet, and the card on top ---------- */
+.trailer.is-ended { background: var(--milk); }
+.trailer.is-ended .trailer__ticks { visibility: hidden; }
+.trailer.is-ended .trailer__stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+}
+.trailer.is-ended .trailer__shot {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 4px;
+  opacity: 1;
+}
+.trailer__endwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: calc(92px + var(--safe-t)) 16px calc(18px + var(--safe-b));
+  overflow: auto;
+}
+.trailer__end {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 26.5rem);
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow-plate), 0 0 0 4px rgba(21, 18, 15, 0.14), 0 26px 44px -14px rgba(21, 18, 15, 0.6);
+  animation: trailer-land 0.32s var(--ease-out) both;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.trailer__end:focus { outline: none; }
+.trailer__end:focus-visible { outline: none; box-shadow: var(--shadow-plate), 0 0 0 4px rgba(21, 18, 15, 0.14), 0 26px 44px -14px rgba(21, 18, 15, 0.6); border-radius: var(--r-plate); }
+@keyframes trailer-land { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.trailer__end-title {
+  margin: 0;
+  font: 900 clamp(2rem, 9.4vw, 3.25rem)/0.92 var(--display);
+  font-stretch: 130%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.trailer__end-line { margin: 0; font-weight: 560; line-height: 1.3; }
+.trailer__handle {
+  margin: 0;
+  color: var(--brew);
+  font-size: var(--fs-data);
+  font-weight: 700;
+  font-variation-settings: "MONO" 1;
+}
+.trailer__end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.trailer__end-actions .btn { flex: 1 1 auto; }
+.trailer__end-actions .trailer__follow { flex-basis: 100%; }
+
+/* ---------- wide screens ---------- */
+@media (min-width: 900px) {
+  .trailer__bar { top: calc(14px + var(--safe-t)); left: 20px; right: 20px; gap: 14px; }
+  .trailer__ticks { gap: 6px; }
+  .trailer__tick { height: 8px; border-radius: 4px; }
+  .trailer .layer__close { top: calc(36px + var(--safe-t)); right: 20px; }
+  .trailer__card { left: 36px; right: 36px; bottom: 36px; }
+  /* a wide screen keeps only a band of each picture; where that puts his face in the lower left
+     corner (data.js: card: 'right'), the number takes the other corner for that cut */
+  .trailer__card.is-right { justify-items: end; }
+  .trailer__card.is-right .trailer__num { margin: 0 0.04em -0.1em 0; }
+  .trailer__num { font-size: clamp(8.5rem, min(15.5vw, 32vh), 17rem); }
+  .trailer__plate { padding: 16px 24px 14px; }
+  .trailer__title { font-size: clamp(2rem, 3.4vw, 3.25rem); }
+  .trailer.is-ended .trailer__stage {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+  }
+  .trailer__end { width: min(100%, 33rem); padding: 36px 34px 32px; gap: 14px; }
+  .trailer__end-actions .btn { flex: 0 1 auto; }
+  .trailer__end-actions .trailer__follow { flex-basis: auto; }
+}
+/* a short in-app browser window: keep the number out of his way */
+@media (max-height: 660px) and (max-width: 899px) {
+  .trailer__num { font-size: clamp(5.5rem, 33vw, 8.5rem); }
+}

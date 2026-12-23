@@ -1,0 +1,283 @@
+/* pad.css
+   The Pad: a keypad of the twelve universes on one cream plate, like a real numeric pad.
+   Phones: three caps across, four rows, then Esc, Scroll Lock and Run all twelve in one row.
+   Wide screens: six across, two rows, each cap's name printed on the plate under it, and the three
+   keys on the same six columns (1, 2 and 3 wide).
+   A cap is a link. Its outer box is the karak skirt and never moves; everything on its top face
+   (the thumbnail, the number tab, the LIVE flag, the sticker, the tea ring) travels together by
+   --ty when it is pressed. Universe 13 is revealed under the board and uses twelve.css as it is. */
+
+.pad { position: relative; }
+
+.pad__board {
+  width: min(100% - 20px, 960px);
+  margin: 0 auto;
+  padding: 11px 10px 12px;
+}
+.pad__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 9px;
+}
+.pad__grid > li { min-width: 0; }
+
+/* ---------- one cap ---------- */
+.cap {
+  --depth: 7px;                 /* how much skirt shows under the face */
+  --side: 4px;                  /* how much shows at each side */
+  --r: 13px;
+  --ty: 0px;                    /* how far the face is pushed down right now */
+  position: relative;
+  display: block;
+  padding: 0 var(--side) var(--depth);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, #C98A4B 0%, var(--karak-lo) 100%);
+  box-shadow: 0 3px 0 var(--karak-base), 0 4px 0 1px rgba(21, 18, 15, 0.42), 0 11px 12px -6px rgba(60, 24, 8, 0.45);
+  color: var(--ink);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.cap__img, .cap__num, .cap__live, .cap__stain, .cap__sticker {
+  transform: translateY(var(--ty));
+  transition: transform 0.18s var(--ease-pop);
+}
+.cap:active, .cap.is-down { --ty: calc(var(--depth) - 2px); }
+.cap[aria-current="true"] { --ty: 3px; }                     /* the universe on screen: held down a little */
+.cap[aria-current="true"]:active, .cap[aria-current="true"].is-down { --ty: calc(var(--depth) - 2px); }
+.cap:active > *, .cap.is-down > * { transition-duration: 0.06s; transition-timing-function: linear; }
+
+/* the top face is the thumbnail itself: never blurred, dimmed or covered */
+.cap__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--r) - 4px);
+  background: var(--milk-3);
+  box-shadow: 0 0 0 1px rgba(21, 18, 15, 0.3), 0 2px 0 rgba(60, 24, 8, 0.42);
+  -webkit-user-drag: none;
+}
+
+/* the number: a small cream tab let into the top left corner */
+.cap__num {
+  position: absolute;
+  left: var(--side);
+  top: 0;
+  min-width: 30px;
+  padding: 6px 7px 4px 7px;
+  border-radius: calc(var(--r) - 4px) 0 9px 0;
+  background: var(--milk);
+  color: var(--ink);
+  font: 850 0.9375rem/1 var(--display);
+  font-stretch: 100%;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: 1px 1px 0 rgba(21, 18, 15, 0.28);
+}
+
+/* the LIVE flag on the four videos (still: nothing on this page blinks) */
+.cap__live {
+  position: absolute;
+  right: var(--side);
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 7px 4px 6px;
+  border-radius: 0 calc(var(--r) - 4px) 0 9px;
+  background: var(--ink);
+  color: var(--milk);
+  font: 800 var(--fs-small)/1 var(--display);
+  font-stretch: 75%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cap__live::before {
+  content: "";
+  width: 6px; height: 6px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--red-hi);
+}
+
+/* the legend: the universe's sticker, lapping over the lower right corner */
+.cap__sticker {
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  width: 42%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-position: 100% 100%;
+  transform: translateY(var(--ty)) rotate(7deg);
+  transform-origin: 70% 80%;
+}
+.pad__grid > li:nth-child(even) .cap__sticker { transform: translateY(var(--ty)) rotate(-6deg); }
+
+/* the name: read out on every screen, printed under the cap only where there is room (wide screens) */
+.cap__name {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the tea ring ----------
+   .cap__stain lies over the face (it also carries the key-top glint: two hairlines, nothing more).
+   The ring sits in the lower left corner and runs off the edge, clear of the middle of the
+   picture, the number and the sticker. It shows once the cap has .is-stained. */
+.cap__stain {
+  position: absolute;
+  left: var(--side); right: var(--side);
+  top: 0; bottom: var(--depth);
+  overflow: hidden;
+  border-radius: calc(var(--r) - 4px);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(21, 18, 15, 0.2);
+  pointer-events: none;
+}
+.cap__stain::before, .cap__stain::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transform: rotate(var(--rot, -14deg));
+}
+/* the ring a wet cup leaves: dark at its outer edge, thinning inward, a hair of milk outside it so
+   it still shows on a night sky, a little heavier on one side, and one drip */
+.cap__stain::before {
+  left: var(--rx, -8%);
+  bottom: var(--ry, -10%);
+  width: 54%;
+  height: 51%;
+  background:
+    radial-gradient(circle at 93% 16%, rgba(90, 46, 20, 0.92) 0, rgba(90, 46, 20, 0.92) 1.6px, rgba(255, 244, 224, 0.45) 2.4px, transparent 3.2px),
+    radial-gradient(closest-side at 47% 53%, transparent 79%, rgba(90, 46, 20, 0.5) 86%, transparent 93%),
+    radial-gradient(closest-side, transparent 62%, rgba(90, 46, 20, 0.2) 70%, rgba(90, 46, 20, 0.5) 83%, rgba(90, 46, 20, 0.96) 90%, rgba(90, 46, 20, 0.9) 94.5%, rgba(255, 244, 224, 0.55) 96.5%, transparent 99.5%);
+}
+/* a second, fainter arc where the cup was put down again */
+.cap__stain::after {
+  left: calc(var(--rx, -8%) + 5%);
+  bottom: calc(var(--ry, -10%) - 5%);
+  width: 52%;
+  height: 52%;
+  border: 1.5px solid rgba(90, 46, 20, 0.7);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 52% 48% 46% 54% / 48% 53% 47% 52%;
+}
+/* no two rings sit quite the same way */
+.pad__grid > li:nth-child(3n + 2) .cap__stain { --rot: 38deg; }
+.pad__grid > li:nth-child(3n) .cap__stain { --rot: -52deg; }
+.pad__grid > li:nth-child(4n + 1) .cap__stain { --rx: -12%; --ry: -6%; }
+.pad__grid > li:nth-child(5n) .cap__stain { --rx: -5%; --ry: -14%; }
+/* two pictures keep someone in that corner, so their rings move aside: 03 (the penguins), 09 (his face) */
+.pad__grid > li:nth-child(3) .cap__stain { --rx: -25%; --ry: 21%; }
+.pad__grid > li:nth-child(9) .cap__stain { --rx: -24%; --ry: -24%; }
+
+.cap.is-stained .cap__stain::before { opacity: 0.92; }
+.cap.is-stained .cap__stain::after { opacity: 1; }
+.cap.is-stained .cap__num { background: var(--cardamom); color: var(--milk); }
+
+/* a new ring lands with one short pop (pad.js leaves this class off in calm mode) */
+.cap.is-fresh .cap__stain::before { animation: pad-ring 0.42s var(--ease-out) var(--d, 0s) 1 both; }
+.cap.is-fresh .cap__stain::after { animation: pad-ring-2 0.3s linear calc(var(--d, 0s) + 0.22s) 1 both; }
+@keyframes pad-ring {
+  0% { opacity: 0; transform: rotate(var(--rot, -14deg)) scale(0.4); }
+  55% { opacity: 0.92; transform: rotate(var(--rot, -14deg)) scale(1.13); }
+  100% { opacity: 0.92; transform: rotate(var(--rot, -14deg)) scale(1); }
+}
+@keyframes pad-ring-2 { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- focus: the ring goes round the top face ---------- */
+.cap:focus-visible {
+  outline: 3px solid transparent;               /* drawn only in forced colours */
+  outline-offset: 3px;
+  border-radius: var(--r);
+  box-shadow: 0 3px 0 var(--karak-base), 0 4px 0 1px rgba(21, 18, 15, 0.42);
+}
+.cap:focus-visible .cap__img { box-shadow: var(--ring); }
+
+@media (hover: hover) {
+  .cap:hover .cap__sticker { transform: translateY(var(--ty)) rotate(-3deg) scale(1.14); }
+  .pad__grid > li:nth-child(even) .cap:hover .cap__sticker { transform: translateY(var(--ty)) rotate(4deg) scale(1.14); }
+}
+
+/* ---------- the row under the grid: Esc, Scroll Lock, Run all twelve ---------- */
+.pad__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.1fr) minmax(0, 1.5fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+.pad__row .keycap { display: block; width: 100%; min-width: 0; }
+.pad__row .keycap__top {
+  position: relative;
+  min-height: 52px;
+  margin: 0 4px;
+  padding: 6px 6px 5px;
+  font-size: 1rem;
+  line-height: 0.98;
+}
+/* Scroll Lock has an indicator lamp. It never lights. */
+.pad__scroll .keycap__top { padding-right: 18px; }
+.pad__scroll .keycap__top::after {
+  content: "";
+  position: absolute;
+  right: 7px; top: 7px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #6a5648 0%, #2a201a 55%, #15120F 100%);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(21, 18, 15, 0.25);
+}
+
+/* ---------- universe 13, revealed under the board: a little room above it ---------- */
+.pad .uni--secret { margin-top: clamp(56px, 16vw, 96px); margin-bottom: 0; }
+
+/* ---------- wide screens: six across, names printed on the plate ---------- */
+@media (min-width: 900px) {
+  .pad__board { padding: 28px 28px 26px; }
+  .pad__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 18px; }
+  .pad__grid > li { padding-bottom: 3.35rem; }             /* room for the name: two lines */
+
+  .cap { --depth: 9px; --side: 5px; --r: 16px; }
+  .cap__num { min-width: 38px; padding: 8px 9px 5px; font-size: 1.125rem; border-radius: calc(var(--r) - 4px) 0 11px 0; }
+  .cap__live { padding: 8px 9px 5px 8px; gap: 5px; font-size: 0.875rem; border-radius: 0 calc(var(--r) - 4px) 0 11px; }
+  .cap__live::before { width: 7px; height: 7px; }
+  .cap__sticker { right: -9px; bottom: 1px; width: 43%; }
+
+  .cap__name {
+    left: 0; right: 0;
+    top: calc(100% + 13px);
+    width: auto; height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    color: var(--brew);
+    font-size: var(--fs-small);
+    font-variation-settings: "MONO" 1;
+    font-weight: 560;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .cap[aria-current="true"] .cap__name { color: var(--ink); font-weight: 750; }
+  .cap:hover .cap__name { color: var(--ink); }
+
+  .pad__row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 6px; }
+  .pad__row .keycap { --depth: 8px; }
+  .pad__row .keycap__top { min-height: 56px; margin: 0 5px; font-size: 1.25rem; }
+  .pad__scroll { grid-column: span 2; }
+  .pad__run { grid-column: span 3; }
+  .pad__scroll .keycap__top::after { right: 11px; top: 10px; width: 10px; height: 10px; }
+
+  .pad .uni--secret { margin-top: clamp(96px, 16vh, 170px); }
+}

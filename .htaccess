@@ -3,3 +3,14 @@
   RedirectMatch 301 ^/fun/?$ /Instagram/
   RedirectMatch 301 ^/instagram(/.*)?$ /Instagram$1
 </IfModule>
+
+# Pages, scripts and styles: browsers must ask whether their stored copy is still current
+# instead of reusing it for days, so an update shows on the next visit. An unchanged file
+# is answered with a small "not modified" reply. Pictures, videos and fonts keep the
+# host's long caching.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|json|webmanifest)$">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>

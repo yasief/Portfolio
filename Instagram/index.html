@@ -37,9 +37,20 @@
 <link rel="stylesheet" href="css/trailer.css?v=5">
 <link rel="stylesheet" href="css/launch.css?v=5">
 <script>
-/* Runs before the first paint: marks that scripts work, turns calm mode on early (when the device asks for less motion) so nothing jumps, and keeps the page still under the "Tap to start" card (is-welcome). If the page's scripts did not start, the card is taken away again once the page has loaded, so the page can still be read. */
+/* Runs before the first paint: marks that scripts work, turns calm mode on early (when the device asks for less motion) so nothing jumps, and keeps the page still under the "Tap to start" card (is-welcome).
+   early: on a slow connection the card is on screen for a few seconds before the page's scripts arrive. A tap on it in that time still counts: the card goes at once, and every clip is touched inside that tap, which is what lets it play with its sound later (an iPhone asks for that). Once js/welcome.js looks after the card (data-on), this stands back.
+   If the page's scripts did not start at all, the card is taken away once the page has loaded, so the page can still be read. */
 (function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');d.classList.add('is-welcome');try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-calm');}catch(e){}
-document.addEventListener('DOMContentLoaded',function(){var w=document.getElementById('welcome');if(w&&w.hasAttribute('data-on'))return;d.classList.remove('is-welcome');if(w&&w.parentNode)w.parentNode.removeChild(w);});})();
+function early(e){var w=document.getElementById('welcome'),v,i;
+if(!w||w.hasAttribute('data-on')){document.removeEventListener('click',early,true);return;}
+if(e.isTrusted===false)return;
+document.removeEventListener('click',early,true);
+v=document.getElementsByTagName('video');
+for(i=0;i<v.length;i++){try{v[i].muted=false;v[i].muted=true;}catch(x){}}
+w.className+=' is-leaving';d.classList.remove('is-welcome');
+setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w);},450);}
+document.addEventListener('click',early,true);
+document.addEventListener('DOMContentLoaded',function(){var w=document.getElementById('welcome');if(w&&(w.hasAttribute('data-on')||/is-leaving/.test(w.className)))return;d.classList.remove('is-welcome');if(w&&w.parentNode)w.parentNode.removeChild(w);});})();
 </script>
 </head>
 <body>
@@ -544,7 +555,7 @@ document.addEventListener('DOMContentLoaded',function(){var w=document.getElemen
 <script defer src="js/underside.js?v=6"></script>
 <script defer src="js/trailer.js?v=5"></script>
 <script defer src="js/launch.js?v=5"></script>
-<script defer src="js/welcome.js?v=6"></script>
+<script defer src="js/welcome.js?v=7"></script>
 <script defer src="js/main.js?v=6"></script>
 <!-- Microsoft Clarity: the same loader and project as the portfolio -->
 <script defer src="../js/analytics.js?v=2"></script>

@@ -8,7 +8,10 @@
    with Tab, hears no keys, and its clips wait. A tap or click anywhere on the card, or Enter, Space
    or Esc, lets the visitor in; focus then goes to the Next key.
    The markup is in index.html, so the card is there from the first paint. With scripts off it never
-   shows, and if this script does not start the page takes the card away again (index.html). */
+   shows, and if this script does not start the page takes the card away again (index.html).
+   On a slow connection the card is on screen before this script has arrived. A tap on it in that
+   time is taken by a few lines in index.html: the card goes at once, the clips are freed there, and
+   this script then finds no card to look after. */
 (function () {
   'use strict';
   var FUN = window.FUN, doc = document, root = doc.documentElement;

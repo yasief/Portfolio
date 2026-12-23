@@ -71,7 +71,14 @@
       video.setAttribute('preload', 'none');
       video.setAttribute('aria-hidden', 'true');
       video.src = src;
+      video.setAttribute('tabindex', '-1');
+      video.className = 'underside__src';
       video.addEventListener('error', function () { broken = true; stop(); });
+      /* phones (iPhones above all) pause a muted clip that is not in the page or not on screen, so the
+         source clip sits inside the box, under the canvas, all but invisible; if the phone pauses it
+         anyway while it should run, it is started again */
+      video.addEventListener('pause', function () { if (running()) setTimeout(go, 60); });
+      box.appendChild(video);
       box.appendChild(canvas);
       return true;
     }
@@ -95,7 +102,7 @@
       if (!video && !setup()) { broken = true; return; }
       var p;
       try { p = video.play(); } catch (e) { p = null; }
-      if (p && p.catch) p.catch(function () { stop(); });
+      if (p && p.catch) p.catch(function () { stop(); });   /* e.g. Low Power Mode: tried again on the next tap */
       if (!raf) raf = requestAnimationFrame(draw);
     }
     function stop() {
@@ -114,6 +121,10 @@
     FUN.bus.on('calm', go);
     FUN.bus.on('layer', function (name) { if (name) stop(); else go(); });
     doc.addEventListener('visibilitychange', go);
+    /* a phone that refused to start it by itself (Low Power Mode, data saver) allows it inside a tap */
+    ['touchend', 'pointerdown', 'keydown'].forEach(function (type) {
+      doc.addEventListener(type, function () { if (video && video.paused && running()) go(); }, { capture: true, passive: true });
+    });
   }
 
   FUN.modules.underside = {

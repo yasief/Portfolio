@@ -152,6 +152,7 @@ body{font-family:'Outfit',sans-serif;color:var(--w);overflow:hidden;height:100vh
 ::selection{background:rgba(var(--c1-rgb),0.25);color:var(--w);}
 
 /* CURSOR */
+#cur,#cur2,#cur3{will-change:transform;}
 #cur{width:6px;height:6px;background:var(--c1);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;}
 #cur2{width:32px;height:32px;border:1.5px solid var(--c1);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;opacity:.5;transition:width .3s,height .3s,opacity .3s,border-color .3s;}
 #cur3{width:60px;height:60px;border:1px solid rgba(var(--c1-rgb),.12);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9997;transition:width .5s,height .5s;}

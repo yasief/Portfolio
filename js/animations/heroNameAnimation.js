@@ -599,11 +599,15 @@ if (canvasEl && heroWebGLAvailable()) {
             new IntersectionObserver(es => { heroOnScreen = es[es.length - 1].isIntersecting; }).observe(heroPanel);
         }
 
-        function animate() {
+        let lastFrame = 0;
+        function animate(now) {
             requestAnimationFrame(animate);
-            if (!heroOnScreen || contextLost) return;
+            if (!heroOnScreen || contextLost) { lastFrame = 0; return; }
             const elapsedTime = clock.getElapsedTime();
-            mouse.lerp(targetMouse, 0.1);
+            // Follow the pointer by time (about 45 ms behind), not by frame count, so the
+            // swirl keeps up with the mouse at any refresh rate.
+            const dt = lastFrame ? Math.min(now - lastFrame, 100) : 16.7; lastFrame = now;
+            mouse.lerp(targetMouse, 1 - Math.exp(-dt / 45));
             velocityVariable.material.uniforms.uTime.value = elapsedTime;
             velocityVariable.material.uniforms.uMouse.value.copy(mouse);
             gpuCompute.compute();

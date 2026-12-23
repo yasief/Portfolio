@@ -13,7 +13,23 @@ function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 /* CURSOR */
 const cur=document.getElementById('cur'),cur2=document.getElementById('cur2'),cur3=document.getElementById('cur3');
 let mx=0,my=0,rx=0,ry=0,r3x=0,r3y=0;
-let cursorAnimationId = null; // To store the requestAnimationFrame ID
+let cursorAnimationId = null; // rAF id; -1 = resting until the mouse moves; null = off
+let cursorListening = false, cursorLastT = 0;
+// The dot moves inside the pointer event itself, so it lands on the very next frame the
+// browser draws instead of waiting a frame for this loop. The two rings trail it by a
+// fixed time (about 35 ms and 80 ms), measured in milliseconds rather than frames, so
+// they feel the same at 60 Hz, 144 Hz or when a frame is dropped.
+function cursorLoop(t){
+  const dt=cursorLastT?Math.min(t-cursorLastT,100):16.7; cursorLastT=t;
+  const k2=1-Math.exp(-dt/35), k3=1-Math.exp(-dt/80);
+  rx+=(mx-rx)*k2;ry+=(my-ry)*k2;
+  cur2.style.transform=`translate(${rx-16}px,${ry-16}px)`;
+  r3x+=(mx-r3x)*k3;r3y+=(my-r3y)*k3;
+  cur3.style.transform=`translate(${r3x-30}px,${r3y-30}px)`;
+  // Rest once both rings have caught up; the next mouse move wakes the loop again.
+  if(Math.abs(mx-rx)<.3&&Math.abs(my-ry)<.3&&Math.abs(mx-r3x)<.3&&Math.abs(my-r3y)<.3){cursorLastT=0;cursorAnimationId=-1;return;}
+  cursorAnimationId=requestAnimationFrame(cursorLoop);
+}
 
 function startCursorAnimation() {
   // Only start if elements exist and animation is not already running
@@ -23,20 +39,22 @@ function startCursorAnimation() {
   // real cursor in those cases, so running this loop would leave them with no pointer.
   if (window.matchMedia('(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
 
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-    (function loop(){
-      cur.style.transform=`translate(${mx-3}px,${my-3}px)`;
-      rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
-      cur2.style.transform=`translate(${rx-16}px,${ry-16}px)`;
-      r3x+=(mx-r3x)*.06;r3y+=(my-r3y)*.06;
-      cur3.style.transform=`translate(${r3x-30}px,${r3y-30}px)`;
-      cursorAnimationId = requestAnimationFrame(loop);
-    })();
+    if(!cursorListening){cursorListening=true;
+      document.addEventListener('pointermove',e=>{
+        if(e.pointerType!=='mouse')return;
+        mx=e.clientX;my=e.clientY;
+        if(cursorAnimationId===null)return; // cursor switched off (touch, reduced motion)
+        cur.style.transform=`translate(${mx-3}px,${my-3}px)`;
+        if(cursorAnimationId===-1)cursorAnimationId=requestAnimationFrame(cursorLoop);
+      },{passive:true});
+    }
+    cursorLastT=0;
+    cursorAnimationId=requestAnimationFrame(cursorLoop);
 }
 
 function stopCursorAnimation() {
   if (cursorAnimationId !== null) {
-    cancelAnimationFrame(cursorAnimationId);
+    if (cursorAnimationId !== -1) cancelAnimationFrame(cursorAnimationId);
     cursorAnimationId = null;
     // Optionally reset cursor positions or hide them if needed
   }

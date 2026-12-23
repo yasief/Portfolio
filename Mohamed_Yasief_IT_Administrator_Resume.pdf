@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 6 0 R
+/F1 2 0 R /F2 3 0 R /F3 7 0 R
 >>
 endobj
 2 0 obj
@@ -31,12 +31,19 @@ endobj
 endobj
 6 0 obj
 <<
-/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://mohamedyasief.com)
+>> /Border [ 0 0 0 ] /Rect [ 86.5504 732.9698 203.9296 744.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/Annots [ 4 0 R 5 0 R ] /Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R ] /Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 12 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -44,9 +51,9 @@ endobj
 >> /Type /Page
 >>
 endobj
-8 0 obj
+9 0 obj
 <<
-/Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 12 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -54,25 +61,25 @@ endobj
   /Type /Page
 >>
 endobj
-9 0 obj
-<<
-/PageMode /UseNone /Pages 11 0 R /Type /Catalog
->>
-endobj
 10 0 obj
 <<
-/Author (Mohamed Yasief S) /CreationDate (D:20261223160552+04'00') /Creator (Mohamed Yasief S) /Keywords (IT Administrator, System Administrator, IT Infrastructure, IT Support, Network Security, Google Workspace, Microsoft Azure, iOS, Android, WordPress, Digital Marketing) /ModDate (D:20261223160552+04'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (IT Administrator | System Administrator | Software Engineer) /Title (Mohamed Yasief S - IT Administrator Resume) /Trapped /False
+/PageMode /UseNone /Pages 12 0 R /Type /Catalog
 >>
 endobj
 11 0 obj
 <<
-/Count 2 /Kids [ 7 0 R 8 0 R ] /Type /Pages
+/Author (Mohamed Yasief S) /CreationDate (D:20261223164825+04'00') /Creator (Mohamed Yasief S) /Keywords (IT Administrator, System Administrator, IT Infrastructure, IT Support, Network Security, Google Workspace, Microsoft Azure, iOS, Android, WordPress, Digital Marketing) /ModDate (D:20261223164825+04'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (IT Administrator | System Administrator | Software Engineer) /Title (Mohamed Yasief S - IT Administrator Resume) /Trapped /False
 >>
 endobj
 12 0 obj
 <<
-/Length 8050
+/Count 2 /Kids [ 8 0 R 9 0 R ] /Type /Pages
+>>
+endobj
+13 0 obj
+<<
+/Length 8201
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -103,17 +110,23 @@ BT 1 0 0 1 0 4.2 Tm 13.8 TL /F1 9.6 Tf .854902 .866667 .882353 rg (Phone: ) Tj (
 Q
 Q
 q
-1 0 0 1 46 744.4898 cm
+1 0 0 1 46 730.6898 cm
+q
+BT 1 0 0 1 0 4.2 Tm 13.8 TL /F1 9.6 Tf .854902 .866667 .882353 rg (Portfolio: ) Tj (https://mohamedyasief.com) Tj T* ET
+Q
 Q
 q
-1 0 0 1 46 718.4398 cm
+1 0 0 1 46 730.6898 cm
+Q
+q
+1 0 0 1 46 706.1398 cm
 q
 .360784 .784314 1 rg
 BT 1 0 0 1 0 2.8 Tm /F2 11 Tf 13.8 TL (PROFESSIONAL SUMMARY) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 715.3398 cm
+1 0 0 1 46 703.0398 cm
 q
 .9 w
 1 J
@@ -122,24 +135,24 @@ n 0 0 m 503.2756 0 l S
 Q
 Q
 q
-1 0 0 1 46 628.1398 cm
+1 0 0 1 46 615.8398 cm
 q
 .854902 .866667 .882353 rg
 BT 1 0 0 1 0 72.6 Tm /F1 9.6 Tf 13.7 TL (IT Administrator with 7+ years of experience in system administration, IT infrastructure, network security and technical) Tj T* (support, plus hands-on mobile app development \(iOS and Android\), middleware integration and digital marketing. Sole) Tj T* -0.062374 Tw (IT administrator for a multi-brand business in Dubai: built and launched two production customer apps single-handedly,) Tj T* 0 Tw (managed multi-brand IT infrastructure and coordinated vendors and cross-functional teams. Earlier managed IT) Tj T* (infrastructure, ERP and CRM integration, backup and disaster recovery, and 1st and 2nd level support across 10+) Tj T* (locations in India. Strong in problem-solving, communication and time management.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 628.1398 cm
+1 0 0 1 46 615.8398 cm
 Q
 q
-1 0 0 1 46 602.0898 cm
+1 0 0 1 46 591.2898 cm
 q
 .360784 .784314 1 rg
 BT 1 0 0 1 0 2.8 Tm /F2 11 Tf 13.8 TL (SKILLS) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 598.9898 cm
+1 0 0 1 46 588.1898 cm
 q
 .9 w
 1 J
@@ -148,65 +161,65 @@ n 0 0 m 503.2756 0 l S
 Q
 Q
 q
-1 0 0 1 46 539.1898 cm
+1 0 0 1 46 528.3898 cm
 q
 BT 1 0 0 1 0 45.2 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (IT Administration:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( System Administration, IT Infrastructure Management, IT Operations, Network Administration,) Tj  T* (User Account Management, Google Workspace Administration, IT Support \(Level 1 and Level 2, L1 and L2\),) Tj  T* (Helpdesk Support, End-User Support, Hardware and Software Troubleshooting, Network Troubleshooting, IT Projects,) Tj  T* (System Upgrades, Data Migration, IT Documentation, User Training, Vendor Management, Process Improvement) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 494.1648 cm
+1 0 0 1 46 483.8148 cm
 q
 BT 1 0 0 1 0 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Infrastructure and Security:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Servers, LAN Configuration, Network Security, Firewalls, Antivirus, Encryption,) Tj  T* (Data Backup, Disaster Recovery, Business Continuity, CCTV \(Hikvision PoE NVR, IP Cameras\),) Tj  T* (IP PBX and VoIP \(Yeastar\), POS Systems) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 462.8398 cm
+1 0 0 1 46 452.9398 cm
 q
 BT 1 0 0 1 0 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Cloud and Hosting:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Cloud Services, Microsoft Azure, AWS, Google Cloud Platform, Firebase, Hostinger, cPanel,) Tj  T* (Hosting Migration, Domain Management) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 417.8148 cm
+1 0 0 1 46 408.3648 cm
 q
 BT 1 0 0 1 0 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Software Development:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( iOS, Android \(Java\), Python, JavaScript, Django, WordPress \(CMS\), Website Management,) Tj  T* (Landing Pages, HTML, CSS, Git, Bitbucket, VS Code, BrowserStack, Google Apps Script, Webhooks, Automation,) Tj  T* (Middleware Integration, Stripe Integration, SQL Server Management Studio, SQL Server Profiler, Data Analysis) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 400.1898 cm
+1 0 0 1 46 391.1898 cm
 q
 BT 1 0 0 1 0 4.1 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (ERP, POS and CRM:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Odoo, Zoho CRM, CleanCloud POS, QuickBill, Tally, PagarBook, Reelo, Bill Free Labs) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 355.1648 cm
+1 0 0 1 46 346.6148 cm
 q
 BT 1 0 0 1 0 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Digital Marketing and Analytics:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Meta Ads, Google Ads, TikTok Ads, Apple Search Ads, AppsFlyer, OneLink,) Tj  T* (Microsoft Clarity, Google Analytics, Google Search Console, Looker Studio, Porter Metrics, SEO,) Tj  T* (DoubleTick WhatsApp API and Bot Studio) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 323.8398 cm
+1 0 0 1 46 315.7398 cm
 q
 BT 1 0 0 1 0 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (AI and Creative Tools:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Higgsfield \(Seedance, Kling, GPT Image, FLUX\), Prompt Engineering, AI Video Production,) Tj  T* (Adobe Photoshop, Illustrator, After Effects, Premiere) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 306.2148 cm
+1 0 0 1 46 298.5648 cm
 q
 BT 1 0 0 1 0 4.1 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Productivity:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Microsoft Office \(Word, Excel, PowerPoint, Outlook\), Microsoft Teams, Zoom, Google Meet, Zigjo) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 302.2898 cm
+1 0 0 1 46 295.0898 cm
 Q
 q
-1 0 0 1 46 276.2398 cm
+1 0 0 1 46 270.5398 cm
 q
 .360784 .784314 1 rg
 BT 1 0 0 1 0 2.8 Tm /F2 11 Tf 13.8 TL (WORK EXPERIENCE) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 273.1398 cm
+1 0 0 1 46 267.4398 cm
 q
 .9 w
 1 J
@@ -215,65 +228,65 @@ n 0 0 m 503.2756 0 l S
 Q
 Q
 q
-1 0 0 1 46 268.1398 cm
+1 0 0 1 46 262.4398 cm
 Q
 q
-1 0 0 1 46 253.7398 cm
+1 0 0 1 46 248.0398 cm
 q
 1 1 1 rg
 BT 1 0 0 1 0 3.8 Tm /F2 10.6 Tf 14.4 TL (IT Administrator) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 240.0398 cm
+1 0 0 1 46 234.3398 cm
 q
 BT 1 0 0 1 0 4.1 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Laundrybox LLC) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( | Dubai, UAE | May 2025 - Present) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 225.2398 cm
+1 0 0 1 46 219.5398 cm
 q
 .682353 .717647 .74902 rg
 BT 1 0 0 1 0 3.7 Tm /F3 9.3 Tf 13 TL (Sole IT administrator for a multi-brand laundry and dry-cleaning business \(Laundrybox and Diva Laundry\) in Dubai.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 180.9398 cm
+1 0 0 1 46 175.2398 cm
 q
 BT 1 0 0 1 1.5 31.5 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Mobile app development:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Built and launched the Laundrybox customer app \(iOS and Android\) from scratch, live) Tj T* (since August 2026, then rebuilt and launched the Diva Laundry app from the same codebase, live since October) Tj T* (2026, with Stripe payments and tracking.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 150.5298 cm
+1 0 0 1 46 145.0098 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (App analytics:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Integrated the AppsFlyer SDK for mobile attribution, event tracking and campaign analytics, and) Tj T* (Microsoft Clarity for in-app behaviour analytics and funnel tracking.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 120.1198 cm
+1 0 0 1 46 114.7798 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Testing and release:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed testing on BrowserStack and personally fixed codebase issues before each) Tj T* (release; configured Apple Search Ads and Google Ads app-install campaigns and deep-link infrastructure.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 103.4098 cm
+1 0 0 1 46 98.24976 cm
 q
 BT 1 0 0 1 1.5 4.1 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 4.1 Tm -0.118441 Tw 13.7 TL /F2 9.6 Tf 1 1 1 rg (Systems administration:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Administered Google Workspace \(laundrybox.com\), user accounts and org-wide security.) Tj T* 0 Tw ET
 Q
 Q
 q
-1 0 0 1 46 72.99976 cm
+1 0 0 1 46 68.01976 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Middleware and integrations:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed Azure middleware connecting CleanCloud POS to the apps and) Tj T* (WhatsApp ordering bots.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 42.58976 cm
+1 0 0 1 46 37.78976 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Infrastructure:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Maintained Hikvision PoE CCTV \(16-channel NVR, IP camera deployment and configuration\) and) Tj T* (configured a Yeastar PBX integrated with Zoho CRM for call tracking.) Tj T* ET
@@ -282,7 +295,7 @@ Q
  
 endstream
 endobj
-13 0 obj
+14 0 obj
 <<
 /Length 9460
 >>
@@ -302,155 +315,155 @@ BT 1 0 0 1 11.5 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Hosting and web:) Tj /F1 9.
 Q
 Q
 q
-1 0 0 1 46 728.3798 cm
+1 0 0 1 46 728.5598 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Marketing operations:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Set up Meta Ads, Google Ads and TikTok Ads accounts and Business Centres for both) Tj T* (brands, and coordinated SEO agency onboarding and Search Console and Analytics access.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 684.2698 cm
+1 0 0 1 46 684.6298 cm
 q
 BT 1 0 0 1 1.5 31.5 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Reporting automation:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Built automated reporting from AppsFlyer to Google Sheets to Porter Metrics and Looker) Tj T* (Studio, DoubleTick lead tracking via webhooks into Google Sheets, and daily performance reports on) Tj T* (new-customer, conversion-rate and CSA metrics.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 667.5598 cm
+1 0 0 1 46 668.0998 cm
 q
 BT 1 0 0 1 1.5 4.1 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 4.1 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Chatbots:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed WhatsApp chatbot flows in DoubleTick Bot Studio for customer ordering.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 623.4498 cm
+1 0 0 1 46 624.1698 cm
 q
 BT 1 0 0 1 1.5 31.5 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (AI video production:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Produced AI-generated promo videos, CTWA reel ads and per-service promos with) Tj T* (Higgsfield \(Seedance, Kling, GPT Image, FLUX\), from script and character sheets to prompt engineering, QC,) Tj T* (colour grading and delivery for Meta, Google and TikTok.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 593.0398 cm
+1 0 0 1 46 593.9398 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Vendor management:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Coordinated IDS Logic \(middleware developer\), marketing consultants, SEO agencies and) Tj T* (the creative team; managed CleanCloud POS escalations and B2B contract price-list configurations.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 562.6298 cm
+1 0 0 1 46 563.7098 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Stakeholder management:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Led AI SEO agency evaluation and selection on behalf of the CEO, and directed the) Tj T* (full exit and handover of the previous marketing agency, reclaiming all platform access.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 551.8698 cm
+1 0 0 1 46 554.6298 cm
 Q
 q
-1 0 0 1 46 551.8698 cm
+1 0 0 1 46 554.6298 cm
 Q
 q
-1 0 0 1 46 537.4698 cm
+1 0 0 1 46 540.2298 cm
 q
 1 1 1 rg
 BT 1 0 0 1 0 3.8 Tm /F2 10.6 Tf 14.4 TL (IT Administrator) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 523.7698 cm
+1 0 0 1 46 526.5298 cm
 q
 BT 1 0 0 1 0 4.1 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (The Muffin House / Yumm Bites / Mfoods) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( | Kerala and Bangalore, India | February 2021 - March 2025) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 508.9698 cm
+1 0 0 1 46 511.7298 cm
 q
 .682353 .717647 .74902 rg
 BT 1 0 0 1 0 3.7 Tm /F3 9.3 Tf 13 TL (IT operations for multiple food-service brands: day-to-day technology, network infrastructure and business systems.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 478.3698 cm
+1 0 0 1 46 481.1298 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (System administration:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed IT infrastructure \(servers, networks, hardware\), internal IT systems and user) Tj T* (accounts across branches in Kerala and Bangalore, ensuring high performance and uptime.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 447.9598 cm
+1 0 0 1 46 450.8998 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Network security:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Implemented and monitored security protocols, including firewalls, antivirus software and) Tj T* (encryption, to protect data and systems from cyber threats.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 417.5498 cm
+1 0 0 1 46 420.6698 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Technical support:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Provided 1st and 2nd level support, resolving hardware, software and network issues across) Tj T* (multiple branches.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 387.1398 cm
+1 0 0 1 46 390.4398 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (IT projects:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Led system upgrades for 10+ locations, reducing downtime by 25%; upgraded the IT infrastructure to) Tj T* (integrated services, improving scalability and reducing costs; and optimised network speed and reliability.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 356.7298 cm
+1 0 0 1 46 360.2098 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (ERP integration:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed the integration of a new ERP system with the finance and operations teams, including) Tj T* (data migration, and trained 50+ employees on ERP systems, improving adoption rates by 30%.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 326.3198 cm
+1 0 0 1 46 329.9798 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (CRM and digital marketing:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Implemented a new CRM system that improved lead tracking and conversion rates by) Tj T* (20%, and played a key role in digital marketing campaigns that increased online engagement by 35%.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 309.6098 cm
+1 0 0 1 46 313.4498 cm
 q
 BT 1 0 0 1 1.5 4.1 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 4.1 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Backup and recovery:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed data backup and disaster recovery plans for business continuity.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 279.1998 cm
+1 0 0 1 46 283.2198 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (POS, CCTV and vendors:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Managed POS systems and business application support; installed and maintained) Tj T* (CCTV systems for security compliance; coordinated IT equipment, software and connectivity vendors within budget.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 235.0898 cm
+1 0 0 1 46 239.2898 cm
 q
 BT 1 0 0 1 1.5 31.5 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 31.5 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Leadership:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Led IT, sales and marketing operations across the three brands with department heads, mentored) Tj T* (team members, ran regular cross-department meetings and implemented process improvements; streamlined IT for) Tj T* (a 15% increase in overall efficiency.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 204.6798 cm
+1 0 0 1 46 209.0598 cm
 q
 BT 1 0 0 1 1.5 17.8 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 BT 1 0 0 1 11.5 17.8 Tm 13.7 TL /F2 9.6 Tf 1 1 1 rg (Documentation and training:) Tj /F1 9.6 Tf .854902 .866667 .882353 rg ( Maintained detailed IT process and configuration records and trained employees on) Tj T* (new systems and software.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 201.6698 cm
+1 0 0 1 46 206.2298 cm
 Q
 q
-1 0 0 1 46 175.6198 cm
+1 0 0 1 46 181.6798 cm
 q
 .360784 .784314 1 rg
 BT 1 0 0 1 0 2.8 Tm /F2 11 Tf 13.8 TL (CERTIFICATIONS) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 172.5198 cm
+1 0 0 1 46 178.5798 cm
 q
 .9 w
 1 J
@@ -459,7 +472,7 @@ n 0 0 m 503.2756 0 l S
 Q
 Q
 q
-1 0 0 1 46 153.8198 cm
+1 0 0 1 46 159.8798 cm
 q
 BT 1 0 0 1 1.5 4.1 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 .854902 .866667 .882353 rg
@@ -467,7 +480,7 @@ BT 1 0 0 1 11.5 4.1 Tm /F1 9.6 Tf 13.7 TL (Junior Python Developer Certification
 Q
 Q
 q
-1 0 0 1 46 137.1098 cm
+1 0 0 1 46 143.3498 cm
 q
 BT 1 0 0 1 1.5 4.1 Tm /F1 9.6 Tf 11.52 TL .360784 .784314 1 rg (\225) Tj ET
 .854902 .866667 .882353 rg
@@ -475,17 +488,17 @@ BT 1 0 0 1 11.5 4.1 Tm /F1 9.6 Tf 13.7 TL (Digital Media and Office Tools Certif
 Q
 Q
 q
-1 0 0 1 46 134.0998 cm
+1 0 0 1 46 140.5198 cm
 Q
 q
-1 0 0 1 46 108.0498 cm
+1 0 0 1 46 115.9698 cm
 q
 .360784 .784314 1 rg
 BT 1 0 0 1 0 2.8 Tm /F2 11 Tf 13.8 TL (EDUCATION) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 104.9498 cm
+1 0 0 1 46 112.8698 cm
 q
 .9 w
 1 J
@@ -494,29 +507,29 @@ n 0 0 m 503.2756 0 l S
 Q
 Q
 q
-1 0 0 1 46 85.94976 cm
+1 0 0 1 46 93.86976 cm
 q
 BT 1 0 0 1 0 4 Tm 14 TL /F2 10 Tf 1 1 1 rg (Bachelor of Technology \(B.Tech\), Mechanical Engineering) Tj /F1 10 Tf .854902 .866667 .882353 rg ( | 2021 - 2024) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 72.24976 cm
+1 0 0 1 46 80.16976 cm
 q
 .854902 .866667 .882353 rg
 BT 1 0 0 1 0 4.1 Tm /F1 9.6 Tf 13.7 TL (PRIST College of Engineering, Chennai, India) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 67.94976 cm
+1 0 0 1 46 76.46976 cm
 Q
 q
-1 0 0 1 46 53.94976 cm
+1 0 0 1 46 62.46976 cm
 q
 BT 1 0 0 1 0 4 Tm 14 TL /F2 10 Tf 1 1 1 rg (Higher Secondary Schooling) Tj /F1 10 Tf .854902 .866667 .882353 rg ( | 2015) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 40.24976 cm
+1 0 0 1 46 48.76976 cm
 q
 .854902 .866667 .882353 rg
 BT 1 0 0 1 0 4.1 Tm /F1 9.6 Tf 13.7 TL (M.V.H.S.S Arumanoor, Kerala, India | Kerala Board of Public Examination) Tj T* ET
@@ -526,7 +539,7 @@ Q
 endstream
 endobj
 xref
-0 14
+0 15
 0000000000 65535 f 
 0000000061 00000 n 
 0000000112 00000 n 
@@ -534,23 +547,24 @@ xref
 0000000331 00000 n 
 0000000499 00000 n 
 0000000681 00000 n 
-0000000796 00000 n 
-0000001025 00000 n 
-0000001230 00000 n 
-0000001299 00000 n 
-0000001823 00000 n 
-0000001889 00000 n 
-0000009991 00000 n 
+0000000857 00000 n 
+0000000972 00000 n 
+0000001207 00000 n 
+0000001412 00000 n 
+0000001482 00000 n 
+0000002006 00000 n 
+0000002072 00000 n 
+0000010325 00000 n 
 trailer
 <<
 /ID 
-[<364c9d40a457263250022edad1f47c99><364c9d40a457263250022edad1f47c99>]
+[<2652f0b14674ab2ce6ca7d699f2644d2><2652f0b14674ab2ce6ca7d699f2644d2>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 10 0 R
-/Root 9 0 R
-/Size 14
+/Info 11 0 R
+/Root 10 0 R
+/Size 15
 >>
 startxref
-19503
+19837
 %%EOF

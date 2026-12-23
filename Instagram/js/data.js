@@ -75,6 +75,7 @@
       soundOn: 'Sound on',
       soundOff: 'Mute',
       soundTap: 'Tap for sound',
+      playTap: 'Tap to play',
       play: 'Play',
       pause: 'Pause',
       esc: 'You found the secret one!',

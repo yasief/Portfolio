@@ -64,7 +64,10 @@
         var id = a.getAttribute('data-cap');
         if (!FUN.nav.go(id, { by: 'pad' })) return;          // no such stop: let the link jump by itself
         e.preventDefault();
-        follow(a, FUN.byId(id), e.detail === 0, true);
+        var u = FUN.byId(id);
+        /* still inside the tap, so the browser lets a clip start with its sound */
+        if (u && u.kind === 'video' && FUN.media && FUN.media.arrive) FUN.media.arrive(u.media);
+        follow(a, u, e.detail === 0, true);
       });
       /* phones only show :active on a tap when something listens for touches */
       board.addEventListener('touchstart', function () { /* nothing to do */ }, { passive: true });

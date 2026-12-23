@@ -20,7 +20,8 @@
     var r = v.getBoundingClientRect();
     return name(v) + ' ' + (v.paused ? 'PAUSED' : 'playing') + (v.muted ? ' muted' : ' sound') +
       ' rs' + v.readyState + ' ns' + v.networkState + (v.error ? ' ERR' + v.error.code : '') +
-      ' t' + v.currentTime.toFixed(1) + (r.bottom > 0 && r.top < innerHeight ? ' onscreen' : '');
+      ' t' + v.currentTime.toFixed(1) + (r.bottom > 0 && r.top < innerHeight ? ' onscreen' : '') +
+      (v.__funWant ? ' want' : '') + (v.__funFree ? ' free' : '') + (v.__funStuck ? ' STUCK' : '');
   }
   function draw() {
     var box = document.getElementById('fun-debug');
@@ -39,7 +40,8 @@
     var lines = [
       navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120),
       'reduce motion ' + (mq ? 'ON' : 'off') + ' | calm ' + (window.FUN && FUN.calm ? FUN.calm.on : '?') +
-        ' | tapped ' + act + ' | webgl ' + gl + ' | saveData ' + !!(navigator.connection && navigator.connection.saveData)
+        ' | tapped ' + act + ' | webgl ' + gl + ' | saveData ' + !!(navigator.connection && navigator.connection.saveData) +
+        ' | sound wanted ' + (window.FUN && FUN.state ? FUN.state.soundWanted : '?')
     ];
     Array.prototype.forEach.call(document.querySelectorAll('[data-wave]'), function (b) {
       lines.push('[' + (b.className.split(' ')[0]) + '] ' + (b.classList.contains('is-live') ? 'LIVE' : 'still'));

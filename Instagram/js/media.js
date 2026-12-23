@@ -2,9 +2,11 @@
    The four video universes.
      playing      core.js (FUN.media) plays the clip on screen, looping, from the start each time it
                   arrives, with sound once the visitor has tapped anything on the page.
-     sound key    one small round key at each clip's lower right: sound on or off for every clip.
+     sound key    one small round key at each clip's lower right: sound on or off for every clip,
+                  for this visit. While sound is off it is a white "Sound on" pill.
      tap for sound  while a clip plays silent (browsers allow no sound before the visitor's first
                   tap), a big "Tap for sound" button sits in its middle; any tap on the page works.
+                  If the browser would not start the clip at all, the button says "Tap to play".
      tap          a tap or click on the clip pauses it; another plays it again. A big play sign
                   shows while it is paused. Space or Enter does the same when the clip has focus.
      resting      the background stops drawing while a clip covers 70% of the screen, and on a phone
@@ -47,23 +49,25 @@
       /* ----- the keys follow the clip ----- */
       function render(it) {
         var v = it.video, playing = isPlaying(v), sound = !v.muted;
-        /* "Tap for sound": the visitor wants sound but the browser is still holding it back */
-        var waiting = !sound && FUN.state.soundWanted !== false && !FUN.media.soundAllowed();
+        var off = FUN.state.soundWanted === false;          // the visitor turned sound off for this visit
+        /* the browser would not start this clip at all (Low Power Mode, data saver): a tap plays it */
+        var stuck = !playing && !!v.__funStuck && !v.__funStopped && FUN.media.best === v;
         flag(it.frame, 'is-playing', playing);
         flag(it.frame, 'is-sound', sound);
-        flag(it.frame, 'is-paused', !playing && !!it.started);
-        /* a big "Tap for sound" button in the middle of the clip while it plays silent but the
-           visitor has not turned sound off (browsers keep every page silent until its first tap) */
-        flag(it.frame, 'is-silent', playing && !sound && FUN.state.soundWanted !== false);
-        flag(it.snd, 'is-ask', false);
-        setText(it.sndText, waiting ? copy.soundTap : sound ? copy.soundOff : copy.soundOn);
+        flag(it.frame, 'is-paused', !playing && !!it.started && !stuck);
+        /* the big button in the middle of the clip: "Tap for sound" while the browser holds the
+           sound back (every page is silent until its first tap), "Tap to play" when it is stuck */
+        flag(it.frame, 'is-silent', stuck || (playing && !sound && !off));
+        setText(it.tapText, stuck ? copy.playTap : copy.soundTap);
+        /* sound turned off by the visitor: the small key becomes a clear white "Sound on" pill */
+        flag(it.snd, 'is-ask', playing && !sound && off);
+        setText(it.sndText, sound ? copy.soundOff : off ? copy.soundOn : copy.soundTap);
       }
       function renderAll() { items.forEach(render); }
 
       function togglePlay(video) {
         if (FUN.layer.isOpen()) return;
-        /* the visitor's first tap on a silent clip turns its sound on; it does not pause it as well */
-        if (Date.now() - (FUN.media.unmutedAt || 0) < 800) return;
+        /* a tap on a clip the browser is keeping silent turns its sound on; it does not pause it as well */
         if (isPlaying(video) && video.muted && FUN.state.soundWanted !== false) { FUN.media.setSound(video, true); return; }
         if (isPlaying(video)) FUN.media.stop(video); else FUN.media.start(video);
       }
@@ -95,12 +99,13 @@
           title ? util.el('span', { class: 'sr-only', text: ': ' + title }) : null
         ]);
         var sign = util.el('span', { class: 'frame__playsign', 'aria-hidden': 'true', html: ICON_PLAY });
+        var tapText = util.el('span', { text: copy.soundTap });
         var tap = util.el('button', { class: 'frame__soundtap', type: 'button' }, [
           util.el('span', { class: 'frame__soundtap-icon', html: ICON_ON }),
-          util.el('span', { text: copy.soundTap }),
+          tapText,
           title ? util.el('span', { class: 'sr-only', text: ': ' + title }) : null
         ]);
-        var it = { video: video, frame: frame, universe: u, snd: snd, sndText: sndText, started: false };
+        var it = { video: video, frame: frame, universe: u, snd: snd, sndText: sndText, tapText: tapText, started: false };
 
         snd.addEventListener('click', function () { toggleSound(video); });
         video.addEventListener('click', function () { togglePlay(video); });

@@ -68,6 +68,8 @@
       var u = a ? FUN.byId('u' + a.getAttribute('href').slice(1)) : null;
       if (!u || !FUN.nav.go(u.id, { by: 'sticker' })) return;
       e.preventDefault();
+      /* still inside the tap, so the browser lets a clip start with its sound */
+      if (u.kind === 'video' && FUN.media && FUN.media.arrive) FUN.media.arrive(u.media);
     });
   }
 

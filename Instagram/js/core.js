@@ -1098,88 +1098,186 @@
   };
 
   /* ---------- video: inline, looping, only the most visible clip plays ----------
-     Sound is on by default. Browsers only allow sound after the visitor has tapped, clicked or
-     pressed a key on the page, so until then a clip plays muted and its sound key says "Tap for
-     sound". Each time a clip becomes the one on screen it starts again from the beginning. The
-     visitor's own choices (sound off, a paused clip) are kept until they change them. */
+     Every clip is meant to be heard. The browser decides when that is allowed:
+       - no page may make sound before the visitor's first real tap, click or key press, and
+         scrolling does not count. Until then a clip plays silent and shows "Tap for sound";
+       - an iPhone gives sound one clip at a time: only a clip that was touched inside a tap may
+         play with sound later, when the page scrolls to it. So every tap passes over all the
+         clips (freeClip);
+       - some phones (Low Power Mode, data saver) will not start a clip by themselves at all.
+         That clip shows "Tap to play", and the next tap anywhere starts it.
+     So the page always tries with sound first and carries on silent when the browser says no.
+     Each time a clip becomes the one on screen it starts again from the beginning. The mute key
+     lasts for this visit only: a saved "sound off" would silence every later visit. */
   var vids = [], ratios = typeof WeakMap === 'function' ? new WeakMap() : null, io = null, held = null;
-  var touched = false;                                    // has the visitor tapped, clicked or pressed a key yet
+  var tapped = false;                                     // a real tap, click or key press has happened (a scroll is not one)
   function activated() {
-    if (touched) return true;
+    if (tapped) return true;
     var ua = navigator.userActivation;
     return !!(ua && ua.hasBeenActive);
   }
   function wantsSound() { return FUN.state.soundWanted !== false && activated(); }
+  function wanted(v) { return !!v.__funWant && !held && !doc.hidden; }      // this clip is meant to be playing now
+  function tell(v, on, blocked) { FUN.bus.emit('sound', { on: !!on, video: v || null, blocked: !!blocked }); }
+  /* the browser will not give this clip its sound yet: it carries on silent and asks for a tap */
+  function silence(v) {
+    v.__funFree = false;                                  // the next tap frees it again
+    v.muted = true;
+    tell(v, false, true);
+  }
   function safePlay(v) {
     var p;
     try { p = v.play(); } catch (e) { p = null; }
     if (p && p.catch) p.catch(function () {
-      /* the browser refused to play with sound: play muted, and the sound key asks for a tap */
-      if (v.muted) return;
-      v.muted = true;
-      FUN.bus.emit('sound', { on: false, video: v, blocked: true });
-      var q;
-      try { q = v.play(); } catch (e) { q = null; }
-      if (q && q.catch) q.catch(function () { /* the poster stays; a tap plays it */ });
+      if (!wanted(v) || !v.paused) return;                // we stopped it ourselves, or a later try got it going
+      if (!v.muted) { silence(v); safePlay(v); return; }  // refused with sound: once more without
+      v.__funStuck = true;                                // refused even silent: the clip shows "Tap to play"
+      tell(v, false, true);
     });
   }
-  /* bring one clip in: from the start, with sound when the visitor wants it. Before their first tap
-     the browser may still allow sound (a site they visit often); if it refuses, safePlay falls back
-     to muted and the sound key asks for a tap. */
+  /* the browser paused a clip that is meant to be playing (an iPhone does it to a clip that was
+     given sound outside a tap): carry on silent. After three tries it is left for a tap. */
+  function onPause(v) {
+    if (!wanted(v)) return;                               // we paused it ourselves
+    setTimeout(function () {
+      if (!wanted(v) || !v.paused || v.__funStuck) return;
+      v.__funTries = (v.__funTries || 0) + 1;
+      if (v.__funTries > 3) { v.__funStuck = true; tell(v, false, true); return; }
+      if (!v.muted) silence(v);
+      safePlay(v);
+    }, 150);
+  }
+  /* bring one clip in: from the start, with sound unless the visitor turned sound off */
   function arrive(v) {
     if (v.__funStopped) return;
+    v.__funWant = true;
+    v.__funStuck = false;
+    v.__funTries = 0;
     try { if (v.currentTime > 0.05) v.currentTime = 0; } catch (e) { /* not loaded yet */ }
     v.muted = FUN.state.soundWanted === false;
     safePlay(v);
   }
+  function letGo(v) {
+    v.__funWant = false;
+    if (!v.paused) v.pause();
+    v.muted = true;
+  }
   function pick() {
     if (held) return;                                     // a full-screen layer has taken over playback
-    var best = null, bestR = 0.55, now = Date.now();
+    var best = null, bestR = 0.55, now = Date.now(), coming = null;
     vids.forEach(function (v) {
       var r = ratios ? (ratios.get(v) || 0) : 0;
       if (r > bestR) { bestR = r; best = v; }
+      if (v.__funArriving && now - v.__funArriving < 2000) coming = v;
     });
     vids.forEach(function (v) {
       if (v === best) {
         if (doc.hidden) { if (!v.paused) v.pause(); return; }   /* clips play in calm mode too: he wants them always on */
-        if (v.paused && !v.__funStopped) arrive(v);
-      } else if (v.__funArriving && now - v.__funArriving < 2000) {
+        /* not while a tap is sending the page to another clip (this one is being left), and not a
+           clip the browser refused to start: that one waits for a tap */
+        if (v.paused && !v.__funStopped && !v.__funStuck && (!coming || coming === v)) arrive(v);
+      } else if (v === coming) {
         /* a tap just sent the page here: it is still scrolling into view, so let it play on */
       } else {
-        if (!v.paused) v.pause();
+        letGo(v);
         v.__funStopped = false;
         v.__funManual = false;
         v.__funArriving = 0;
-        v.muted = true;
+        v.__funStuck = false;
       }
     });
     var changed = FUN.media.best !== best;
     if (changed) FUN.media.best = best;
     if (changed) FUN.bus.emit('video', best);
   }
-  FUN.state.soundWanted = FUN.store.get('sound', true) !== false;
-  function markTouched() {
-    if (touched) return;
-    touched = true;
-    /* the first tap anywhere: the clip on screen gets its sound now (inside the tap, so it is allowed) */
-    var v = FUN.media && FUN.media.best;
-    if (v && !v.paused && v.muted && FUN.state.soundWanted) {
-      FUN.media.unmutedAt = Date.now();                   // this tap was for sound: it must not also pause the clip
-      v.muted = false;
+  FUN.state.soundWanted = true;                           // every visit starts with sound wanted
+  FUN.store.remove('sound');                              // an older version kept "sound off" for good: forget it
+
+  /* ----- a real tap, click or key press: the moment the browser lets sound through ----- */
+  var CONTROL = 'a[href], button, input, select, textarea, summary, label, video, .frame--video, [role="button"], [role="switch"], [contenteditable]';
+  function onControl(e) { var t = e && e.target; return !!(t && t.closest && t.closest(CONTROL)); }
+  /* does the browser count this event as the visitor acting? A click made by a script is not, and
+     neither is a key it ignores (Esc, a key held down). */
+  function real(e) {
+    if (e && e.isTrusted === false) return false;
+    var ua = navigator.userActivation;
+    return !ua || ua.isActive;
+  }
+  /* a clip that was touched inside a tap may play with sound from then on (what an iPhone asks for) */
+  function freeClip(v) {
+    if (v.__funFree || !v.paused) return;                 // a playing clip is looked after by wake()
+    v.__funFree = true;
+    if (!v.muted) return;
+    try { v.muted = false; v.muted = true; } catch (e) { /* fine */ }
+  }
+  function freeAll() {
+    tapped = true;
+    touched = true;                                       // the visitor has taken over (FUN.nav.arrive)
+    vids.forEach(freeClip);
+    FUN.bus.emit('gesture');                              // the see-through clips take the same chance (underside.js)
+  }
+  /* the clip on screen gets its sound, or starts if the browser had refused to start it */
+  function wake() {
+    if (held || doc.hidden || aim) return;                // a layer is open, or the page is on its way somewhere else
+    var v = FUN.media.best;
+    if (!v || !v.__funWant) return;                       // none on screen, or the visitor paused it, or it is being left
+    var on = FUN.state.soundWanted !== false;
+    if (v.paused) {
+      v.__funStuck = false;
+      v.__funTries = 0;
+      v.__funFree = true;
+      v.muted = !on;
       safePlay(v);
-      FUN.bus.emit('sound', { on: true, video: v });
+      tell(v, on);
+    } else if (v.muted && on) {
+      v.__funTries = 0;
+      v.__funFree = true;
+      v.muted = false;
+      tell(v, true);
     }
   }
-  ['pointerdown', 'keydown', 'touchend'].forEach(function (type) { doc.addEventListener(type, markTouched, true); });
+  /* a finger that moved was a scroll, and one that stayed down was a long press: phones give no
+     sound for either, only for a tap */
+  var tapX = 0, tapY = 0, tapAt = 0, tapOk = false;
+  doc.addEventListener('touchstart', function (e) {
+    var t = e.touches;
+    tapOk = !!t && t.length === 1;
+    if (tapOk) { tapX = t[0].clientX; tapY = t[0].clientY; tapAt = Date.now(); }
+  }, { capture: true, passive: true });
+  doc.addEventListener('touchmove', function (e) {
+    var t = e.touches && e.touches[0];
+    if (!t || Math.abs(t.clientX - tapX) > 10 || Math.abs(t.clientY - tapY) > 10) tapOk = false;
+  }, { capture: true, passive: true });
+  doc.addEventListener('touchcancel', function () { tapOk = false; }, { capture: true, passive: true });
+  doc.addEventListener('touchend', function (e) {
+    var ok = tapOk && !(e.touches && e.touches.length) && Date.now() - tapAt < 700 && e.isTrusted !== false;
+    tapOk = false;
+    /* the browser says there was a tap before, and that this is not one: believe it */
+    var ua = navigator.userActivation;
+    if (!ok || (ua && !ua.isActive && ua.hasBeenActive)) return;
+    freeAll();
+    if (!onControl(e)) wake();                            // a key, a link or the clip itself acts in its own click, which comes next
+  }, { capture: true, passive: true });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || !real(e)) return;
+    freeAll();
+    if (e.key !== 'Enter' && !onControl(e)) wake();       // Enter is the Next key: the next clip gets the sound
+  }, true);
+  doc.addEventListener('click', function (e) { if (e.isTrusted !== false) freeAll(); }, true);
+  /* after the click has done its own work (the mute key, a pause, the Next key): if a clip is still
+     on screen and silent, this click gives it its sound too */
+  doc.addEventListener('click', function (e) { if (e.isTrusted !== false) wake(); });
+
   FUN.media = {
     best: null,
-    unmutedAt: 0,
     /* Register a <video muted playsinline loop preload="none">; it plays while it is the most visible one. */
     watch: function (video) {
       if (vids.indexOf(video) !== -1) return;
       video.muted = true;
       video.loop = true;
       video.setAttribute('playsinline', '');
+      video.addEventListener('pause', function () { onPause(video); });
+      video.addEventListener('playing', function () { video.__funStuck = false; });
       vids.push(video);
       if (!io && 'IntersectionObserver' in window) {
         io = new IntersectionObserver(function (entries) {
@@ -1192,6 +1290,7 @@
     unwatch: function (video) {
       vids = vids.filter(function (v) { return v !== video; });
       if (io) io.unobserve(video);
+      video.__funWant = false;
       try { video.pause(); } catch (e) { /* not playing */ }
     },
     /* A full-screen layer pauses the page's clips (and may play its own). */
@@ -1204,23 +1303,43 @@
     /* Called inside the tap that sends the page to this clip, so the browser lets it play with sound. */
     arrive: function (video) {
       if (!video || held || vids.indexOf(video) === -1) return;
-      touched = true;
-      vids.forEach(function (v) { if (v !== video) { if (!v.paused) v.pause(); v.muted = true; } });
+      tapped = true;
+      vids.forEach(function (v) { if (v !== video) letGo(v); });
       video.__funStopped = false;
       video.__funArriving = Date.now();
+      video.__funFree = true;
       arrive(video);
+      setTimeout(pick, 2100);                             // once it has had time to arrive, the usual rule decides again
     },
     /* The visitor tapped the clip to pause it, or to play it again. */
-    stop: function (video) { video.__funStopped = true; video.__funManual = false; try { video.pause(); } catch (e) { /* fine */ } },
-    start: function (video) { video.__funStopped = false; video.__funManual = true; video.muted = !wantsSound(); safePlay(video); },
-    /* The sound key: the visitor's choice, kept for every clip and for the next visit. */
+    stop: function (video) {
+      video.__funStopped = true;
+      video.__funManual = false;
+      video.__funWant = false;
+      try { video.pause(); } catch (e) { /* fine */ }
+    },
+    start: function (video) {
+      video.__funStopped = false;
+      video.__funManual = true;
+      video.__funWant = true;
+      video.__funStuck = false;
+      video.__funTries = 0;
+      video.__funFree = true;
+      video.muted = FUN.state.soundWanted === false;
+      safePlay(video);
+    },
+    /* The sound key: on or off for every clip, until the visitor changes it or leaves. Called inside a tap. */
     setSound: function (video, on) {
-      touched = true;
-      FUN.state.soundWanted = !!on;
-      FUN.store.set('sound', !!on);
+      on = !!on;
+      tapped = true;
+      FUN.state.soundWanted = on;
       vids.forEach(function (v) { if (v !== video) v.muted = true; });
-      if (video) { video.muted = !on; if (video.paused && !video.__funStopped) safePlay(video); }
-      FUN.bus.emit('sound', { on: !!on, video: video || null });
+      if (video) {
+        video.muted = !on;
+        if (on) { video.__funFree = true; video.__funTries = 0; }
+        if (video.paused && !video.__funStopped) { video.__funWant = true; video.__funStuck = false; safePlay(video); }
+      }
+      tell(video, on);
     },
     soundAllowed: wantsSound,
     list: function () { return vids.slice(); },

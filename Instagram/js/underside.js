@@ -27,7 +27,28 @@
   }
   function startWave(box) {
     var src = box.getAttribute('data-wave');
-    var canvas = null, gl = null, tex = null, video = null, inView = false, ready = false, raf = 0, broken = false;
+    var canvas = null, gl = null, tex = null, video = null, inView = false, ready = false, raf = 0, broken = false, freed = false, covered = false;
+
+    /* the source clip: made when the box first comes near the screen, or at the visitor's first tap */
+    function makeVideo() {
+      if (video) return;
+      video = doc.createElement('video');
+      video.muted = true;
+      video.loop = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('preload', 'none');
+      video.setAttribute('aria-hidden', 'true');
+      video.src = src;
+      video.setAttribute('tabindex', '-1');
+      video.className = 'underside__src';
+      video.addEventListener('error', function () { broken = true; stop(); });
+      /* phones (iPhones above all) pause a muted clip that is not in the page or not on screen, so the
+         source clip sits inside the box, under the canvas, all but invisible; if the phone pauses it
+         anyway while it should run, it is started again */
+      video.addEventListener('pause', function () { if (running()) setTimeout(go, 60); });
+      box.insertBefore(video, canvas && canvas.parentNode === box ? canvas : null);
+    }
 
     function setup() {
       canvas = doc.createElement('canvas');
@@ -63,22 +84,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.clearColor(0, 0, 0, 0);
 
-      video = doc.createElement('video');
-      video.muted = true;
-      video.loop = true;
-      video.setAttribute('muted', '');
-      video.setAttribute('playsinline', '');
-      video.setAttribute('preload', 'none');
-      video.setAttribute('aria-hidden', 'true');
-      video.src = src;
-      video.setAttribute('tabindex', '-1');
-      video.className = 'underside__src';
-      video.addEventListener('error', function () { broken = true; stop(); });
-      /* phones (iPhones above all) pause a muted clip that is not in the page or not on screen, so the
-         source clip sits inside the box, under the canvas, all but invisible; if the phone pauses it
-         anyway while it should run, it is started again */
-      video.addEventListener('pause', function () { if (running()) setTimeout(go, 60); });
-      box.appendChild(video);
+      makeVideo();
       box.appendChild(canvas);
       return true;
     }
@@ -96,10 +102,10 @@
       if (!ready) { ready = true; box.classList.add('is-live'); }
       if (running()) raf = requestAnimationFrame(draw);
     }
-    function running() { return inView && !broken && !doc.hidden; }   /* runs in calm mode too */
+    function running() { return inView && !broken && !doc.hidden && !covered; }   /* runs in calm mode too; rests under a full-screen layer */
     function go() {
       if (!running()) { stop(); return; }
-      if (!video && !setup()) { broken = true; return; }
+      if (!gl && !setup()) { broken = true; return; }
       var p;
       try { p = video.play(); } catch (e) { p = null; }
       if (p && p.catch) p.catch(function () { stop(); });   /* e.g. Low Power Mode: tried again on the next tap */
@@ -119,11 +125,18 @@
       }, { rootMargin: '25% 0px' }).observe(box);
     }
     FUN.bus.on('calm', go);
-    FUN.bus.on('layer', function (name) { if (name) stop(); else go(); });
+    FUN.bus.on('layer', function (name) { covered = !!name; if (covered) stop(); else go(); });
     doc.addEventListener('visibilitychange', go);
-    /* a phone that refused to start it by itself (Low Power Mode, data saver) allows it inside a tap */
-    ['touchend', 'pointerdown', 'keydown'].forEach(function (type) {
-      doc.addEventListener(type, function () { if (video && video.paused && running()) go(); }, { capture: true, passive: true });
+    /* A phone that will not start a clip by itself (Low Power Mode, data saver) lets one play once it
+       was touched inside a real tap. core.js sends "gesture" from inside every tap, click and key
+       press: the clip is made and touched then, even while the card is still further down the page,
+       so it can start by itself when the page gets there. */
+    FUN.bus.on('gesture', function () {
+      if (broken) return;
+      makeVideo();
+      if (!freed && video.paused) { try { video.muted = false; video.muted = true; } catch (e) { /* fine */ } }
+      freed = true;
+      if (video.paused && running()) go();
     });
   }
 

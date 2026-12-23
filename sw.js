@@ -3,7 +3,7 @@
  *   - HTML navigations   -> network-first (cached copy only as an offline fallback)
  *   - other GET requests -> stale-while-revalidate (fast, self-updating)
  * Bump CACHE_VERSION on any breaking change to purge every old cache.       */
-const CACHE_VERSION = 'v11-2026-12-23';
+const CACHE_VERSION = 'v12-2026-12-23';
 const CACHE = 'yasief-' + CACHE_VERSION;
 
 // Only this site's own files and a short list of static CDNs are cached. Everything

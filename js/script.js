@@ -984,7 +984,7 @@ function initTermRepl(){
 /* ACTIVITY LOG */
 const logs=[
   {cl:'lok',m:'[SUCCESS] ERP sync completed — 0 errors'},{cl:'linf',m:'[INFO] Backup job initiated on BACKUP-SRV'},
-  {cl:'lok',m:'[SUCCESS] Firewall rules updated'},{cl:'lwn',m:'[WARN] IoT node 07 high latency'},
+  {cl:'lok',m:'[SUCCESS] Firewall rules updated'},{cl:'lwn',m:'[WARN] CCTV-NVR high latency'},
   {cl:'linf',m:'[INFO] New device enrolled — MOBILE-42'},{cl:'lok',m:'[SUCCESS] SSL certificates renewed'},
   {cl:'lerr',m:'[ALERT] Unauthorized access attempt blocked'},{cl:'lok',m:'[SUCCESS] Threat neutralized'},
   {cl:'linf',m:'[INFO] Network health check passed'},{cl:'lok',m:'[SUCCESS] Database optimisation complete'},
@@ -1355,7 +1355,7 @@ window.toast=toast;
       p:'Both laundry brands needed their own customer app on iOS and Android, with no development team behind them.',
       a:'Built the Laundrybox app from scratch single-handedly, then the Diva Laundry app from the same codebase, with Stripe payments, order tracking and the Azure middleware link to CleanCloud POS, tested on BrowserStack before every release.',
       r:'Two production apps live: Laundrybox since August 2026 and Diva Laundry since October 2026.',
-      tags:['iOS (Swift)','Android (Kotlin)','Stripe']},
+      tags:['iOS','Android','Stripe']},
     '03':{cat:'Infrastructure',name:'Multi-Site Infrastructure Upgrade',outcome:'25% less downtime',
       p:'Systems across 10+ locations needed upgrading.',
       a:'Led the system upgrades, moved the IT infrastructure to integrated services and optimised network speed and reliability.',
@@ -1415,7 +1415,6 @@ window.toast=toast;
     {g:'Navigate',ic:ic('i-chart'), label:'Achievements',desc:'Measurable outcomes',tag:'08',fn:()=>goTo(7)},
     {g:'Navigate',ic:ic('i-mail'),  label:'Contact',desc:'Get in touch',tag:'09',fn:()=>goTo(8)},
     {g:'Navigate',ic:ic('i-users'), label:'My Story',desc:'Education, journey & how I work',tag:'',fn:()=>{close();if(window.openModal)window.openModal('story-modal');}},
-    {g:'Navigate',ic:ic('i-network'),label:'System Architecture',desc:'Laundrybox stack diagram',tag:'',fn:()=>{close();if(window.openModal)window.openModal('arch-modal');}},
     {g:'Navigate',ic:ic('i-search'), label:'FAQ',desc:'Straight answers to common questions',tag:'',fn:()=>{close();if(window.openModal)window.openModal('faq-modal');}},
     {g:'Navigate',ic:ic('i-spark'),  label:'Watch my intro',desc:'45-second video introduction',tag:'',fn:()=>{close();if(window.openModal)window.openModal('video-modal');}},
     {g:'Actions', ic:ic('i-mail'),  label:'Copy Email',desc:'mohamedyasief@gmail.com',tag:'',fn:()=>copy('mohamedyasief@gmail.com','Email copied!')},
@@ -2019,7 +2018,7 @@ function onModalToggle(id,onOpen,onClose){
   const modal=document.getElementById('noc-modal'); if(!modal) return;
   const SVCS=[
     {nm:'PROD-01',base:24},{nm:'DB-SERVER',base:38},{nm:'BACKUP-SRV',base:60},
-    {nm:'LOCKER-IOT',base:85},{nm:'APP-API',base:30},{nm:'CDN-EDGE',base:18},{nm:'MAIL-GW',base:45}
+    {nm:'CCTV-NVR',base:85},{nm:'APP-API',base:30},{nm:'CDN-EDGE',base:18},{nm:'MAIL-GW',base:45}
   ];
   const svcEl=document.getElementById('noc-services');
   const feedEl=document.getElementById('noc-feed');
@@ -2175,39 +2174,6 @@ function onModalToggle(id,onOpen,onClose){
     }finally{ loading=false; }
   }
   onModalToggle('gh-modal',load);
-})();
-
-/* ═══ Clickable topology (idea #39) — architecture node details ═══ */
-(function(){
-  const modal=document.getElementById('arch-modal'); if(!modal) return;
-  const detail=document.getElementById('arch-detail'); if(!detail) return;
-  const NODES={
-    lockers:['Smart Lockers','100+ IoT locker units across Dubai residential buildings — firmware managed centrally, 24/7 cloud sync, tamper detection on every door.'],
-    cctv:['CCTV','Remote-monitored cameras at each site: security coverage and fast dispute resolution when an order is questioned.'],
-    pabx:['Yeastar PBX','IP PBX configured and integrated with Zoho CRM, so every call is tracked against the customer record.'],
-    gateway:['IoT Gateway','The secure, encrypted bridge between edge hardware and the cloud — the single controlled path in and out of the device fleet.'],
-    tracksolid:['Tracksolid','Hardware tracking and health monitoring across the fleet — location, connectivity and status at a glance.'],
-    backend:['Locker Management Backend','The custom brain of the platform: assigns lockers, drives the customer app and orchestrates the whole order lifecycle.'],
-    cloud:['AWS · Azure · Firebase','Compute, object storage and a realtime database — the elastic backbone that keeps everything online and in sync.'],
-    app:['Customer Apps','Bookings, payments and locker access in the customer’s hand — the primary self-service channel.'],
-    whatsapp:['WhatsApp Bots','Customer ordering flows managed in DoubleTick Bot Studio, connected to CleanCloud POS through the Azure middleware.'],
-    cleancloud:['CleanCloud POS','The point-of-sale system behind both brands — escalations and B2B contract price-list configurations handled in-house.'],
-    security:['IoT Security','Not a layer, a spine: encryption in transit and at rest, least-privilege access control and threat detection across every tier. Zero breaches to date.']
-  };
-  function show(key,el){
-    const n=NODES[key]; if(!n) return;
-    modal.querySelectorAll('.ab-node.sel').forEach(x=>x.classList.remove('sel'));
-    if(el) el.classList.add('sel');
-    detail.innerHTML='<strong class="arch-detail-t">'+n[0]+'</strong><span class="arch-detail-d">'+n[1]+'</span>';
-  }
-  function reset(){ detail.innerHTML='<span class="arch-detail-hint">Tap any component above for details.</span>'; modal.querySelectorAll('.ab-node.sel').forEach(x=>x.classList.remove('sel')); }
-  modal.addEventListener('click',e=>{ const node=e.target.closest('.ab-node'); if(node) show(node.getAttribute('data-node'),node); });
-  modal.addEventListener('keydown',e=>{
-    if(e.key!=='Enter'&&e.key!==' ') return;
-    const node=e.target.closest&&e.target.closest('.ab-node'); if(!node) return;
-    e.preventDefault(); show(node.getAttribute('data-node'),node);
-  });
-  onModalToggle('arch-modal',null,reset);
 })();
 
 /* ═══ Exit-intent lead capture (ideas #23/#27/#28) ═══ */

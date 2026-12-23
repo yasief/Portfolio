@@ -1278,17 +1278,9 @@ body.modal-open{overflow:hidden;}
 #calc-modal .c3{color:var(--c3);}
 #calc-modal .c4{color:var(--c4);}
 @media(max-width:600px){.calc-out{grid-template-columns:1fr;}.calc-inputs{grid-template-columns:1fr;}}
-.arch-intro{color:var(--dim);font-size:.9rem;line-height:1.55;margin:0 0 1.3rem;}
-.arch-svg-wrap{width:100%;overflow-x:auto;}
-.arch-svg-wrap svg{width:100%;min-width:560px;height:auto;display:block;}
-.arch-detail{margin-top:1rem;min-height:3.4rem;background:rgba(var(--c1-rgb),.05);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.25rem;}
-.arch-detail-hint{color:var(--dim);font-size:.82rem;font-style:italic;}
-.arch-detail-t{color:var(--c1);font-size:.92rem;font-weight:700;}
-.arch-detail-d{color:var(--dim);font-size:.82rem;line-height:1.5;}
 .dt-trig{cursor:pointer;transition:color .15s;}
 .dt-trig:hover{color:var(--c1);}
 .dt-trig::after{content:" \2197";font-size:.85em;opacity:.65;}
-.ncw[data-modal]{cursor:pointer;}
 
 /* ── FAQ modal (idea #68) — native <details> accordion ─── */
 .faq-list{display:grid;gap:.55rem;margin-top:1.4rem;}

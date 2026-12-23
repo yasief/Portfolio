@@ -287,7 +287,7 @@ const INTENTS = [
       `**IT Administrator at Laundrybox LLC, Dubai** — since May 2025. He's the sole IT administrator for a multi-brand laundry and dry-cleaning business (Laundrybox and Diva Laundry). Yasief's scope: he **built and launched the Laundrybox customer app** (iOS and Android) from scratch — live since August 2026 — then the **Diva Laundry app** from the same codebase (live since October 2026), with Stripe payments and tracking. Around the apps: AppsFlyer and Microsoft Clarity analytics, Google Workspace administration, Azure middleware connecting CleanCloud POS to the apps and the WhatsApp ordering bots, CCTV and a Yeastar PBX tied into Zoho CRM, hosting and both WordPress sites, ad accounts, automated reporting, and AI-generated promo videos. Everything digital goes through him.`,
       `He's the **IT Administrator at Laundrybox LLC** in Dubai — the sole IT administrator for two laundry brands, Laundrybox and Diva Laundry. His responsibilities: build, test and release the two customer apps (iOS and Android), administer Google Workspace and user accounts, manage the Azure middleware between CleanCloud POS, the apps and the WhatsApp ordering bots, maintain CCTV and the Yeastar PBX, run hosting and the WordPress sites, set up ad accounts and automated reporting, and coordinate vendors and agencies. A one-person IT department.`,
     ]),
-    suggestions: ['Technical skills', 'WhatsApp chatbot', 'IoT systems', 'Contact Yasief'],
+    suggestions: ['Technical skills', 'WhatsApp chatbot', 'CCTV and phone system', 'Contact Yasief'],
   },
 
   // Previous job
@@ -337,8 +337,8 @@ const INTENTS = [
   {
     keywords: ['security', 'cybersecurity', 'firewall', 'vpn', 'endpoint', 'cyber'],
     match: q => /\b(security|cybersecurity|cyber|firewall|vpn|encrypt|endpoint|threat|breach|protect|data safe|zero breach|incident response)\b/.test(q),
-    respond: () => `Security is something he takes seriously at every role. In India he implemented and monitored security protocols — **firewalls**, **antivirus software** and **encryption** — and managed data backup and disaster recovery plans. At Laundrybox he administers Google Workspace, user accounts and org-wide security, maintains Hikvision PoE CCTV (16-channel NVR, IP cameras), and handles IoT security for the locker network.`,
-    suggestions: ['Cloud & DevOps', 'IoT systems', 'Key achievements', 'Current job'],
+    respond: () => `Security is something he takes seriously at every role. In India he implemented and monitored security protocols — **firewalls**, **antivirus software** and **encryption** — and managed data backup and disaster recovery plans. At Laundrybox he administers Google Workspace, user accounts and org-wide security, and maintains Hikvision PoE CCTV (16-channel NVR, IP cameras).`,
+    suggestions: ['Cloud & DevOps', 'CCTV and phone system', 'Key achievements', 'Current job'],
   },
 
   // Cloud / DevOps
@@ -351,9 +351,9 @@ const INTENTS = [
 
   // Programming
   {
-    keywords: ['python', 'javascript', 'programming', 'coding', 'automation', 'django', 'swift', 'kotlin', 'mobile app'],
-    match: q => /\b(python|javascript|django|html|css|swift|kotlin|ios|android|mobile apps?|browserstack|programming|develop|script|automation|web dev|coding)\b/.test(q),
-    respond: () => `He builds native mobile apps — **iOS (Swift)** and **Android (Kotlin, Java)** — and shipped two production customer apps single-handedly, testing on BrowserStack and fixing codebase issues himself before each release. He also works in **Python**, **Django**, **JavaScript**, HTML and CSS, plus Google Apps Script, webhooks and Stripe integration for automation and middleware work.`,
+    keywords: ['python', 'javascript', 'programming', 'coding', 'automation', 'django', 'mobile app'],
+    match: q => /\b(python|javascript|django|html|css|ios|android|mobile apps?|browserstack|programming|develop|script|automation|web dev|coding)\b/.test(q),
+    respond: () => `He builds native mobile apps — **iOS** and **Android** (Java) — and shipped two production customer apps single-handedly, testing on BrowserStack and fixing codebase issues himself before each release. He also works in **Python**, **Django**, **JavaScript**, HTML and CSS, plus Google Apps Script, webhooks and Stripe integration for automation and middleware work.`,
     suggestions: ['Cloud & DevOps', 'Database skills', 'Technical skills', 'All projects'],
   },
 
@@ -381,11 +381,11 @@ const INTENTS = [
     suggestions: ['Digital marketing', 'Technical skills', 'All projects', 'Contact Yasief'],
   },
 
-  // IoT / Smart Systems
+  // CCTV and phone system
   {
-    keywords: ['iot', 'iot systems', 'smart locker', 'cctv', 'yeastar', 'tracksolid', 'locker'],
-    match: q => /\b(iot|iot systems|locker|smart locker|hardware|tracksolid|pabx|yeastar|cctv|smart system|firmware|iot infrastructure|iot network)\b/.test(q),
-    respond: () => `**IoT & Smart Systems** is a growing part of his expertise at Laundrybox. He manages:\n\n• **100+ Smart Lockers** — firmware updates, cloud sync, 24/7 uptime\n• **Locker Management Software** — custom backend, user app integration\n• **Hardware Tracking** — Tracksolid platform for device monitoring\n• **CCTV Infrastructure** — Hikvision PoE, 16-channel NVR, IP cameras\n• **IP Telephony** — Yeastar PBX integrated with Zoho CRM for call tracking\n• **IoT Security** — encryption, access control, threat detection\n\nThis is cutting-edge work — most IT people don't have hands-on IoT experience. He's doing industrial-grade operational technology, not just office IT.`,
+    keywords: ['cctv', 'cctv and phone system', 'yeastar', 'pbx', 'phone system', 'cameras'],
+    match: q => /\b(cctv|camera|nvr|hikvision|hardware|pabx|pbx|yeastar|phone system|telephony|iot)\b/.test(q),
+    respond: () => `On the hardware side at Laundrybox he looks after:\n\n• **CCTV** — Hikvision PoE cameras on a 16-channel NVR, monitored remotely\n• **IP telephony** — a Yeastar PBX integrated with Zoho CRM, so every call is tracked against the customer record`,
     suggestions: ['Current job', 'Cybersecurity', 'Technical skills', 'Contact Yasief'],
   },
 
@@ -503,7 +503,7 @@ const INTENTS = [
   {
     keywords: ['technical skills', 'skills', 'tech stack', 'all skills', 'expertise'],
     match: q => /\b(technical skills|skill|tech stack|tool|what can|capabilities|all skills|full skill|expertise)\b/.test(q),
-    respond: () => `He covers a wide range. The main areas:\n\n• **IT Administration** — system administration, Google Workspace, L1/L2 support\n• **Infrastructure & Security** — servers, LAN, firewalls, antivirus, encryption, backup & DR, CCTV, IP PBX, IoT security\n• **Cloud & Hosting** — Azure, AWS, Google Cloud, Firebase, Hostinger, cPanel\n• **Software Development** — iOS (Swift), Android (Kotlin, Java), Python, Django, JavaScript, Git and Bitbucket\n• **ERP, POS & CRM** — Odoo, Zoho CRM, CleanCloud POS, QuickBill, Tally, PagarBook, Reelo, Bill Free Labs\n• **Marketing & Analytics** — Meta, Google and TikTok Ads, AppsFlyer, Clarity, Looker Studio, SEO\n• **AI & Creative** — Higgsfield, Adobe Photoshop, Illustrator, After Effects, Premiere\n\nHe's one of those IT people who can work across the full stack — from server room to Google Ads.`,
+    respond: () => `He covers a wide range. The main areas:\n\n• **IT Administration** — system administration, Google Workspace, L1/L2 support\n• **Infrastructure & Security** — servers, LAN, firewalls, antivirus, encryption, backup & DR, CCTV, IP PBX\n• **Cloud & Hosting** — Azure, AWS, Google Cloud, Firebase, Hostinger, cPanel\n• **Software Development** — iOS, Android (Java), Python, Django, JavaScript, Git and Bitbucket\n• **ERP, POS & CRM** — Odoo, Zoho CRM, CleanCloud POS, QuickBill, Tally, PagarBook, Reelo, Bill Free Labs\n• **Marketing & Analytics** — Meta, Google and TikTok Ads, AppsFlyer, Clarity, Looker Studio, SEO\n• **AI & Creative** — Higgsfield, Adobe Photoshop, Illustrator, After Effects, Premiere\n\nHe's one of those IT people who can work across the full stack — from server room to Google Ads.`,
     suggestions: ['ERP expertise', 'Cloud & DevOps', 'Cybersecurity', 'Digital marketing'],
   },
 

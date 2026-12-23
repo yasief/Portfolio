@@ -668,18 +668,33 @@ const panels=document.querySelectorAll('.panel');
 let cur_p=0,scrolling=false,wt=null;
 const N = panels.length;
 
-// Deep-linking: each panel index maps to a URL hash so sections are shareable and
-// a refresh (or a returning visitor) lands where they left off.
+// Where the site opens. A fresh open always starts on the first page.
+// On the wide slide layout the address carries the slide's name (#skills) so that a
+// refresh keeps the slide you were on; that name is trusted only on a refresh or
+// back/forward, never on a fresh open (the browser's address bar and old tabs remember it).
+// The stacked phone layout never writes or reads it: there the browser itself keeps the
+// scroll position on a refresh. Links meant to jump to a section use ?go=projects (pwa.js).
 const SECTION_HASH=['home','game','about','experience','dashboard','skills','projects','achievements','contact'];
+const STACKED_QUERY='(max-width:768px),(orientation:portrait),(max-height:500px)';
 function updateHash(i){
+  if(window.matchMedia(STACKED_QUERY).matches) return;
   if(SECTION_HASH[i]){ try{ history.replaceState(null,'','#'+SECTION_HASH[i]); }catch(e){} }
-  try{ localStorage.setItem('yasiefLastSection',String(i)); }catch(e){}
+}
+function isRefresh(){
+  try{
+    const nav=performance.getEntriesByType('navigation')[0];
+    if(nav) return nav.type==='reload'||nav.type==='back_forward';
+    return !!performance.navigation&&(performance.navigation.type===1||performance.navigation.type===2);
+  }catch(e){ return false; }
 }
 function initialIndex(){
-  const h=(location.hash||'').replace('#','');
-  let idx=SECTION_HASH.indexOf(h);
-  if(idx<0){ const saved=parseInt(localStorage.getItem('yasiefLastSection'),10); if(!isNaN(saved)&&saved>0&&saved<N) idx=saved; }
-  return idx>0?idx:0;
+  try{ localStorage.removeItem('yasiefLastSection'); }catch(e){} // earlier versions saved the last section here
+  const idx=SECTION_HASH.indexOf((location.hash||'').replace('#',''));
+  const stacked=window.matchMedia(STACKED_QUERY).matches;
+  if(idx>0&&!stacked&&isRefresh()) return idx;
+  // Phones: drop a section name an earlier visit left in the address.
+  if(idx>=0&&stacked){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  return 0;
 }
 
 function goTo(i, focusPanel){
@@ -700,15 +715,20 @@ function goTo(i, focusPanel){
     panels[i].classList.add('entering');
     setTimeout(()=>panels[i].classList.remove('entering'),700);
   }
-  if(i===0 && typeof window.initHeroNetworkAnimation === 'function') window.initHeroNetworkAnimation();
-  if(i===1 && typeof window.initThreeJSAnimation === 'function') window.initThreeJSAnimation();
-  if(i===2)triggerAbout();
-  if(i===4)triggerDash();
-  if(i===5)triggerSkills();
-  if(i===4 && typeof window.initNetworkTopologyAnimation === 'function') window.initNetworkTopologyAnimation();
-  if(i===8)triggerMathUniverse();
-  if(i===7)triggerAch();
-  if(i===1 && typeof prepareTargetGame === 'function') prepareTargetGame();
+  const startPanel=()=>{
+    if(i===0 && typeof window.initHeroNetworkAnimation === 'function') window.initHeroNetworkAnimation();
+    if(i===1 && typeof window.initThreeJSAnimation === 'function') window.initThreeJSAnimation();
+    if(i===2)triggerAbout();
+    if(i===4)triggerDash();
+    if(i===5)triggerSkills();
+    if(i===4 && typeof window.initNetworkTopologyAnimation === 'function') window.initNetworkTopologyAnimation();
+    if(i===8)triggerMathUniverse();
+    if(i===7)triggerAch();
+    if(i===1 && typeof prepareTargetGame === 'function') prepareTargetGame();
+  };
+  // A refresh can open straight on a later slide while this file is still loading; that
+  // slide's animations use state declared further down, so start them once it has finished.
+  if(booting && i>0) setTimeout(startPanel,0); else startPanel();
   // Keyboard-driven nav: hand focus to the entering panel + flash the HUD (idea 62)
   if(focusPanel){
     if(panels[i] && typeof panels[i].focus === 'function') panels[i].focus({preventScroll:true});
@@ -717,6 +737,7 @@ function goTo(i, focusPanel){
 }
 
 let isDesktop;
+let booting = true; // true until the first layout is set up, further down
 
 // --- Event Handlers ---
 const desktopWheelHandler = e => {
@@ -808,7 +829,7 @@ function setupMobileView() {
 function handleViewChange() {
     // Stacked (mobile) layout: narrow screens, portrait screens, and phones held sideways
     // (too short for the full-height horizontal panels). Keep in step with the CSS queries.
-    const shouldBeDesktop = !window.matchMedia('(max-width:768px),(orientation:portrait),(max-height:500px)').matches;
+    const shouldBeDesktop = !window.matchMedia(STACKED_QUERY).matches;
     if (shouldBeDesktop === isDesktop) return;
     isDesktop = shouldBeDesktop;
     if (isDesktop) {
@@ -818,13 +839,12 @@ function handleViewChange() {
     }
 }
 
-// Initial Setup — honour a deep-link hash / last-visited section.
+// Initial setup: the first page, or on a refresh of the slide layout the slide in the address.
 cur_p = initialIndex();
 if (panels.length > 0) { panels[cur_p].classList.add('active'); panels[cur_p].classList.add('revealed'); }
 if (prog) prog.style.width = ((cur_p/(N-1))*100) + '%';
-handleViewChange();
-// Desktop is positioned by goTo() inside setupDesktopView; on mobile, scroll to the target panel.
-if (!isDesktop && cur_p > 0 && panels[cur_p]) { setTimeout(() => panels[cur_p].scrollIntoView({ behavior: 'auto' }), 60); }
+handleViewChange(); // the slide layout is positioned by goTo() inside setupDesktopView
+booting = false;
 
 // Kick off hero network animation as soon as the function is available.
 (function startHeroNet(){
